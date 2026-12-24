@@ -3,540 +3,560 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b10">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10131b">
 <title>FORMA LIFE</title>
 <style>
-*{box-sizing:border-box}
 :root{
- --bg:#090b10;
- --surface:#11151e;
- --surface2:#171d29;
- --border:rgba(255,255,255,.075);
- --text:#f3f5fa;
- --muted:#8993a5;
- --blue:#548bff;
- --blue2:#8db4ff;
- --red:#f16b79;
- --radius:22px;
+ --bg:#0b0e14;--panel:#131823;--panel2:#191f2c;--line:#252d3b;
+ --text:#edf1f8;--muted:#8792a5;--blue:#5795f7;--blue2:#326de0;
+ --green:#42c99a;--red:#f07878;--orange:#f0b66c;
+ --radius:18px;
 }
-html{min-height:100%;scroll-behavior:smooth}
-body{
- margin:0;min-height:100vh;color:var(--text);
- background:
- radial-gradient(ellipse at 12% 0%,rgba(44,91,180,.19),transparent 38%),
- radial-gradient(ellipse at 95% 85%,rgba(114,39,70,.10),transparent 35%),
- var(--bg);
- font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- letter-spacing:-.2px;-webkit-font-smoothing:antialiased;
-}
-header{
- max-width:1540px;margin:auto;padding:30px 34px 22px;
- display:flex;align-items:center;justify-content:space-between;
-}
-.logo{
- font-size:23px;font-weight:800;letter-spacing:3px;
- background:linear-gradient(110deg,#fff 20%,#8daeff 100%);
- -webkit-background-clip:text;background-clip:text;color:transparent;
-}
-#currentDate{
- padding:9px 15px;border:1px solid var(--border);
- border-radius:30px;background:rgba(255,255,255,.035);
- font-size:12px;
-}
-.wrapper{width:94%;max-width:1470px;margin:12px auto 55px}
-nav{
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
- gap:9px;padding:13px;margin-bottom:38px;
- border:1px solid var(--border);border-radius:23px;
- background:rgba(18,23,33,.78);
- backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
- box-shadow:0 15px 50px rgba(0,0,0,.2);
-}
-button{
- font:inherit;color:#b6c0d0;background:rgba(255,255,255,.045);
- border:1px solid transparent;border-radius:13px;padding:12px 15px;
- cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;
-}
-button:hover{color:white;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.09)}
-button:active{transform:scale(.97)}
-nav button{min-height:45px;font-size:12px;font-weight:600;white-space:nowrap}
-nav button.active{
- color:white;background:linear-gradient(135deg,#356fdf,#214ba1);
- border-color:rgba(117,165,255,.35);
- box-shadow:0 5px 22px rgba(49,105,218,.24);
-}
-h1{margin:0 0 12px;font-size:clamp(29px,3vw,40px);line-height:1.15;font-weight:750;letter-spacing:-1.5px}
-h2{margin:0 0 18px;color:#e9edf6;font-size:18px;font-weight:650;letter-spacing:-.5px}
-.card{
- padding:25px;margin-bottom:18px;border:1px solid var(--border);
- border-radius:var(--radius);
- background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
- backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
- box-shadow:0 12px 40px rgba(0,0,0,.13);
-}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:25px 0 34px}
-.stat{
- position:relative;overflow:hidden;padding:25px;min-height:145px;
- border-radius:21px;border:1px solid rgba(126,165,255,.16);
- background:linear-gradient(135deg,#193c78,#142442 75%);
- box-shadow:0 12px 32px rgba(16,54,119,.15);
-}
-.stat:after{
- content:"";position:absolute;width:130px;height:130px;right:-48px;top:-55px;
- border-radius:50%;background:rgba(125,170,255,.09);filter:blur(3px);
-}
-.stat small{display:block;color:#c1d5ff;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
-.stat strong{
- position:relative;z-index:1;display:block;margin-top:21px;color:#fff;
- font-size:clamp(27px,3vw,39px);font-weight:750;letter-spacing:-1.5px;overflow-wrap:anywhere;
-}
-.stat.red{background:linear-gradient(135deg,#762c40,#351924);border-color:rgba(255,112,135,.13)}
-.stat.red small{color:#ffd0d8}
-.stat.neutral{background:linear-gradient(135deg,#252e40,#171d29);border-color:rgba(255,255,255,.08)}
-.stat.neutral small{color:#b7c2d5}
-form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:17px}
-input,textarea,select{
- min-width:0;padding:13px 15px;color:white;background:rgba(0,0,0,.22);
- border:1px solid rgba(255,255,255,.10);border-radius:12px;
- outline:none;font:inherit;transition:border-color .2s,background .2s;
-}
-input:focus,textarea:focus,select:focus{border-color:rgba(84,139,255,.8);background:rgba(37,76,145,.13)}
-input::placeholder,textarea::placeholder{color:#737f93}
-input[type=text]{flex:1;min-width:140px}
-input[type=checkbox]{flex:0 0 auto;width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
-select option{color:white;background:#171d29}
-textarea{width:100%;min-height:260px;resize:vertical;line-height:1.7}
-.item{display:flex;align-items:center;gap:13px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.065)}
-.item:last-child{border-bottom:0}
-.item span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}
-.done{color:#727e91;text-decoration:line-through}
-.delete{
- padding:7px 12px;color:#ff8b98;background:rgba(208,57,79,.10);
- border:1px solid rgba(208,57,79,.12);border-radius:10px;font-size:17px;
-}
-.delete:hover{color:white;background:rgba(208,57,79,.3)}
-.muted{color:var(--muted);font-size:13px;line-height:1.5}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
-.day{
- min-width:0;min-height:75px;padding:9px;color:#dce4f2;text-align:left;
- background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);border-radius:13px;
-}
-.day:hover{background:rgba(84,139,255,.13);border-color:rgba(84,139,255,.3)}
-.day.selected{
- color:white;background:linear-gradient(145deg,#356fdf,#214ba1);
- border-color:rgba(117,165,255,.5);box-shadow:0 5px 18px rgba(49,105,218,.2);
-}
-.day small{display:block;margin-top:7px;color:#a9c7ff;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
-.progress{height:10px;overflow:hidden;border-radius:30px;background:rgba(255,255,255,.09)}
-.progress div{
- height:100%;border-radius:30px;background:linear-gradient(90deg,#3978f2,#8cb8ff);
- box-shadow:0 0 15px rgba(84,139,255,.4);transition:width .4s ease;
-}
-footer{padding:20px 4px;color:#586477;font-size:10px;letter-spacing:2px;text-align:center}
-@media(min-width:1000px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
-@media(max-width:999px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
-@media(max-width:600px){
- header{padding:21px 14px 16px}
- .logo{font-size:19px;letter-spacing:2px}
- #currentDate{padding:7px 10px;font-size:10px}
- .wrapper{width:calc(100% - 22px);margin-top:8px}
- nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px;margin-bottom:27px;border-radius:18px}
- nav button{min-width:0;min-height:43px;padding:9px 3px;font-size:10px;border-radius:11px;white-space:normal}
- h1{font-size:29px;margin-bottom:10px}
- h2{font-size:16px}
- .stats{gap:9px;margin:20px 0 27px}
- .stat{min-height:112px;padding:16px;border-radius:17px}
- .stat small{font-size:9px;letter-spacing:1px}
- .stat strong{margin-top:17px;font-size:25px}
- .card{padding:17px;margin-bottom:13px;border-radius:18px}
- form{gap:8px}
- form input,form select{flex:1 1 100%;width:100%}
- form button{width:100%;min-height:44px}
- .item{gap:10px;padding:13px 0}
- .calendar{gap:4px}
- .day{min-height:48px;padding:5px 3px;border-radius:9px;font-size:12px}
- .day small{margin-top:4px;font-size:8px}
- textarea{min-height:220px}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 15% 0%,#17243b 0,transparent 35%),var(--bg);color:var(--text);font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1440px;margin:auto;padding:26px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:26px}
+.brand{font-size:23px;font-weight:850;letter-spacing:2px}
+.brand span{color:var(--blue)}
+.subbrand{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:3px}
+.top-right{display:flex;align-items:center;gap:12px}
+.date{color:var(--muted);font-size:12px}
+.avatar{width:38px;height:38px;border-radius:13px;background:linear-gradient(135deg,#3679ec,#8159cf);display:grid;place-items:center;font-weight:800}
+.nav{display:flex;gap:7px;flex-wrap:wrap;padding:7px;background:#111722;border:1px solid var(--line);border-radius:16px;margin-bottom:25px}
+.nav button{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:11px;font-size:12px;transition:.2s}
+.nav button:hover,.nav button.active{background:#263a5c;color:white}
+.nav button.active{box-shadow:inset 0 0 0 1px #365b91}
+.page{display:none}.page.active{display:block}
+.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:15px;margin-bottom:22px}
+h1{font-size:27px;letter-spacing:-.7px;margin:0 0 5px}
+h2{font-size:16px;margin:0 0 15px}
+h3{font-size:13px;margin:0 0 10px}
+.muted{color:var(--muted)}
+.small{font-size:11px}
+.grid{display:grid;gap:15px}
+.grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.grid-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.card{background:linear-gradient(145deg,rgba(24,31,44,.96),rgba(17,23,33,.96));border:1px solid var(--line);border-radius:var(--radius);padding:19px;min-width:0}
+.metric-label{font-size:11px;color:var(--muted)}
+.metric{font-size:27px;font-weight:750;letter-spacing:-1px;margin:8px 0 3px}
+.metric-note{font-size:11px;color:var(--muted)}
+.blue{color:var(--blue)}.green{color:var(--green)}.red{color:var(--red)}.orange{color:var(--orange)}
+.progress{height:7px;border-radius:10px;background:#293243;overflow:hidden;margin-top:12px}
+.progress span{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,#3979e8,#67a5ff)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:25px 0 13px}
+.btn{border:1px solid var(--line);background:#202a3a;color:var(--text);padding:10px 14px;border-radius:11px;font-size:12px}
+.btn:hover{border-color:#507dc2}
+.btn.primary{background:linear-gradient(135deg,#397be9,#285ec3);border:0;color:white}
+.btn.danger{color:var(--red)}
+.btn.smallbtn{padding:6px 9px;font-size:11px}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.field label{font-size:11px;color:var(--muted)}
+input,select,textarea{width:100%;background:#0e1420;border:1px solid #2a3445;color:var(--text);border-radius:10px;padding:11px 12px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--blue)}
+textarea{min-height:85px;resize:vertical}
+input[type=range]{padding:0;accent-color:var(--blue);background:transparent;border:0}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.task{display:flex;align-items:center;gap:11px;padding:12px 0;border-bottom:1px solid var(--line)}
+.task:last-child{border-bottom:0}
+.task input[type=checkbox]{width:17px;height:17px;accent-color:var(--blue)}
+.task.done .task-name{text-decoration:line-through;color:var(--muted)}
+.task-name{flex:1;font-size:12px}
+.tag{font-size:10px;padding:4px 8px;border-radius:7px;background:#25344b;color:#9fc2ff}
+.tag.green-tag{background:#18392f;color:#76d9b2}
+.tag.orange-tag{background:#3a3021;color:#e8bc7d}
+.empty{padding:22px;text-align:center;color:var(--muted);font-size:12px}
+.chart{width:100%;height:220px;display:block;overflow:visible}
+.chart text{fill:#8995a8;font-size:10px}
+.chart .gridline{stroke:#293243;stroke-width:1}
+.chart .line{fill:none;stroke:#5795f7;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.chart .area{fill:url(#chartGradient)}
+.chart .dot{fill:#5795f7;stroke:#151d2b;stroke-width:3}
+.bar-row{display:grid;grid-template-columns:90px 1fr 40px;gap:9px;align-items:center;margin:13px 0;font-size:11px}
+.bar{height:8px;background:#293243;border-radius:10px;overflow:hidden}
+.bar span{display:block;height:100%;background:var(--blue);border-radius:10px}
+.goal{padding:15px 0;border-bottom:1px solid var(--line)}
+.goal:last-child{border:0}
+.goal-title{font-weight:650;font-size:13px}
+.goal-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:10px;margin-top:9px}
+.slider-value{font-size:19px;font-weight:750;color:var(--blue)}
+.insight{border-left:3px solid var(--blue);padding:12px 14px;background:#172236;border-radius:0 12px 12px 0;margin:10px 0;font-size:12px}
+.insight.good{border-color:var(--green);background:#14271f}
+.insight.warn{border-color:var(--orange);background:#2b2419}
+.modal-bg{display:none;position:fixed;inset:0;background:#000a;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{background:#151c29;border:1px solid var(--line);border-radius:20px;padding:22px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.modal h2{margin-bottom:18px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:15px}
+.footer{margin:30px 0 10px;text-align:center;color:#5f6b7e;font-size:10px;letter-spacing:1px}
+.mobile-menu{display:none}
+@media(max-width:900px){.grid-4{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){
+ .app{padding:15px}.top{margin-bottom:17px}.brand{font-size:19px}
+ .date{display:none}.nav{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:5px}
+ .nav button{padding:10px 4px;font-size:10px}
+ .grid-3,.grid-2{grid-template-columns:1fr}
+ .heading{align-items:flex-start;flex-direction:column}
+ h1{font-size:23px}.card{padding:15px}.metric{font-size:23px}
+ .grid-4{gap:9px}.grid-4 .card{padding:13px}
+ .bar-row{grid-template-columns:75px 1fr 30px}
 }
 </style>
 </head>
 <body>
-<header>
- <div class="logo">FORMA / LIFE</div>
- <div id="currentDate" class="muted"></div>
+<div class="app">
+<header class="top">
+ <div>
+  <div class="brand">FORMA <span>LIFE</span></div>
+  <div class="subbrand">PERSONAL LIFE MANAGEMENT SYSTEM</div>
+ </div>
+ <div class="top-right">
+  <div class="date" id="todayDate"></div>
+  <div class="avatar">F</div>
+ </div>
 </header>
-<div class="wrapper">
- <nav id="navigation"></nav>
- <main>
-  <h1 id="pageTitle"></h1>
-  <div id="content"></div>
-  <footer>FORMA LIFE · PERSONAL MANAGEMENT SYSTEM</footer>
- </main>
+
+<nav class="nav" id="nav">
+ <button class="active" data-page="home">⌂ Главная</button>
+ <button data-page="goals">◎ Цели</button>
+ <button data-page="projects">▣ Проекты</button>
+ <button data-page="tasks">☑ Задачи</button>
+ <button data-page="calendar">▦ Календарь</button>
+ <button data-page="finance">₽ Финансы</button>
+ <button data-page="health">✳ Здоровье</button>
+ <button data-page="notes">▤ Заметки</button>
+ <button data-page="analytics">↗ Аналитика</button>
+ <button data-page="assistant">✧ Помощник</button>
+ <button data-page="legacy">⚙ Данные</button>
+</nav>
+
+<!-- ГЛАВНАЯ -->
+<section class="page active" id="home">
+ <div class="heading">
+  <div><h1>Твой центр управления</h1><div class="muted small" id="greeting">Новый день — новые возможности.</div></div>
+  <button class="btn primary" onclick="openTask()">＋ Новая задача</button>
+ </div>
+ <div class="grid grid-4">
+  <div class="card"><div class="metric-label">ЗАДАЧИ СЕГОДНЯ</div><div class="metric" id="homeTasks">0/0</div><div class="metric-note">Выполнено</div><div class="progress"><span id="homeTaskProgress"></span></div></div>
+  <div class="card"><div class="metric-label">АКТИВНЫЕ ЦЕЛИ</div><div class="metric" id="homeGoals">0</div><div class="metric-note">В работе</div></div>
+  <div class="card"><div class="metric-label">ФИНАНСЫ</div><div class="metric" id="homeBalance">0 ₽</div><div class="metric-note">Текущий баланс</div></div>
+  <div class="card"><div class="metric-label">ПРИВЫЧКИ</div><div class="metric" id="homeHabits">0%</div><div class="metric-note">Выполнение сегодня</div></div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card">
+   <div class="section-title" style="margin-top:0"><h2>Главные задачи</h2><button class="btn smallbtn" onclick="go('tasks')">Все задачи →</button></div>
+   <div id="homeTaskList"></div>
+  </div>
+  <div class="card">
+   <div class="section-title" style="margin-top:0"><h2>Мои цели</h2><button class="btn smallbtn" onclick="go('goals')">Все цели →</button></div>
+   <div id="homeGoalList"></div>
+  </div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card">
+   <h2>Финансовая картина</h2>
+   <div class="metric" id="homeIncome">0 ₽</div>
+   <div class="metric-note">Доходы за текущий месяц</div>
+   <div id="homeFinanceBars"></div>
+  </div>
+  <div class="card">
+   <h2>Фокус дня</h2>
+   <div class="field"><label>Главный результат, которого хочешь достичь сегодня</label><input id="focusInput" placeholder="Например: найти первого клиента FORMA Group" onchange="saveFocus(this.value)"></div>
+   <div class="insight">Не пытайся сделать всё сразу. Определи главное действие и доведи его до результата.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ЦЕЛИ -->
+<section class="page" id="goals">
+ <div class="heading"><div><h1>Мои цели</h1><div class="muted small">От долгосрочного видения к ежедневным действиям</div></div><button class="btn primary" onclick="openGoal()">＋ Добавить цель</button></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="metric-label">ВСЕ ЦЕЛИ</div><div class="metric" id="goalCount">0</div></div>
+  <div class="card"><div class="metric-label">В РАБОТЕ</div><div class="metric" id="goalActive">0</div></div>
+  <div class="card"><div class="metric-label">СРЕДНИЙ ПРОГРЕСС</div><div class="metric" id="goalAverage">0%</div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><div id="goalList"></div></div>
+</section>
+
+<!-- ПРОЕКТЫ -->
+<section class="page" id="projects">
+ <div class="heading"><div><h1>Проекты</h1><div class="muted small">Направления, в которые ты вкладываешь время и ресурсы</div></div><button class="btn primary" onclick="openProject()">＋ Новый проект</button></div>
+ <div class="grid grid-3" id="projectList"></div>
+</section>
+
+<!-- ЗАДАЧИ -->
+<section class="page" id="tasks">
+ <div class="heading"><div><h1>Задачи</h1><div class="muted small">Планирование и контроль ежедневных действий</div></div><button class="btn primary" onclick="openTask()">＋ Новая задача</button></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="metric-label">ВСЕГО</div><div class="metric" id="taskTotal">0</div></div>
+  <div class="card"><div class="metric-label">ВЫПОЛНЕНО</div><div class="metric green" id="taskDone">0</div></div>
+  <div class="card"><div class="metric-label">ОСТАЛОСЬ</div><div class="metric orange" id="taskLeft">0</div></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <div class="row between wrap"><h2>Список задач</h2><select id="taskFilter" style="width:auto" onchange="renderTasks()"><option value="all">Все задачи</option><option value="today">На сегодня</option><option value="open">Невыполненные</option><option value="done">Выполненные</option></select></div>
+  <div id="taskList"></div>
+ </div>
+</section>
+
+<!-- КАЛЕНДАРЬ -->
+<section class="page" id="calendar">
+ <div class="heading"><div><h1>Календарь</h1><div class="muted small">События и запланированные дела</div></div><button class="btn primary" onclick="openEvent()">＋ Событие</button></div>
+ <div class="card"><div class="field"><label>Выбери дату</label><input type="date" id="calendarDate" onchange="renderCalendar()"></div><div id="eventList"></div></div>
+</section>
+
+<!-- ФИНАНСЫ -->
+<section class="page" id="finance">
+ <div class="heading"><div><h1>Финансовый центр</h1><div class="muted small">Контроль денежных потоков и финансовых целей</div></div><button class="btn primary" onclick="openFinance()">＋ Операция</button></div>
+ <div class="grid grid-4">
+  <div class="card"><div class="metric-label">ДОХОДЫ</div><div class="metric green" id="finIncome">0 ₽</div></div>
+  <div class="card"><div class="metric-label">РАСХОДЫ</div><div class="metric red" id="finExpense">0 ₽</div></div>
+  <div class="card"><div class="metric-label">БАЛАНС</div><div class="metric" id="finBalance">0 ₽</div></div>
+  <div class="card"><div class="metric-label">НАКОПЛЕНИЯ</div><div class="metric blue" id="finSavings">0 ₽</div></div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card">
+   <h2>Месячный бюджет</h2>
+   <div class="field"><label>План расходов</label><div class="row between"><span class="muted small">Лимит на месяц</span><strong id="budgetLabel">50 000 ₽</strong></div><input id="budgetSlider" type="range" min="5000" max="500000" step="5000" oninput="setBudget(this.value)"></div>
+   <div class="row between"><span class="muted small">Уже потрачено</span><strong id="budgetSpent">0 ₽</strong></div>
+   <div class="progress"><span id="budgetProgress"></span></div>
+   <div class="muted small" id="budgetRemaining" style="margin-top:9px"></div>
+  </div>
+  <div class="card">
+   <h2>Финансовая цель</h2>
+   <div class="field"><label>Сумма накоплений</label><div class="row between"><span class="muted small">Цель</span><strong id="savingTargetLabel">100 000 ₽</strong></div><input id="savingTargetSlider" type="range" min="10000" max="3000000" step="10000" oninput="setSavingTarget(this.value)"></div>
+   <div class="row between"><span class="muted small">Текущие накопления</span><strong id="savingCurrent">0 ₽</strong></div>
+   <div class="progress"><span id="savingProgress"></span></div>
+   <div class="muted small" id="savingPercent" style="margin-top:9px"></div>
+  </div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card"><h2>Доходы и расходы</h2><div id="financeBars"></div></div>
+  <div class="card"><h2>Последние операции</h2><div id="financeList"></div></div>
+ </div>
+</section>
+
+<!-- ЗДОРОВЬЕ -->
+<section class="page" id="health">
+ <div class="heading"><div><h1>Здоровье и привычки</h1><div class="muted small">Регулярность важнее идеального результата</div></div><button class="btn primary" onclick="openHabit()">＋ Привычка</button></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="metric-label">ПРИВЫЧКИ</div><div class="metric" id="habitCount">0</div></div>
+  <div class="card"><div class="metric-label">ВЫПОЛНЕНО СЕГОДНЯ</div><div class="metric green" id="habitDone">0</div></div>
+  <div class="card"><div class="metric-label">РЕЗУЛЬТАТ</div><div class="metric blue" id="habitPercent">0%</div></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>Ежедневные привычки</h2><div id="habitList"></div></div>
+</section>
+
+<!-- ЗАМЕТКИ -->
+<section class="page" id="notes">
+ <div class="heading"><div><h1>Заметки</h1><div class="muted small">Идеи, мысли и важная информация</div></div><button class="btn primary" onclick="openNote()">＋ Заметка</button></div>
+ <div class="grid grid-2" id="noteList"></div>
+</section>
+
+<!-- АНАЛИТИКА -->
+<section class="page" id="analytics">
+ <div class="heading"><div><h1>Аналитика</h1><div class="muted small">Оценивай динамику, а не только отдельные результаты</div></div></div>
+ <div class="grid grid-3">
+  <div class="card"><div class="metric-label">ВЫПОЛНЕНИЕ ЗАДАЧ</div><div class="metric" id="analyticsTasks">0%</div></div>
+  <div class="card"><div class="metric-label">ПРОГРЕСС ЦЕЛЕЙ</div><div class="metric" id="analyticsGoals">0%</div></div>
+  <div class="card"><div class="metric-label">ФИНАНСОВЫЙ БАЛАНС</div><div class="metric" id="analyticsBalance">0 ₽</div></div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card"><h2>Финансовый результат по месяцам</h2><svg id="moneyChart" class="chart" viewBox="0 0 500 220" preserveAspectRatio="none"></svg></div>
+  <div class="card"><h2>Выполнение задач</h2><svg id="taskChart" class="chart" viewBox="0 0 500 220" preserveAspectRatio="none"></svg></div>
+ </div>
+ <div class="grid grid-2" style="margin-top:15px">
+  <div class="card"><h2>Распределение задач по приоритету</h2><div id="priorityBars"></div></div>
+  <div class="card"><h2>Прогресс целей</h2><div id="goalBars"></div></div>
+ </div>
+</section>
+
+<!-- ПОМОЩНИК -->
+<section class="page" id="assistant">
+ <div class="heading"><div><h1>Личный помощник</h1><div class="muted small">Анализ твоих данных и подсказки для следующих действий</div></div><button class="btn primary" onclick="generateInsights()">↻ Обновить анализ</button></div>
+ <div class="card">
+  <h2>Анализ текущей ситуации</h2>
+  <div class="muted small">Рекомендации формируются на основе задач, целей, финансов и привычек, которые ты ведёшь в планнере.</div>
+  <div id="insights" style="margin-top:15px"></div>
+ </div>
+ <div class="card" style="margin-top:15px">
+  <h2>Настройка личного фокуса</h2>
+  <div class="field"><label>Главный приоритет на ближайший месяц</label><textarea id="monthlyFocus" placeholder="Что сейчас важнее всего?"></textarea></div>
+  <button class="btn primary" onclick="saveMonthlyFocus()">Сохранить фокус</button>
+ </div>
+</section>
+
+<!-- ДАННЫЕ -->
+<section class="page" id="legacy">
+ <div class="heading"><div><h1>Настройки и данные</h1><div class="muted small">Управление информацией и резервными копиями</div></div></div>
+ <div class="grid grid-2">
+  <div class="card"><h2>Резервная копия</h2><p class="muted small">Сохрани все данные планнера в JSON-файл. Это позволит восстановить их на другом устройстве.</p><button class="btn primary" onclick="exportData()">↓ Экспортировать данные</button></div>
+  <div class="card"><h2>Восстановление</h2><p class="muted small">Загрузи ранее сохранённую резервную копию.</p><input type="file" id="importFile" accept=".json,application/json"><button class="btn" style="margin-top:10px" onclick="importData()">Импортировать JSON</button></div>
+ </div>
+ <div class="card" style="margin-top:15px"><h2>О приложении</h2><p class="muted small">FORMA LIFE 3.0 · Личная система управления жизнью.</p><p class="muted small">Данные хранятся в браузере на этом устройстве. Для синхронизации между устройствами понадобится облачная база данных.</p><button class="btn danger" onclick="resetNewData()">Сбросить новые данные</button></div>
+</section>
+
+<div class="footer">FORMA LIFE · BUILD YOUR LIFE WITH INTENTION</div>
 </div>
+
+<!-- МОДАЛЬНОЕ ОКНО -->
+<div class="modal-bg" id="modalBg" onclick="if(event.target===this)closeModal()">
+ <div class="modal"><div class="row between"><h2 id="modalTitle">Добавить</h2><button class="btn smallbtn" onclick="closeModal()">✕</button></div><div id="modalBody"></div><div class="modal-actions"><button class="btn" onclick="closeModal()">Отмена</button><button class="btn primary" id="modalSave">Сохранить</button></div></div>
+</div>
+
 <script>
-const pages=["Сегодня","Работа","Календарь","Продукты","Забота","Спорт","Заметки","Деньги","Итоги","Правила"];
-const icons=["◉","▣","▦","▤","♡","◇","✎","₽","↗","☰"];
-
-const today=()=>{
- let d=new Date();
- d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
- return d.toISOString().slice(0,10);
+const KEY="formaLife";
+const today=()=>new Date().toISOString().slice(0,10);
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const money=n=>new Intl.NumberFormat("ru-RU",{maximumFractionDigits:0}).format(Number(n)||0)+" ₽";
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const defaults={
+ lifeTasks:[],goals:[],projects:[],lifeEvents:[],transactions:[],habits:[],notes3:[],
+ budget:50000,savingTarget:100000,savings:0,focus:"",monthlyFocus:""
 };
-
-const defaults=()=>({
- lists:{},events:[],finances:[],notes:"",rules:"",review:"",
- habits:[
-  {text:"Выпить воду",done:false},
-  {text:"Физическая активность",done:false},
-  {text:"Время с близкими",done:false},
-  {text:"Подвести итоги дня",done:false}
- ],
- habitDate:today()
-});
-
-let state=defaults();
-
-try{
- const saved=localStorage.getItem("formaLife");
- if(saved)state={...defaults(),...JSON.parse(saved)};
-}catch(e){console.error("Ошибка загрузки данных:",e)}
-
-let page=0,selectedDate=today(),month=new Date();
-
-function save(){
- try{
-  localStorage.setItem("formaLife",JSON.stringify(state));
- }catch(e){
-  alert("Не удалось сохранить данные. Сделайте резервную копию.");
- }
+let state={};
+function load(){
+ try{state=JSON.parse(localStorage.getItem(KEY)||"{}")||{};}catch(e){state={};}
+ // Не удаляем старые поля: расширяем существующее хранилище.
+ for(const [k,v] of Object.entries(defaults))if(state[k]===undefined)state[k]=v;
+ save();
 }
-
-function esc(v=""){
- return String(v).replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
- }[c]));
-}
-
-function money(n){
- return Number(n).toLocaleString("ru-RU")+" ₽";
-}
-
-function getList(k){
- return state.lists[k]||(state.lists[k]=[]);
-}
-
-function go(i){
- page=i;
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function go(page){
+ document.querySelectorAll(".page").forEach(x=>x.classList.toggle("active",x.id===page));
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===page));
  render();
  window.scrollTo({top:0,behavior:"smooth"});
 }
-
-function addItem(k){
- const f=document.getElementById("itemForm");
- if(!f.reportValidity())return;
- getList(k).push({
-  text:f.task.value,
-  date:f.date?.value||today(),
-  detail:f.detail?.value||"",
-  done:false
+document.getElementById("nav").addEventListener("click",e=>{
+ const b=e.target.closest("button[data-page]");if(b)go(b.dataset.page);
+});
+function modal(title,html,callback){
+ document.getElementById("modalTitle").textContent=title;
+ document.getElementById("modalBody").innerHTML=html;
+ document.getElementById("modalSave").onclick=()=>{callback();closeModal();render();};
+ document.getElementById("modalBg").classList.add("show");
+}
+function closeModal(){document.getElementById("modalBg").classList.remove("show");}
+function field(label,name,placeholder="",type="text",value=""){
+ return `<div class="field"><label>${label}</label><input id="${name}" type="${type}" placeholder="${placeholder}" value="${esc(value)}"></div>`;
+}
+function selectField(label,name,options){
+ return `<div class="field"><label>${label}</label><select id="${name}">${options.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join("")}</select></div>`;
+}
+function openTask(){
+ modal("Новая задача",
+ field("Название","tName","Что нужно сделать?")+
+ selectField("Приоритет","tPriority",[["Высокий","Высокий"],["Средний","Средний"],["Низкий","Низкий"]])+
+ field("Дата","tDate","", "date",today())+
+ selectField("Проект","tProject",[["","Без проекта"],...state.projects.map(p=>[p.id,p.name])]),
+ ()=>{
+ const name=document.getElementById("tName").value.trim();if(!name)return;
+ state.lifeTasks.push({id:uid(),name,priority:document.getElementById("tPriority").value,date:document.getElementById("tDate").value||today(),project:document.getElementById("tProject").value,done:false,created:today()});save();
  });
- save();
- render();
 }
-
-function toggleItem(k,i){
- getList(k)[i].done=!getList(k)[i].done;
- save();
- render();
-}
-
-function deleteItem(k,i){
- getList(k).splice(i,1);
- save();
- render();
-}
-
-function taskList(k,dated=false,detail=false){
- let a=getList(k);
- if(k==="today")a=a.filter(x=>x.date===today());
-
- return `<div class="card">
- <form id="itemForm" onsubmit="event.preventDefault();addItem('${k}')">
- <input name="task" type="text" required placeholder="Добавить запись...">
- ${dated?`<input name="date" type="date" value="${today()}">`:""}
- ${detail?`<input name="detail" type="text" placeholder="Детали">`:""}
- <button>Добавить</button>
- </form>
- ${a.length?a.map(x=>{
-  const i=getList(k).indexOf(x);
-  return `<div class="item">
-   <input type="checkbox" ${x.done?"checked":""} onchange="toggleItem('${k}',${i})">
-   <span class="${x.done?"done":""}">${esc(x.text)}
-   ${x.detail?`<div class="muted">${esc(x.detail)}</div>`:""}
-   ${dated?`<div class="muted">${esc(x.date)}</div>`:""}</span>
-   <button class="delete" onclick="deleteItem('${k}',${i})">×</button>
-  </div>`;
- }).join(""):'<p class="muted">Пока записей нет</p>'}
- </div>`;
-}
-
-function stat(label,value,cls=""){
- return `<div class="stat ${cls}"><small>${label}</small><strong>${value}</strong></div>`;
-}
-
-function habitsBlock(){
- return `<div class="card"><h2>Привычки</h2>
- ${state.habits.map((h,i)=>`<div class="item">
- <input type="checkbox" ${h.done?"checked":""} onchange="toggleHabit(${i})">
- <span class="${h.done?"done":""}">${esc(h.text)}</span>
- <button class="delete" onclick="deleteHabit(${i})">×</button>
- </div>`).join("")}
- <form onsubmit="event.preventDefault();addHabit()">
- <input id="newHabit" required placeholder="Новая привычка">
- <button>Добавить</button>
- </form>
- </div>`;
-}
-
-function addHabit(){
- let x=document.getElementById("newHabit");
- if(!x.reportValidity())return;
- state.habits.push({text:x.value,done:false});
- save();render();
-}
-
-function toggleHabit(i){
- state.habits[i].done=!state.habits[i].done;
- save();render();
-}
-
-function deleteHabit(i){
- state.habits.splice(i,1);
- save();render();
-}
-
-function dashboard(){
- const tasks=getList("today").filter(x=>x.date===today());
- const done=tasks.filter(x=>x.done).length;
- const spent=state.finances.filter(x=>x.date===today()&&x.type==="Расход").reduce((s,x)=>s+x.amount,0);
- const habitsDone=state.habits.filter(x=>x.done).length;
- const upcoming=state.events.filter(x=>x.date>=today())
-  .sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")))
-  .slice(0,5);
-
- return `<p class="muted">Управляй временем, целями и ресурсами.</p>
- <div class="stats">
- ${stat("Задачи сегодня",done+"/"+tasks.length)}
- ${stat("Расходы сегодня",money(spent),"red")}
- ${stat("Привычки",habitsDone+"/"+state.habits.length,"neutral")}
- ${stat("События",upcoming.length,"neutral")}
- </div>
- <h2>Главное на сегодня</h2>
- ${taskList("today",true)}
- ${habitsBlock()}
- <div class="card"><h2>Ближайшие события</h2>
- ${upcoming.map(e=>`<p>${esc(e.date)} ${esc(e.time||"")} — ${esc(e.text)}</p>`).join("")||'<p class="muted">Нет запланированных событий</p>'}
- </div>`;
-}
-
-function noteEditor(key,placeholder){
- return `<div class="card">
- <textarea placeholder="${esc(placeholder)}" oninput="updateNote('${key}',this.value)">${esc(state[key]||"")}</textarea>
- <p class="muted">Сохраняется автоматически.</p>
- </div>`;
-}
-
-function updateNote(k,v){
- state[k]=v;
- save();
-}
-
-function addEvent(){
- const f=document.getElementById("eventForm");
- if(!f.reportValidity())return;
- state.events.push({date:selectedDate,time:f.time.value,text:f.event.value});
- save();render();
-}
-
-function deleteEvent(i){
- state.events.splice(i,1);
- save();render();
-}
-
-function changeMonth(n){
- month.setMonth(month.getMonth()+n);
- render();
-}
-
-function calendarPage(){
- const y=month.getFullYear(),m=month.getMonth();
- const first=(new Date(y,m,1).getDay()+6)%7;
- const days=new Date(y,m+1,0).getDate();
- let cells="<div></div>".repeat(first);
-
- for(let d=1;d<=days;d++){
-  const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
-  const ev=state.events.filter(e=>e.date===date);
-  cells+=`<button class="day ${date===selectedDate?"selected":""}" onclick="selectDate('${date}')">
-  ${d}${ev.map(e=>`<small>• ${esc(e.text)}</small>`).join("")}
-  </button>`;
- }
-
- return `<div class="card">
- <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
- <button onclick="changeMonth(-1)">‹</button>
- <h2>${month.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}</h2>
- <button onclick="changeMonth(1)">›</button>
- </div>
- <div class="calendar">
- ${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="muted">${x}</div>`).join("")}
- ${cells}
- </div></div>
- <div class="card"><h2>События · ${selectedDate}</h2>
- <form id="eventForm" onsubmit="event.preventDefault();addEvent()">
- <input name="event" required placeholder="Название события">
- <input name="time" type="time">
- <button>Добавить</button>
- </form>
- ${state.events.map((e,i)=>e.date===selectedDate?`
- <div class="item">
- <span>${esc(e.time||"")} ${esc(e.text)}</span>
- <button class="delete" onclick="deleteEvent(${i})">×</button>
- </div>`:"").join("")||'<p class="muted">Нет событий</p>'}
- </div>`;
-}
-
-function selectDate(d){
- selectedDate=d;
- render();
-}
-
-function addFinance(){
- const f=document.getElementById("financeForm");
- if(!f.reportValidity())return;
- state.finances.push({
-  type:f.type.value,
-  amount:Number(f.amount.value),
-  category:f.category.value,
-  date:f.date.value
+function openGoal(){
+ modal("Новая цель",
+ field("Название цели","gName","Например: выйти на стабильный доход")+
+ selectField("Сфера","gCategory",[["Бизнес","Бизнес"],["Финансы","Финансы"],["Здоровье","Здоровье"],["Семья","Семья"],["Развитие","Развитие"],["Другое","Другое"]])+
+ field("Желаемая дата","gDate","","date")+
+ field("Целевой результат","gTarget","Например: 200 000 ₽ в месяц"),
+ ()=>{
+ const name=document.getElementById("gName").value.trim();if(!name)return;
+ state.goals.push({id:uid(),name,category:document.getElementById("gCategory").value,date:document.getElementById("gDate").value,target:document.getElementById("gTarget").value,progress:0});save();
  });
- save();render();
 }
-
-function deleteFinance(i){
- state.finances.splice(i,1);
- save();render();
+function openProject(){
+ modal("Новый проект",field("Название проекта","pName","Например: FORMA Group")+
+ field("Описание","pDesc","Что нужно реализовать?")+
+ selectField("Статус","pStatus",[["В работе","В работе"],["Планируется","Планируется"],["На паузе","На паузе"]]),
+ ()=>{
+ const name=document.getElementById("pName").value.trim();if(!name)return;
+ state.projects.push({id:uid(),name,desc:document.getElementById("pDesc").value,status:document.getElementById("pStatus").value,progress:0});save();
+ });
 }
-
-function financePage(){
- const inc=state.finances.filter(x=>x.type==="Доход").reduce((s,x)=>s+x.amount,0);
- const out=state.finances.filter(x=>x.type==="Расход").reduce((s,x)=>s+x.amount,0);
-
- return `<div class="stats">
- ${stat("Доходы",money(inc))}
- ${stat("Расходы",money(out),"red")}
- ${stat("Баланс",money(inc-out),"neutral")}
- </div>
- <div class="card">
- <form id="financeForm" onsubmit="event.preventDefault();addFinance()">
- <select name="type"><option>Расход</option><option>Доход</option></select>
- <input name="amount" type="number" min="0.01" step="0.01" required placeholder="Сумма">
- <input name="category" required placeholder="Категория">
- <input name="date" type="date" value="${today()}">
- <button>Добавить</button>
- </form>
- ${state.finances.map((x,i)=>`
- <div class="item">
- <span>${esc(x.category)}<div class="muted">${esc(x.date)} · ${esc(x.type)}</div></span>
- <strong>${money(x.amount)}</strong>
- <button class="delete" onclick="deleteFinance(${i})">×</button>
- </div>`).join("")}
- </div>`;
+function openEvent(){
+ modal("Новое событие",field("Название","eName","Что запланировано?")+field("Дата","eDate","","date",document.getElementById("calendarDate").value||today())+field("Время","eTime","","time"),
+ ()=>{const name=document.getElementById("eName").value.trim();if(!name)return;state.lifeEvents.push({id:uid(),name,date:document.getElementById("eDate").value,time:document.getElementById("eTime").value});save();});
 }
-
-function resultsPage(){
- const all=Object.values(state.lists).flat();
+function openFinance(){
+ modal("Новая операция",selectField("Тип операции","fType",[["income","Доход"],["expense","Расход"],["saving","Накопление"]])+
+ field("Сумма","fAmount","0","number")+
+ field("Категория","fCategory","Например: продукты, работа, транспорт")+
+ field("Дата","fDate","","date",today()),
+ ()=>{const amount=Number(document.getElementById("fAmount").value);if(!amount||amount<0)return;state.transactions.push({id:uid(),type:document.getElementById("fType").value,amount,category:document.getElementById("fCategory").value,date:document.getElementById("fDate").value||today()});save();});
+}
+function openHabit(){
+ modal("Новая привычка",field("Название","hName","Например: тренировка"),
+ ()=>{const name=document.getElementById("hName").value.trim();if(!name)return;state.habits.push({id:uid(),name,history:{}});save();});
+}
+function openNote(){
+ modal("Новая заметка",field("Заголовок","nTitle","Тема заметки")+
+ `<div class="field"><label>Текст</label><textarea id="nText"></textarea></div>`,
+ ()=>{const title=document.getElementById("nTitle").value.trim();if(!title)return;state.notes3.unshift({id:uid(),title,text:document.getElementById("nText").value,date:today()});save();});
+}
+function updateGoal(id,value){const g=state.goals.find(x=>x.id===id);if(g){g.progress=Number(value);save();render();}}
+function updateProject(id,value){const p=state.projects.find(x=>x.id===id);if(p){p.progress=Number(value);save();render();}}
+function toggleTask(id){const t=state.lifeTasks.find(x=>x.id===id);if(t){t.done=!t.done;t.completed=t.done?today():null;save();render();}}
+function deleteItem(collection,id){if(!confirm("Удалить запись?"))return;state[collection]=state[collection].filter(x=>x.id!==id);save();render();}
+function toggleHabit(id){
+ const h=state.habits.find(x=>x.id===id);if(!h)return;
+ h.history=h.history||{};h.history[today()]=!h.history[today()];save();render();
+}
+function saveFocus(v){state.focus=v;save();}
+function saveMonthlyFocus(){state.monthlyFocus=document.getElementById("monthlyFocus").value;save();alert("Фокус сохранён");}
+function setBudget(v){state.budget=Number(v);save();document.getElementById("budgetLabel").textContent=money(v);updateBudgetUI();}
+function setSavingTarget(v){state.savingTarget=Number(v);save();document.getElementById("savingTargetLabel").textContent=money(v);updateBudgetUI();}
+function updateBudgetUI(){
+ const expenses=monthTransactions().filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+ const target=state.savingTarget||1;
+ document.getElementById("budgetSpent").textContent=money(expenses);
+ document.getElementById("budgetProgress").style.width=Math.min(100,expenses/(state.budget||1)*100)+"%";
+ document.getElementById("budgetRemaining").textContent=expenses>(state.budget||0)?"Лимит превышен на "+money(expenses-state.budget):"Осталось в бюджете: "+money(state.budget-expenses);
+ document.getElementById("savingCurrent").textContent=money(state.savings||0);
+ document.getElementById("savingProgress").style.width=Math.min(100,(state.savings||0)/target*100)+"%";
+ document.getElementById("savingPercent").textContent=Math.round((state.savings||0)/target*100)+"% от цели накоплений";
+}
+function monthTransactions(){
+ const m=today().slice(0,7);return state.transactions.filter(x=>(x.date||"").slice(0,7)===m);
+}
+function totals(){
+ const tx=monthTransactions();const income=tx.filter(x=>x.type==="income").reduce((a,x)=>a+x.amount,0);
+ const expense=tx.filter(x=>x.type==="expense").reduce((a,x)=>a+x.amount,0);
+ const savings=tx.filter(x=>x.type==="saving").reduce((a,x)=>a+x.amount,0);
+ return {income,expense,savings,balance:income-expense-savings};
+}
+function render(){
+ const date=new Date();document.getElementById("todayDate").textContent=date.toLocaleDateString("ru-RU",{weekday:"long",day:"numeric",month:"long"});
+ const hour=date.getHours();document.getElementById("greeting").textContent=hour<12?"Доброе утро. Спланируй свой день.":hour<18?"Хорошего дня. Сосредоточься на главном.":"Вечер — время оценить результаты.";
+ renderHome();renderGoals();renderProjects();renderTasks();renderCalendar();renderFinance();renderHealth();renderNotes();renderAnalytics();renderAssistant();
+}
+function renderHome(){
+ const tasks=state.lifeTasks.filter(x=>x.date===today());const done=tasks.filter(x=>x.done).length;
+ const goals=state.goals.filter(x=>x.progress<100);const t=totals();
+ const habits=state.habits;const hd=habits.filter(x=>x.history&&x.history[today()]).length;
+ document.getElementById("homeTasks").textContent=done+"/"+tasks.length;
+ document.getElementById("homeTaskProgress").style.width=(tasks.length?done/tasks.length*100:0)+"%";
+ document.getElementById("homeGoals").textContent=goals.length;
+ document.getElementById("homeBalance").textContent=money(t.balance);
+ document.getElementById("homeHabits").textContent=(habits.length?Math.round(hd/habits.length*100):0)+"%";
+ document.getElementById("homeIncome").textContent=money(t.income);
+ document.getElementById("focusInput").value=state.focus||"";
+ document.getElementById("homeTaskList").innerHTML=tasks.length?tasks.slice(0,6).map(taskHTML).join(""):'<div class="empty">На сегодня задач пока нет.</div>';
+ document.getElementById("homeGoalList").innerHTML=goals.length?goals.slice(0,4).map(g=>`<div class="goal"><div class="goal-title">${esc(g.name)}</div><div class="progress"><span style="width:${g.progress}%"></span></div><div class="goal-meta"><span>${esc(g.category||"Цель")}</span><b>${g.progress}%</b></div></div>`).join(""):'<div class="empty">Добавь свою первую цель.</div>';
+ document.getElementById("homeFinanceBars").innerHTML=`<div class="bar-row"><span>Доходы</span><div class="bar"><span style="width:${Math.min(100,t.income/Math.max(1,t.income,t.expense)*100)}%"></span></div><b>${money(t.income)}</b></div><div class="bar-row"><span>Расходы</span><div class="bar"><span style="width:${Math.min(100,t.expense/Math.max(1,t.income,t.expense)*100)}%;background:var(--red)"></span></div><b>${money(t.expense)}</b></div>`;
+}
+function taskHTML(t){
+ return `<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><span class="task-name">${esc(t.name)}</span><span class="tag ${t.priority==="Высокий"?"orange-tag":""}">${esc(t.priority||"Средний")}</span></div>`;
+}
+function renderGoals(){
+ const all=state.goals,active=all.filter(x=>x.progress<100),avg=all.length?Math.round(all.reduce((a,x)=>a+(Number(x.progress)||0),0)/all.length):0;
+ document.getElementById("goalCount").textContent=all.length;document.getElementById("goalActive").textContent=active.length;document.getElementById("goalAverage").textContent=avg+"%";
+ document.getElementById("goalList").innerHTML=all.length?all.map(g=>`<div class="goal"><div class="row between"><div><div class="goal-title">${esc(g.name)}</div><div class="muted small">${esc(g.category||"")} ${g.date?"· до "+esc(g.date):""}</div></div><button class="btn smallbtn danger" onclick="deleteItem('goals','${g.id}')">Удалить</button></div><div class="row between" style="margin-top:13px"><span class="muted small">Прогресс цели</span><strong class="blue">${g.progress}%</strong></div><input type="range" min="0" max="100" step="5" value="${g.progress}" oninput="this.nextElementSibling.textContent=this.value+'%'" onchange="updateGoal('${g.id}',this.value)"><div class="muted small">${esc(g.target||"Целевой результат не указан")}</div></div>`).join(""):'<div class="empty">Пока нет целей. Добавь первую.</div>';
+}
+function renderProjects(){
+ document.getElementById("projectList").innerHTML=state.projects.length?state.projects.map(p=>`<div class="card"><div class="row between"><span class="tag">${esc(p.status)}</span><button class="btn smallbtn danger" onclick="deleteItem('projects','${p.id}')">Удалить</button></div><h2 style="margin-top:15px">${esc(p.name)}</h2><p class="muted small">${esc(p.desc||"Описание не добавлено")}</p><div class="row between"><span class="muted small">Прогресс</span><b class="blue">${p.progress}%</b></div><input type="range" min="0" max="100" step="5" value="${p.progress}" onchange="updateProject('${p.id}',this.value)"><div class="progress"><span style="width:${p.progress}%"></span></div></div>`).join(""):'<div class="card empty">Создай первый проект.</div>';
+}
+function renderTasks(){
+ const all=state.lifeTasks;const filter=document.getElementById("taskFilter")?.value||"all";
  const done=all.filter(x=>x.done).length;
- const pct=all.length?Math.round(done/all.length*100):0;
-
- return `<div class="stats">
- ${stat("Всего задач",all.length)}
- ${stat("Выполнено",done)}
- ${stat("Прогресс",pct+"%")}
- </div>
- <div class="card">
- <h2>Общий прогресс</h2>
- <div class="progress"><div style="width:${pct}%"></div></div>
- </div>
- <h2>Итоги и рефлексия</h2>
- ${noteEditor("review","Что получилось? Что можно улучшить? Какие выводы?")}`;
+ document.getElementById("taskTotal").textContent=all.length;document.getElementById("taskDone").textContent=done;document.getElementById("taskLeft").textContent=all.length-done;
+ let list=all;
+ if(filter==="today")list=all.filter(x=>x.date===today());
+ if(filter==="open")list=all.filter(x=>!x.done);
+ if(filter==="done")list=all.filter(x=>x.done);
+ list=[...list].sort((a,b)=>(a.done-b.done)||(a.date||"").localeCompare(b.date||""));
+ document.getElementById("taskList").innerHTML=list.length?list.map(t=>`<div class="task ${t.done?"done":""}"><input type="checkbox" ${t.done?"checked":""} onchange="toggleTask('${t.id}')"><span class="task-name">${esc(t.name)}<div class="muted small">${esc(t.date||"Без даты")}${t.project?" · "+esc(state.projects.find(p=>p.id===t.project)?.name||""):""}</div></span><span class="tag ${t.priority==="Высокий"?"orange-tag":""}">${esc(t.priority||"Средний")}</span><button class="btn smallbtn danger" onclick="deleteItem('lifeTasks','${t.id}')">×</button></div>`).join(""):'<div class="empty">Задач не найдено.</div>';
 }
-
+function renderCalendar(){
+ const input=document.getElementById("calendarDate");if(!input.value)input.value=today();
+ const d=input.value;const events=state.lifeEvents.filter(x=>x.date===d).sort((a,b)=>(a.time||"").localeCompare(b.time||""));
+ document.getElementById("eventList").innerHTML=events.length?events.map(e=>`<div class="task"><span class="tag">${esc(e.time||"Без времени")}</span><span class="task-name">${esc(e.name)}</span><button class="btn smallbtn danger" onclick="deleteItem('lifeEvents','${e.id}')">×</button></div>`).join(""):'<div class="empty">На эту дату событий нет.</div>';
+}
+function renderFinance(){
+ const t=totals();
+ document.getElementById("finIncome").textContent=money(t.income);document.getElementById("finExpense").textContent=money(t.expense);document.getElementById("finBalance").textContent=money(t.balance);document.getElementById("finSavings").textContent=money((state.savings||0)+t.savings);
+ document.getElementById("budgetSlider").value=state.budget;document.getElementById("budgetLabel").textContent=money(state.budget);
+ document.getElementById("savingTargetSlider").value=state.savingTarget;document.getElementById("savingTargetLabel").textContent=money(state.savingTarget);
+ updateBudgetUI();
+ document.getElementById("financeBars").innerHTML=`<div class="bar-row"><span>Доходы</span><div class="bar"><span style="width:${Math.min(100,t.income/Math.max(1,t.income,t.expense)*100)}%"></span></div><b>${money(t.income)}</b></div><div class="bar-row"><span>Расходы</span><div class="bar"><span style="width:${Math.min(100,t.expense/Math.max(1,t.income,t.expense)*100)}%;background:var(--red)"></span></div><b>${money(t.expense)}</b></div><div class="bar-row"><span>Накопления</span><div class="bar"><span style="width:${Math.min(100,t.savings/Math.max(1,t.income)*100)}%;background:var(--green)"></span></div><b>${money(t.savings)}</b></div>`;
+ const tx=[...state.transactions].sort((a,b)=>(b.date||"").localeCompare(a.date||"")).slice(0,8);
+ document.getElementById("financeList").innerHTML=tx.length?tx.map(x=>`<div class="task"><span class="task-name">${esc(x.category||"Операция")}<div class="muted small">${esc(x.date)}</div></span><b class="${x.type==="income"?"green":x.type==="expense"?"red":"blue"}">${x.type==="expense"?"−":"+"}${money(x.amount)}</b><button class="btn smallbtn danger" onclick="deleteItem('transactions','${x.id}')">×</button></div>`).join(""):'<div class="empty">Операций пока нет.</div>';
+}
+function renderHealth(){
+ const habits=state.habits,done=habits.filter(x=>x.history&&x.history[today()]).length;
+ document.getElementById("habitCount").textContent=habits.length;document.getElementById("habitDone").textContent=done;document.getElementById("habitPercent").textContent=(habits.length?Math.round(done/habits.length*100):0)+"%";
+ document.getElementById("habitList").innerHTML=habits.length?habits.map(h=>`<div class="task"><input type="checkbox" ${h.history&&h.history[today()]?"checked":""} onchange="toggleHabit('${h.id}')"><span class="task-name">${esc(h.name)}</span><span class="tag">${h.history&&h.history[today()]?"Выполнено":"Сегодня"}</span><button class="btn smallbtn danger" onclick="deleteItem('habits','${h.id}')">×</button></div>`).join(""):'<div class="empty">Добавь привычки, которые хочешь развивать.</div>';
+}
+function renderNotes(){
+ document.getElementById("noteList").innerHTML=state.notes3.length?state.notes3.map(n=>`<div class="card"><div class="row between"><span class="muted small">${esc(n.date)}</span><button class="btn smallbtn danger" onclick="deleteItem('notes3','${n.id}')">Удалить</button></div><h2 style="margin-top:12px">${esc(n.title)}</h2><div class="muted small" style="white-space:pre-wrap">${esc(n.text)}</div></div>`).join(""):'<div class="card empty">Заметок пока нет.</div>';
+}
+function chart(svgId,values,labels){
+ const svg=document.getElementById(svgId),w=500,h=220,left=38,right=15,top=15,bottom=30;
+ const max=Math.max(1,...values),min=Math.min(0,...values),range=Math.max(1,max-min);
+ const x=i=>left+i*(w-left-right)/Math.max(1,values.length-1);
+ const y=v=>top+(max-v)*(h-top-bottom)/range;
+ let grid="";
+ for(let i=0;i<5;i++){let yy=top+i*(h-top-bottom)/4;grid+=`<line class="gridline" x1="${left}" y1="${yy}" x2="${w-right}" y2="${yy}"/>`;}
+ const points=values.map((v,i)=>`${x(i)},${y(v)}`).join(" ");
+ const area=`${left},${h-bottom} ${points} ${x(values.length-1)},${h-bottom}`;
+ svg.innerHTML=`<defs><linearGradient id="chartGradient" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#5795f7" stop-opacity=".35"/><stop offset="100%" stop-color="#5795f7" stop-opacity="0"/></linearGradient></defs>${grid}<polygon class="area" points="${area}"/><polyline class="line" points="${points}"/>${values.map((v,i)=>`<circle class="dot" cx="${x(i)}" cy="${y(v)}" r="4"><title>${labels[i]}: ${v}</title></circle>`).join("")}${labels.map((l,i)=>`<text x="${x(i)}" y="${h-7}" text-anchor="middle">${l}</text>`).join("")}`;
+}
+function renderAnalytics(){
+ const tasks=state.lifeTasks,done=tasks.filter(x=>x.done).length;
+ const tp=tasks.length?Math.round(done/tasks.length*100):0;
+ const gp=state.goals.length?Math.round(state.goals.reduce((a,x)=>a+x.progress,0)/state.goals.length):0;
+ const t=totals();
+ document.getElementById("analyticsTasks").textContent=tp+"%";document.getElementById("analyticsGoals").textContent=gp+"%";document.getElementById("analyticsBalance").textContent=money(t.balance);
+ const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setDate(1);d.setMonth(d.getMonth()-i);months.push(d.toISOString().slice(0,7));}
+ const monthLabels=months.map(m=>m.slice(5));
+ const net=months.map(m=>state.transactions.filter(x=>(x.date||"").slice(0,7)===m).reduce((a,x)=>a+(x.type==="income"?x.amount:x.type==="expense"?-x.amount:0),0));
+ chart("moneyChart",net,monthLabels);
+ const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+ const taskCounts=days.map(d=>{const a=tasks.filter(x=>x.date===d);return a.length?Math.round(a.filter(x=>x.done).length/a.length*100):0;});
+ chart("taskChart",taskCounts,days.map(d=>d.slice(5)));
+ const priorities=["Высокий","Средний","Низкий"];
+ document.getElementById("priorityBars").innerHTML=priorities.map(p=>{const n=tasks.filter(x=>x.priority===p).length;return `<div class="bar-row"><span>${p}</span><div class="bar"><span style="width:${tasks.length?n/tasks.length*100:0}%"></span></div><b>${n}</b></div>`;}).join("");
+ document.getElementById("goalBars").innerHTML=state.goals.length?state.goals.map(g=>`<div class="bar-row"><span>${esc(g.name.slice(0,15))}</span><div class="bar"><span style="width:${g.progress}%"></span></div><b>${g.progress}%</b></div>`).join(""):'<div class="empty">Добавь цели для анализа.</div>';
+}
+function generateInsights(){
+ const out=[];const tasks=state.lifeTasks;const todayTasks=tasks.filter(x=>x.date===today());const pending=todayTasks.filter(x=>!x.done);
+ const goals=state.goals;const stalled=goals.filter(x=>x.progress<30);
+ const t=totals();const habits=state.habits;const hd=habits.filter(x=>x.history&&x.history[today()]).length;
+ if(!todayTasks.length)out.push(["warn","На сегодня нет запланированных задач. Добавь 1–3 конкретных действия, которые приблизят тебя к важным целям."]);
+ else if(!pending.length)out.push(["good","Все задачи на сегодня выполнены. Отличная возможность заняться следующим шагом по одной из целей."]);
+ else out.push(["","На сегодня осталось "+pending.length+" невыполненных задач. Начни с задачи с высоким приоритетом."]);
+ if(!goals.length)out.push(["warn","У тебя пока нет долгосрочных целей. Определи несколько ориентиров на ближайшие 3–12 месяцев."]);
+ else if(stalled.length)out.push(["warn","Есть цели с прогрессом меньше 30%. Возможно, стоит разбить их на небольшие измеримые этапы."]);
+ else out.push(["good","Цели заведены. Поддерживай регулярное движение и обновляй прогресс после важных результатов."]);
+ if(t.expense>(state.budget||0))out.push(["warn","Расходы текущего месяца превышают заданный бюджет. Пересмотри необязательные траты или скорректируй лимит."]);
+ else out.push(["","В рамках текущего бюджета осталось "+money((state.budget||0)-t.expense)+"."]);
+ if(habits.length&&hd===0)out.push(["warn","Сегодня ещё не отмечена ни одна привычка. Выбери одну небольшую полезную практику и выполни её."]);
+ else if(habits.length)out.push(["good","Сегодня выполнено привычек: "+hd+" из "+habits.length+"."]);
+ if(tasks.length&&tasks.filter(x=>x.done).length/tasks.length<.4)out.push(["","Доля выполненных задач пока ниже 40%. Проверь, не слишком ли много задач ты планируешь одновременно."]);
+ document.getElementById("insights").innerHTML=out.map(x=>`<div class="insight ${x[0]}">${x[1]}</div>`).join("");
+}
+function renderAssistant(){
+ document.getElementById("monthlyFocus").value=state.monthlyFocus||"";
+ generateInsights();
+}
 function exportData(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob);
- const a=document.createElement("a");
- a.href=url;a.download="forma-life-backup.json";a.click();
- setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="forma-life-backup-"+today()+".json";a.click();URL.revokeObjectURL(a.href);
 }
-
-function importData(input){
- const f=input.files[0];
- if(!f)return;
- const reader=new FileReader();
-
- reader.onload=()=>{
-  try{
-   const data=JSON.parse(reader.result);
-   if(!data.lists||!Array.isArray(data.finances))throw Error();
-   if(confirm("Заменить текущие данные резервной копией?")){
-    state={...defaults(),...data};
-    save();render();
-   }
-  }catch(e){
-   alert("Неверный файл резервной копии.");
-  }
- };
- reader.readAsText(f);
+function importData(){
+ const f=document.getElementById("importFile").files[0];if(!f){alert("Выбери JSON-файл");return;}
+ const r=new FileReader();r.onload=()=>{try{const incoming=JSON.parse(r.result);if(!confirm("Импорт объединит новые данные с текущими. Продолжить?"))return;state={...state,...incoming};for(const [k,v] of Object.entries(defaults))if(state[k]===undefined)state[k]=v;save();render();alert("Данные импортированы");}catch(e){alert("Не удалось прочитать файл JSON");}};r.readAsText(f);
 }
-
-function render(){
- if(state.habitDate!==today()){
-  state.habits.forEach(h=>h.done=false);
-  state.habitDate=today();
-  save();
- }
-
- document.getElementById("navigation").innerHTML=
- pages.map((x,i)=>`
- <button class="${page===i?"active":""}" onclick="go(${i})">${icons[i]} ${x}</button>
- `).join("")+
- `<button onclick="exportData()">↓ Экспорт</button>
- <button onclick="document.getElementById('importFile').click()">↑ Импорт</button>
- <input id="importFile" type="file" accept=".json" hidden onchange="importData(this)">`;
-
- document.getElementById("pageTitle").textContent=pages[page];
-
- const content=[
-  dashboard(),
-  taskList("work",true,true),
-  calendarPage(),
-  taskList("products",false,true),
-  taskList("care",true,true),
-  taskList("sport",true,true),
-  noteEditor("notes","Идеи, мысли, планы, полезная информация..."),
-  financePage(),
-  resultsPage(),
-  noteEditor("rules","Мои принципы, правила и договорённости с собой...")
- ];
-
- document.getElementById("content").innerHTML=content[page];
+function resetNewData(){
+ if(!confirm("Удалить цели, проекты, задачи, операции, привычки и заметки новой версии? Старые поля хранилища останутся."))return;
+ for(const k of Object.keys(defaults))state[k]=defaults[k];save();render();
 }
-
-document.getElementById("currentDate").textContent=
- new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
-
+load();
 render();
 </script>
 </body>
