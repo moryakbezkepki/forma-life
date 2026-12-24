@@ -3,57 +3,161 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090b10">
 <title>FORMA LIFE</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 10% 0%,#101b36,transparent 42%),radial-gradient(ellipse at 95% 90%,#260c18,transparent 35%),#050609;color:#fff;font-family:Arial,sans-serif;min-height:100vh}
-header{max-width:1500px;margin:auto;padding:25px 30px;display:flex;justify-content:space-between;align-items:center}
-.logo{font-size:25px;font-weight:bold;letter-spacing:3px}
-.wrapper{max-width:1500px;width:94%;margin:10px auto 40px}
-nav{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;padding:12px;margin-bottom:30px;border:1px solid #ffffff18;border-radius:20px;background:#ffffff0b;backdrop-filter:blur(25px)}
-button{font:inherit;border:1px solid transparent;border-radius:11px;padding:12px;background:#ffffff0c;color:#c7d0df;cursor:pointer;transition:.2s}
-button:hover{background:#ffffff20;color:white}
-nav button{font-size:12px;padding:13px 5px}
-nav button.active{background:linear-gradient(135deg,#2867e8,#173b91);color:white;border-color:#5791ff;box-shadow:0 0 20px #2867e855;font-weight:bold}
-h1{font-size:34px;letter-spacing:-1px;margin:0 0 8px}
-h2{font-size:19px;color:#f4f6fb}
-.card{background:linear-gradient(135deg,#ffffff12,#ffffff05);border:1px solid #ffffff19;border-radius:19px;padding:22px;margin-bottom:17px;backdrop-filter:blur(22px);box-shadow:0 12px 35px #00000025}
-.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0}
-.stat{padding:24px;min-height:135px;border-radius:19px;border:1px solid #ffffff25;background:linear-gradient(135deg,#174cb4,#10234d);box-shadow:0 8px 30px #174cb433}
-.stat small{color:#c8d9ff;font-size:12px;text-transform:uppercase;letter-spacing:1.5px}
-.stat strong{display:block;font-size:clamp(25px,3vw,38px);color:white;margin-top:15px;overflow-wrap:anywhere}
-.stat.red{background:linear-gradient(135deg,#a62b42,#501321)}
-.stat.neutral{background:linear-gradient(135deg,#252f42,#111722)}
-form{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:15px}
-input,textarea,select{font:inherit;padding:12px 14px;border:1px solid #ffffff25;border-radius:10px;background:#ffffff0b;color:white;outline:none}
-input:focus,textarea:focus,select:focus{border-color:#4285ff}
-input::placeholder,textarea::placeholder{color:#778398}
-input[type=text]{flex:1;min-width:130px}
-input[type=checkbox]{accent-color:#367aff}
-select option{background:#151a25;color:white}
-textarea{width:100%;min-height:240px;resize:vertical}
-.item{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #ffffff12}
-.item span{flex:1;overflow-wrap:anywhere}
-.done{text-decoration:line-through;color:#778398}
-.delete{background:#a52c3b25;color:#ff6578;padding:6px 12px}
-.muted{color:#8793a7;font-size:13px}
-.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.day{background:#ffffff0b;color:white;min-height:65px;text-align:left;border:1px solid #ffffff12;padding:6px}
-.day.selected{background:linear-gradient(135deg,#2867e8,#173b91);border-color:#5791ff}
-.day small{display:block;font-size:10px;margin-top:5px;overflow-wrap:anywhere}
-.progress{height:9px;background:#ffffff15;border-radius:20px;overflow:hidden}
-.progress div{height:100%;background:linear-gradient(90deg,#2867e8,#83b1ff);border-radius:20px}
-footer{color:#66748a;font-size:12px;margin-top:30px}
-@media(max-width:1000px){nav{grid-template-columns:repeat(5,minmax(0,1fr))}}
+:root{
+ --bg:#090b10;
+ --surface:#11151e;
+ --surface2:#171d29;
+ --border:rgba(255,255,255,.075);
+ --text:#f3f5fa;
+ --muted:#8993a5;
+ --blue:#548bff;
+ --blue2:#8db4ff;
+ --red:#f16b79;
+ --radius:22px;
+}
+html{min-height:100%;scroll-behavior:smooth}
+body{
+ margin:0;min-height:100vh;color:var(--text);
+ background:
+ radial-gradient(ellipse at 12% 0%,rgba(44,91,180,.19),transparent 38%),
+ radial-gradient(ellipse at 95% 85%,rgba(114,39,70,.10),transparent 35%),
+ var(--bg);
+ font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ letter-spacing:-.2px;-webkit-font-smoothing:antialiased;
+}
+header{
+ max-width:1540px;margin:auto;padding:30px 34px 22px;
+ display:flex;align-items:center;justify-content:space-between;
+}
+.logo{
+ font-size:23px;font-weight:800;letter-spacing:3px;
+ background:linear-gradient(110deg,#fff 20%,#8daeff 100%);
+ -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+#currentDate{
+ padding:9px 15px;border:1px solid var(--border);
+ border-radius:30px;background:rgba(255,255,255,.035);
+ font-size:12px;
+}
+.wrapper{width:94%;max-width:1470px;margin:12px auto 55px}
+nav{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
+ gap:9px;padding:13px;margin-bottom:38px;
+ border:1px solid var(--border);border-radius:23px;
+ background:rgba(18,23,33,.78);
+ backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px);
+ box-shadow:0 15px 50px rgba(0,0,0,.2);
+}
+button{
+ font:inherit;color:#b6c0d0;background:rgba(255,255,255,.045);
+ border:1px solid transparent;border-radius:13px;padding:12px 15px;
+ cursor:pointer;transition:background .2s,color .2s,border-color .2s,transform .2s;
+}
+button:hover{color:white;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.09)}
+button:active{transform:scale(.97)}
+nav button{min-height:45px;font-size:12px;font-weight:600;white-space:nowrap}
+nav button.active{
+ color:white;background:linear-gradient(135deg,#356fdf,#214ba1);
+ border-color:rgba(117,165,255,.35);
+ box-shadow:0 5px 22px rgba(49,105,218,.24);
+}
+h1{margin:0 0 12px;font-size:clamp(29px,3vw,40px);line-height:1.15;font-weight:750;letter-spacing:-1.5px}
+h2{margin:0 0 18px;color:#e9edf6;font-size:18px;font-weight:650;letter-spacing:-.5px}
+.card{
+ padding:25px;margin-bottom:18px;border:1px solid var(--border);
+ border-radius:var(--radius);
+ background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);
+ box-shadow:0 12px 40px rgba(0,0,0,.13);
+}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px;margin:25px 0 34px}
+.stat{
+ position:relative;overflow:hidden;padding:25px;min-height:145px;
+ border-radius:21px;border:1px solid rgba(126,165,255,.16);
+ background:linear-gradient(135deg,#193c78,#142442 75%);
+ box-shadow:0 12px 32px rgba(16,54,119,.15);
+}
+.stat:after{
+ content:"";position:absolute;width:130px;height:130px;right:-48px;top:-55px;
+ border-radius:50%;background:rgba(125,170,255,.09);filter:blur(3px);
+}
+.stat small{display:block;color:#c1d5ff;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase}
+.stat strong{
+ position:relative;z-index:1;display:block;margin-top:21px;color:#fff;
+ font-size:clamp(27px,3vw,39px);font-weight:750;letter-spacing:-1.5px;overflow-wrap:anywhere;
+}
+.stat.red{background:linear-gradient(135deg,#762c40,#351924);border-color:rgba(255,112,135,.13)}
+.stat.red small{color:#ffd0d8}
+.stat.neutral{background:linear-gradient(135deg,#252e40,#171d29);border-color:rgba(255,255,255,.08)}
+.stat.neutral small{color:#b7c2d5}
+form{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:17px}
+input,textarea,select{
+ min-width:0;padding:13px 15px;color:white;background:rgba(0,0,0,.22);
+ border:1px solid rgba(255,255,255,.10);border-radius:12px;
+ outline:none;font:inherit;transition:border-color .2s,background .2s;
+}
+input:focus,textarea:focus,select:focus{border-color:rgba(84,139,255,.8);background:rgba(37,76,145,.13)}
+input::placeholder,textarea::placeholder{color:#737f93}
+input[type=text]{flex:1;min-width:140px}
+input[type=checkbox]{flex:0 0 auto;width:18px;height:18px;accent-color:var(--blue);cursor:pointer}
+select option{color:white;background:#171d29}
+textarea{width:100%;min-height:260px;resize:vertical;line-height:1.7}
+.item{display:flex;align-items:center;gap:13px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.065)}
+.item:last-child{border-bottom:0}
+.item span{flex:1;min-width:0;overflow-wrap:anywhere;line-height:1.5}
+.done{color:#727e91;text-decoration:line-through}
+.delete{
+ padding:7px 12px;color:#ff8b98;background:rgba(208,57,79,.10);
+ border:1px solid rgba(208,57,79,.12);border-radius:10px;font-size:17px;
+}
+.delete:hover{color:white;background:rgba(208,57,79,.3)}
+.muted{color:var(--muted);font-size:13px;line-height:1.5}
+.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:7px}
+.day{
+ min-width:0;min-height:75px;padding:9px;color:#dce4f2;text-align:left;
+ background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.055);border-radius:13px;
+}
+.day:hover{background:rgba(84,139,255,.13);border-color:rgba(84,139,255,.3)}
+.day.selected{
+ color:white;background:linear-gradient(145deg,#356fdf,#214ba1);
+ border-color:rgba(117,165,255,.5);box-shadow:0 5px 18px rgba(49,105,218,.2);
+}
+.day small{display:block;margin-top:7px;color:#a9c7ff;font-size:10px;line-height:1.3;overflow-wrap:anywhere}
+.progress{height:10px;overflow:hidden;border-radius:30px;background:rgba(255,255,255,.09)}
+.progress div{
+ height:100%;border-radius:30px;background:linear-gradient(90deg,#3978f2,#8cb8ff);
+ box-shadow:0 0 15px rgba(84,139,255,.4);transition:width .4s ease;
+}
+footer{padding:20px 4px;color:#586477;font-size:10px;letter-spacing:2px;text-align:center}
+@media(min-width:1000px){nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:999px){nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:600px){
- header{padding:18px 12px}.wrapper{width:96%}
- nav{gap:5px;padding:8px;margin-bottom:22px}
- nav button{font-size:10px;padding:11px 2px}
- h1{font-size:27px}.stats{gap:9px}
- .stat{padding:15px;min-height:110px}
- .stat strong{font-size:25px}
- .card{padding:15px}.day{min-height:45px;padding:4px}
+ header{padding:21px 14px 16px}
+ .logo{font-size:19px;letter-spacing:2px}
+ #currentDate{padding:7px 10px;font-size:10px}
+ .wrapper{width:calc(100% - 22px);margin-top:8px}
+ nav{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:9px;margin-bottom:27px;border-radius:18px}
+ nav button{min-width:0;min-height:43px;padding:9px 3px;font-size:10px;border-radius:11px;white-space:normal}
+ h1{font-size:29px;margin-bottom:10px}
+ h2{font-size:16px}
+ .stats{gap:9px;margin:20px 0 27px}
+ .stat{min-height:112px;padding:16px;border-radius:17px}
+ .stat small{font-size:9px;letter-spacing:1px}
+ .stat strong{margin-top:17px;font-size:25px}
+ .card{padding:17px;margin-bottom:13px;border-radius:18px}
+ form{gap:8px}
+ form input,form select{flex:1 1 100%;width:100%}
+ form button{width:100%;min-height:44px}
+ .item{gap:10px;padding:13px 0}
+ .calendar{gap:4px}
+ .day{min-height:48px;padding:5px 3px;border-radius:9px;font-size:12px}
+ .day small{margin-top:4px;font-size:8px}
+ textarea{min-height:220px}
 }
 </style>
 </head>
@@ -73,69 +177,154 @@ footer{color:#66748a;font-size:12px;margin-top:30px}
 <script>
 const pages=["Сегодня","Работа","Календарь","Продукты","Забота","Спорт","Заметки","Деньги","Итоги","Правила"];
 const icons=["◉","▣","▦","▤","♡","◇","✎","₽","↗","☰"];
+
 const today=()=>{
- let d=new Date();d.setMinutes(d.getMinutes()-d.getTimezoneOffset());return d.toISOString().slice(0,10);
+ let d=new Date();
+ d.setMinutes(d.getMinutes()-d.getTimezoneOffset());
+ return d.toISOString().slice(0,10);
 };
+
 const defaults=()=>({
  lists:{},events:[],finances:[],notes:"",rules:"",review:"",
- habits:[{text:"Выпить воду",done:false},{text:"Физическая активность",done:false},{text:"Время с близкими",done:false},{text:"Подвести итоги дня",done:false}],
+ habits:[
+  {text:"Выпить воду",done:false},
+  {text:"Физическая активность",done:false},
+  {text:"Время с близкими",done:false},
+  {text:"Подвести итоги дня",done:false}
+ ],
  habitDate:today()
 });
+
 let state=defaults();
+
 try{
  const saved=localStorage.getItem("formaLife");
  if(saved)state={...defaults(),...JSON.parse(saved)};
-}catch(e){}
+}catch(e){console.error("Ошибка загрузки данных:",e)}
+
 let page=0,selectedDate=today(),month=new Date();
-function save(){try{localStorage.setItem("formaLife",JSON.stringify(state));}catch(e){alert("Не удалось сохранить данные. Сделайте резервную копию.");}}
-function esc(v=""){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function money(n){return Number(n).toLocaleString("ru-RU")+" ₽";}
-function getList(k){return state.lists[k]||(state.lists[k]=[]);}
-function go(i){page=i;render();}
-function addItem(k){
- const f=document.getElementById("itemForm");if(!f.reportValidity())return;
- getList(k).push({text:f.task.value,date:f.date?.value||today(),detail:f.detail?.value||"",done:false});
- save();render();
+
+function save(){
+ try{
+  localStorage.setItem("formaLife",JSON.stringify(state));
+ }catch(e){
+  alert("Не удалось сохранить данные. Сделайте резервную копию.");
+ }
 }
-function toggleItem(k,i){getList(k)[i].done=!getList(k)[i].done;save();render();}
-function deleteItem(k,i){getList(k).splice(i,1);save();render();}
+
+function esc(v=""){
+ return String(v).replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function money(n){
+ return Number(n).toLocaleString("ru-RU")+" ₽";
+}
+
+function getList(k){
+ return state.lists[k]||(state.lists[k]=[]);
+}
+
+function go(i){
+ page=i;
+ render();
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function addItem(k){
+ const f=document.getElementById("itemForm");
+ if(!f.reportValidity())return;
+ getList(k).push({
+  text:f.task.value,
+  date:f.date?.value||today(),
+  detail:f.detail?.value||"",
+  done:false
+ });
+ save();
+ render();
+}
+
+function toggleItem(k,i){
+ getList(k)[i].done=!getList(k)[i].done;
+ save();
+ render();
+}
+
+function deleteItem(k,i){
+ getList(k).splice(i,1);
+ save();
+ render();
+}
+
 function taskList(k,dated=false,detail=false){
- const a=getList(k);
+ let a=getList(k);
+ if(k==="today")a=a.filter(x=>x.date===today());
+
  return `<div class="card">
  <form id="itemForm" onsubmit="event.preventDefault();addItem('${k}')">
  <input name="task" type="text" required placeholder="Добавить запись...">
  ${dated?`<input name="date" type="date" value="${today()}">`:""}
  ${detail?`<input name="detail" type="text" placeholder="Детали">`:""}
- <button>Добавить</button></form>
- ${a.length?a.map((x,i)=>`<div class="item">
- <input type="checkbox" ${x.done?"checked":""} onchange="toggleItem('${k}',${i})">
- <span class="${x.done?"done":""}">${esc(x.text)}
- ${x.detail?`<div class="muted">${esc(x.detail)}</div>`:""}
- ${dated?`<div class="muted">${x.date}</div>`:""}</span>
- <button class="delete" onclick="deleteItem('${k}',${i})">×</button></div>`).join(""):'<p class="muted">Пока записей нет</p>'}
+ <button>Добавить</button>
+ </form>
+ ${a.length?a.map(x=>{
+  const i=getList(k).indexOf(x);
+  return `<div class="item">
+   <input type="checkbox" ${x.done?"checked":""} onchange="toggleItem('${k}',${i})">
+   <span class="${x.done?"done":""}">${esc(x.text)}
+   ${x.detail?`<div class="muted">${esc(x.detail)}</div>`:""}
+   ${dated?`<div class="muted">${esc(x.date)}</div>`:""}</span>
+   <button class="delete" onclick="deleteItem('${k}',${i})">×</button>
+  </div>`;
+ }).join(""):'<p class="muted">Пока записей нет</p>'}
  </div>`;
 }
+
 function stat(label,value,cls=""){
  return `<div class="stat ${cls}"><small>${label}</small><strong>${value}</strong></div>`;
 }
+
 function habitsBlock(){
  return `<div class="card"><h2>Привычки</h2>
  ${state.habits.map((h,i)=>`<div class="item">
  <input type="checkbox" ${h.done?"checked":""} onchange="toggleHabit(${i})">
  <span class="${h.done?"done":""}">${esc(h.text)}</span>
- <button class="delete" onclick="deleteHabit(${i})">×</button></div>`).join("")}
- <form onsubmit="event.preventDefault();addHabit()"><input id="newHabit" required placeholder="Новая привычка"><button>Добавить</button></form>
+ <button class="delete" onclick="deleteHabit(${i})">×</button>
+ </div>`).join("")}
+ <form onsubmit="event.preventDefault();addHabit()">
+ <input id="newHabit" required placeholder="Новая привычка">
+ <button>Добавить</button>
+ </form>
  </div>`;
 }
-function addHabit(){let x=document.getElementById("newHabit");if(!x.reportValidity())return;state.habits.push({text:x.value,done:false});save();render();}
-function toggleHabit(i){state.habits[i].done=!state.habits[i].done;save();render();}
-function deleteHabit(i){state.habits.splice(i,1);save();render();}
+
+function addHabit(){
+ let x=document.getElementById("newHabit");
+ if(!x.reportValidity())return;
+ state.habits.push({text:x.value,done:false});
+ save();render();
+}
+
+function toggleHabit(i){
+ state.habits[i].done=!state.habits[i].done;
+ save();render();
+}
+
+function deleteHabit(i){
+ state.habits.splice(i,1);
+ save();render();
+}
+
 function dashboard(){
  const tasks=getList("today").filter(x=>x.date===today());
  const done=tasks.filter(x=>x.done).length;
  const spent=state.finances.filter(x=>x.date===today()&&x.type==="Расход").reduce((s,x)=>s+x.amount,0);
  const habitsDone=state.habits.filter(x=>x.done).length;
- const upcoming=state.events.filter(x=>x.date>=today()).sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)).slice(0,5);
+ const upcoming=state.events.filter(x=>x.date>=today())
+  .sort((a,b)=>(a.date+(a.time||"")).localeCompare(b.date+(b.time||"")))
+  .slice(0,5);
+
  return `<p class="muted">Управляй временем, целями и ресурсами.</p>
  <div class="stats">
  ${stat("Задачи сегодня",done+"/"+tasks.length)}
@@ -143,109 +332,211 @@ function dashboard(){
  ${stat("Привычки",habitsDone+"/"+state.habits.length,"neutral")}
  ${stat("События",upcoming.length,"neutral")}
  </div>
- <h2>Главное на сегодня</h2>${taskList("today",true)}
+ <h2>Главное на сегодня</h2>
+ ${taskList("today",true)}
  ${habitsBlock()}
  <div class="card"><h2>Ближайшие события</h2>
- ${upcoming.map(e=>`<p>${e.date} ${esc(e.time)} — ${esc(e.text)}</p>`).join("")||'<p class="muted">Нет запланированных событий</p>'}
+ ${upcoming.map(e=>`<p>${esc(e.date)} ${esc(e.time||"")} — ${esc(e.text)}</p>`).join("")||'<p class="muted">Нет запланированных событий</p>'}
  </div>`;
 }
+
 function noteEditor(key,placeholder){
- return `<div class="card"><textarea placeholder="${placeholder}" oninput="updateNote('${key}',this.value)">${esc(state[key]||"")}</textarea><p class="muted">Сохраняется автоматически.</p></div>`;
+ return `<div class="card">
+ <textarea placeholder="${esc(placeholder)}" oninput="updateNote('${key}',this.value)">${esc(state[key]||"")}</textarea>
+ <p class="muted">Сохраняется автоматически.</p>
+ </div>`;
 }
-function updateNote(k,v){state[k]=v;save();}
+
+function updateNote(k,v){
+ state[k]=v;
+ save();
+}
+
 function addEvent(){
- const f=document.getElementById("eventForm");if(!f.reportValidity())return;
- state.events.push({date:selectedDate,time:f.time.value,text:f.event.value});save();render();
+ const f=document.getElementById("eventForm");
+ if(!f.reportValidity())return;
+ state.events.push({date:selectedDate,time:f.time.value,text:f.event.value});
+ save();render();
 }
-function deleteEvent(i){state.events.splice(i,1);save();render();}
-function changeMonth(n){month.setMonth(month.getMonth()+n);render();}
+
+function deleteEvent(i){
+ state.events.splice(i,1);
+ save();render();
+}
+
+function changeMonth(n){
+ month.setMonth(month.getMonth()+n);
+ render();
+}
+
 function calendarPage(){
  const y=month.getFullYear(),m=month.getMonth();
- const first=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const first=(new Date(y,m,1).getDay()+6)%7;
+ const days=new Date(y,m+1,0).getDate();
  let cells="<div></div>".repeat(first);
+
  for(let d=1;d<=days;d++){
   const date=`${y}-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`;
   const ev=state.events.filter(e=>e.date===date);
-  cells+=`<button class="day ${date===selectedDate?"selected":""}" onclick="selectDate('${date}')">${d}${ev.map(e=>`<small>• ${esc(e.text)}</small>`).join("")}</button>`;
+  cells+=`<button class="day ${date===selectedDate?"selected":""}" onclick="selectDate('${date}')">
+  ${d}${ev.map(e=>`<small>• ${esc(e.text)}</small>`).join("")}
+  </button>`;
  }
+
  return `<div class="card">
- <div style="display:flex;justify-content:space-between;align-items:center">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
  <button onclick="changeMonth(-1)">‹</button>
  <h2>${month.toLocaleDateString("ru-RU",{month:"long",year:"numeric"})}</h2>
- <button onclick="changeMonth(1)">›</button></div>
- <div class="calendar">${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="muted">${x}</div>`).join("")}${cells}</div></div>
+ <button onclick="changeMonth(1)">›</button>
+ </div>
+ <div class="calendar">
+ ${["Пн","Вт","Ср","Чт","Пт","Сб","Вс"].map(x=>`<div class="muted">${x}</div>`).join("")}
+ ${cells}
+ </div></div>
  <div class="card"><h2>События · ${selectedDate}</h2>
  <form id="eventForm" onsubmit="event.preventDefault();addEvent()">
- <input name="event" required placeholder="Название события"><input name="time" type="time"><button>Добавить</button></form>
- ${state.events.map((e,i)=>e.date===selectedDate?`<div class="item"><span>${esc(e.time)} ${esc(e.text)}</span><button class="delete" onclick="deleteEvent(${i})">×</button></div>`:"").join("")||'<p class="muted">Нет событий</p>'}
+ <input name="event" required placeholder="Название события">
+ <input name="time" type="time">
+ <button>Добавить</button>
+ </form>
+ ${state.events.map((e,i)=>e.date===selectedDate?`
+ <div class="item">
+ <span>${esc(e.time||"")} ${esc(e.text)}</span>
+ <button class="delete" onclick="deleteEvent(${i})">×</button>
+ </div>`:"").join("")||'<p class="muted">Нет событий</p>'}
  </div>`;
 }
-function selectDate(d){selectedDate=d;render();}
+
+function selectDate(d){
+ selectedDate=d;
+ render();
+}
+
 function addFinance(){
- const f=document.getElementById("financeForm");if(!f.reportValidity())return;
- state.finances.push({type:f.type.value,amount:Number(f.amount.value),category:f.category.value,date:f.date.value});
+ const f=document.getElementById("financeForm");
+ if(!f.reportValidity())return;
+ state.finances.push({
+  type:f.type.value,
+  amount:Number(f.amount.value),
+  category:f.category.value,
+  date:f.date.value
+ });
  save();render();
 }
-function deleteFinance(i){state.finances.splice(i,1);save();render();}
+
+function deleteFinance(i){
+ state.finances.splice(i,1);
+ save();render();
+}
+
 function financePage(){
  const inc=state.finances.filter(x=>x.type==="Доход").reduce((s,x)=>s+x.amount,0);
  const out=state.finances.filter(x=>x.type==="Расход").reduce((s,x)=>s+x.amount,0);
- return `<div class="stats">${stat("Доходы",money(inc))}${stat("Расходы",money(out),"red")}${stat("Баланс",money(inc-out),"neutral")}</div>
- <div class="card"><form id="financeForm" onsubmit="event.preventDefault();addFinance()">
+
+ return `<div class="stats">
+ ${stat("Доходы",money(inc))}
+ ${stat("Расходы",money(out),"red")}
+ ${stat("Баланс",money(inc-out),"neutral")}
+ </div>
+ <div class="card">
+ <form id="financeForm" onsubmit="event.preventDefault();addFinance()">
  <select name="type"><option>Расход</option><option>Доход</option></select>
  <input name="amount" type="number" min="0.01" step="0.01" required placeholder="Сумма">
  <input name="category" required placeholder="Категория">
- <input name="date" type="date" value="${today()}"><button>Добавить</button></form>
- ${state.finances.map((x,i)=>`<div class="item"><span>${esc(x.category)}<div class="muted">${x.date} · ${x.type}</div></span><strong>${money(x.amount)}</strong><button class="delete" onclick="deleteFinance(${i})">×</button></div>`).join("")}
+ <input name="date" type="date" value="${today()}">
+ <button>Добавить</button>
+ </form>
+ ${state.finances.map((x,i)=>`
+ <div class="item">
+ <span>${esc(x.category)}<div class="muted">${esc(x.date)} · ${esc(x.type)}</div></span>
+ <strong>${money(x.amount)}</strong>
+ <button class="delete" onclick="deleteFinance(${i})">×</button>
+ </div>`).join("")}
  </div>`;
 }
+
 function resultsPage(){
- const all=Object.values(state.lists).flat(),done=all.filter(x=>x.done).length,pct=all.length?Math.round(done/all.length*100):0;
- return `<div class="stats">${stat("Всего задач",all.length)}${stat("Выполнено",done)}${stat("Прогресс",pct+"%")}</div>
- <div class="card"><h2>Общий прогресс</h2><div class="progress"><div style="width:${pct}%"></div></div></div>
- <h2>Итоги и рефлексия</h2>${noteEditor("review","Что получилось? Что можно улучшить? Какие выводы?")}`;
+ const all=Object.values(state.lists).flat();
+ const done=all.filter(x=>x.done).length;
+ const pct=all.length?Math.round(done/all.length*100):0;
+
+ return `<div class="stats">
+ ${stat("Всего задач",all.length)}
+ ${stat("Выполнено",done)}
+ ${stat("Прогресс",pct+"%")}
+ </div>
+ <div class="card">
+ <h2>Общий прогресс</h2>
+ <div class="progress"><div style="width:${pct}%"></div></div>
+ </div>
+ <h2>Итоги и рефлексия</h2>
+ ${noteEditor("review","Что получилось? Что можно улучшить? Какие выводы?")}`;
 }
+
 function exportData(){
  const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");
- a.href=url;a.download="forma-life-backup.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;a.download="forma-life-backup.json";a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
+
 function importData(input){
- const f=input.files[0];if(!f)return;
+ const f=input.files[0];
+ if(!f)return;
  const reader=new FileReader();
+
  reader.onload=()=>{
   try{
    const data=JSON.parse(reader.result);
    if(!data.lists||!Array.isArray(data.finances))throw Error();
-   if(confirm("Заменить текущие данные резервной копией?")){state={...defaults(),...data};save();render();}
-  }catch(e){alert("Неверный файл резервной копии.");}
+   if(confirm("Заменить текущие данные резервной копией?")){
+    state={...defaults(),...data};
+    save();render();
+   }
+  }catch(e){
+   alert("Неверный файл резервной копии.");
+  }
  };
  reader.readAsText(f);
 }
+
 function render(){
  if(state.habitDate!==today()){
   state.habits.forEach(h=>h.done=false);
-  state.habitDate=today();save();
+  state.habitDate=today();
+  save();
  }
+
  document.getElementById("navigation").innerHTML=
- pages.map((x,i)=>`<button class="${page===i?"active":""}" onclick="go(${i})">${icons[i]} ${x}</button>`).join("")+
- `<button onclick="exportData()">↓ Экспорт</button><button onclick="document.getElementById('importFile').click()">↑ Импорт</button><input id="importFile" type="file" accept=".json" hidden onchange="importData(this)">`;
+ pages.map((x,i)=>`
+ <button class="${page===i?"active":""}" onclick="go(${i})">${icons[i]} ${x}</button>
+ `).join("")+
+ `<button onclick="exportData()">↓ Экспорт</button>
+ <button onclick="document.getElementById('importFile').click()">↑ Импорт</button>
+ <input id="importFile" type="file" accept=".json" hidden onchange="importData(this)">`;
+
  document.getElementById("pageTitle").textContent=pages[page];
+
  const content=[
- dashboard(),
- taskList("work",true,true),
- calendarPage(),
- taskList("products",false,true),
- taskList("care",true,true),
- taskList("sport",true,true),
- noteEditor("notes","Идеи, мысли, планы, полезная информация..."),
- financePage(),
- resultsPage(),
- noteEditor("rules","Мои принципы, правила и договорённости с собой...")
+  dashboard(),
+  taskList("work",true,true),
+  calendarPage(),
+  taskList("products",false,true),
+  taskList("care",true,true),
+  taskList("sport",true,true),
+  noteEditor("notes","Идеи, мысли, планы, полезная информация..."),
+  financePage(),
+  resultsPage(),
+  noteEditor("rules","Мои принципы, правила и договорённости с собой...")
  ];
+
  document.getElementById("content").innerHTML=content[page];
 }
-document.getElementById("currentDate").textContent=new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+
+document.getElementById("currentDate").textContent=
+ new Date().toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+
 render();
 </script>
 </body>
