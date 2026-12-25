@@ -359,11 +359,42 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .wellness-bar-row b{text-align:right;color:var(--text);font-size:10px}
 .wellness-track{height:6px;border-radius:99px;background:var(--surface-3);overflow:hidden}
 .wellness-track > i{display:block;height:100%;border-radius:99px}
+/* Books */
+.book-home-top{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.book-home-cover{width:38px;height:52px;border-radius:6px 4px 4px 6px;display:grid;place-items:center;font-size:18px;color:#fff;flex:none;position:relative;box-shadow:inset -4px 0 0 rgba(0,0,0,.12)}
+.book-home-cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:rgba(0,0,0,.15);border-radius:6px 0 0 6px}
+.book-home-info{min-width:0;flex:1}
+.book-home-title{font-size:12px;font-weight:700;color:var(--text);overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}
+.book-home-author{font-size:10px;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.book-home-progress{margin-bottom:10px}
+.book-home-meta{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:5px}
+.book-home-meta b{color:var(--text)}
+.book-home-today{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;font-size:11px}
+.book-today-info b{color:var(--text)}
+.book-row{display:flex;align-items:center;gap:12px;padding:13px 14px;border:1px solid var(--line);background:var(--surface);border-radius:16px;transition:.2s}
+.book-row:hover{background:#fff;border-color:rgba(99,102,241,.35);box-shadow:var(--shadow-soft);transform:translateY(-1px)}
+[data-theme="dark"] .book-row:hover{background:#2a2f46}
+.book-cover{width:36px;height:50px;border-radius:6px 4px 4px 6px;display:grid;place-items:center;font-size:16px;color:#fff;flex:none;position:relative;box-shadow:inset -4px 0 0 rgba(0,0,0,.12)}
+.book-cover:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:rgba(0,0,0,.15);border-radius:6px 0 0 6px}
+.book-main{min-width:0;flex:1}
+.book-title{font-size:12px;font-weight:750;color:var(--text);overflow-wrap:anywhere}
+.book-meta{font-size:10px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;margin-top:3px}
+.book-progress{margin-top:8px}
+.book-progress .progress{height:6px}
+.book-progress-meta{display:flex;justify-content:space-between;font-size:9px;color:var(--muted);margin-top:4px}
+.book-progress-meta b{color:var(--text)}
+.book-stars{font-size:13px;color:var(--yellow);letter-spacing:1px;margin-top:5px}
+.book-list{display:grid;gap:8px}
+.bar-chart{display:flex;align-items:flex-end;gap:5px;padding-top:14px}
+.bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.bar-col-val{font-size:9px;font-weight:700;color:var(--text);min-height:12px}
+.bar-col-fill{width:100%;max-width:24px;border-radius:5px 5px 2px 2px;transition:height .4s}
+.bar-col-label{font-size:9px;color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 @media(max-width:1180px){.grid-4{grid-template-columns:repeat(2,minmax(0,1fr))}.chart-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:1100px){.b-span-4,.b-span-6,.b-span-8,.b-span-12{grid-column:span 12}}
 @media(max-width:900px){.topnav-tabs .topnav-tab span:not(.ic):not(.nav-count){display:none}.topnav-tab{padding:9px 10px}}
 @media(max-width:850px){.main{padding:18px 16px 60px}.chart-grid{grid-template-columns:1fr}.calendar-layout{grid-template-columns:1fr}.settings-layout{grid-template-columns:1fr}.settings-nav{display:flex;overflow:auto;gap:4px}.settings-nav button{white-space:nowrap;width:auto}.page-head{align-items:flex-start;flex-direction:column}.page-title{font-size:28px}}
-@media(max-width:560px){.main{padding:14px 12px 60px}.page-head{margin:4px 0 19px;gap:12px}.page-head>.btn{align-self:stretch}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.toolbar{width:100%}.toolbar>*{max-width:100%}.search{min-width:0;flex:1}.tabs{width:100%}.cal-day{min-height:64px;padding:6px 4px}.cal-summary{display:none}.cal-weekday{font-size:9px}.calendar-grid{gap:3px}.calendar-layout .card{padding:13px}.modal{padding:17px;border-radius:18px}.modal-grid{grid-template-columns:1fr}.modal-grid .full{grid-column:auto}.modal-actions{position:sticky;bottom:-17px;background:var(--surface);padding:12px 0 2px}.task-actions{opacity:1}.task-row{padding:11px 9px;gap:8px}.task-meta{gap:5px}.task-row .pill{display:none}.page-sub{font-size:11px}.table-scroll{margin:0 -8px}.finance-total{font-size:26px}.settings-content{padding:16px}.setting-row{gap:10px}.range-line{grid-template-columns:85px 1fr 22px}.toast{right:13px;bottom:20px;left:13px;text-align:center}.slider-row{grid-template-columns:90px 1fr 46px}.brand-name,.brand-sub{display:none}.habit-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.bento-greeting{flex-direction:column;align-items:flex-start}.bento-greeting .quote-chip{max-width:100%;width:100%}.nova-ring{max-width:64px}}
+@media(max-width:560px){.main{padding:14px 12px 60px}.page-head{margin:4px 0 19px;gap:12px}.page-head>.btn{align-self:stretch}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.toolbar{width:100%}.toolbar>*{max-width:100%}.search{min-width:0;flex:1}.tabs{width:100%}.cal-day{min-height:64px;padding:6px 4px}.cal-summary{display:none}.cal-weekday{font-size:9px}.calendar-grid{gap:3px}.calendar-layout .card{padding:13px}.modal{padding:17px;border-radius:18px}.modal-grid{grid-template-columns:1fr}.modal-grid .full{grid-column:auto}.modal-actions{position:sticky;bottom:-17px;background:var(--surface);padding:12px 0 2px}.task-actions{opacity:1}.task-row{padding:11px 9px;gap:8px}.task-meta{gap:5px}.task-row .pill{display:none}.page-sub{font-size:11px}.table-scroll{margin:0 -8px}.finance-total{font-size:26px}.settings-content{padding:16px}.setting-row{gap:10px}.range-line{grid-template-columns:85px 1fr 22px}.toast{right:13px;bottom:20px;left:13px;text-align:center}.slider-row{grid-template-columns:90px 1fr 46px}.brand-name,.brand-sub{display:none}.habit-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.bento-greeting{flex-direction:column;align-items:flex-start}.bento-greeting .quote-chip{max-width:100%;width:100%}.nova-ring{max-width:64px}.book-row{flex-wrap:wrap}.book-row .task-actions{width:100%;justify-content:flex-end}}
 html.no-animations *,html.no-animations *::before,html.no-animations *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
@@ -373,7 +404,7 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
   <div class="topnav-inner">
     <div class="brand">
       <div class="brand-mark">f.</div>
-      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.1</div></div>
+      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.2</div></div>
     </div>
     <nav class="topnav-tabs" id="topNav" aria-label="Основная навигация"></nav>
     <div class="top-actions">
@@ -388,7 +419,7 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
 <div id="toastRoot" aria-live="polite"></div>
 <script>
 'use strict';
-const APP_VERSION = 5.1;
+const APP_VERSION = 5.2;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -420,6 +451,7 @@ const icons = {
   check:'<path d="m5 12 4 4L19 6"/>',
   calendar:'<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
   folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
+  book:'<path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>',
   target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
   activity:'<path d="M3 12h4l3-8 4 16 3-8h4"/>',
   droplet:'<path d="M12 3s6 6.5 6 11a6 6 0 1 1-12 0c0-4.5 6-11 6-11z"/>',
@@ -447,6 +479,8 @@ const defaultData = () => ({
   budget: { month: monthKey(todayISO()), total: 0, limits: {} },
   notes: [], days: {}, quoteIndex: 0,
   projects: [],
+  books: [],
+  reading: { dailyGoal: 30, yearlyGoal: 12, log: {} },
   sports: {
     profile: { weight:75, height:180, goalWeight:70 },
     waterGoal: 2000, waterLog: {}, metrics: {}, workouts: []
@@ -470,10 +504,16 @@ const Storage = {
       settings: { ...base.settings, ...(d.settings||{}) },
       budget: { ...base.budget, ...(d.budget||{}) }
     };
-    ['tasks','events','goals','habits','transactions','notes','projects'].forEach(k => {
+    ['tasks','events','goals','habits','transactions','notes','projects','books'].forEach(k => {
       if (!Array.isArray(merged[k])) merged[k] = [];
     });
     if (!merged.days || typeof merged.days !== 'object') merged.days = {};
+    const dr = d.reading || {};
+    merged.reading = {
+      dailyGoal: Number(dr.dailyGoal) || 30,
+      yearlyGoal: Number(dr.yearlyGoal) || 12,
+      log: (dr.log && typeof dr.log === 'object') ? dr.log : {}
+    };
     const ds = d.sports || {};
     const dp = ds.profile || {};
     merged.sports = {
@@ -519,7 +559,8 @@ const State = {
   calendarDate: todayISO(), calendarMode: 'month', selectedCalendarDate: todayISO(),
   analyticsPeriod: '7', settingsTab: 'profile',
   goalFilter: 'all', financeMonth: monthKey(todayISO()), noteQuery: '',
-  projectFilter: 'active', dayDate: todayISO()
+  projectFilter: 'active', dayDate: todayISO(),
+  bookFilter: 'reading'
 };
 const persist = () => Storage.save();
 
@@ -527,6 +568,7 @@ const navItems = [
   ['home','Главная','home'],
   ['planner','Планер','sun'],
   ['tasks','Задачи','check'],
+  ['books','Книги','book'],
   ['goals','Цели','target'],
   ['habits','Привычки','activity'],
   ['sports','Спорт','droplet'],
@@ -562,7 +604,7 @@ function render() {
   document.documentElement.style.setProperty('--accent-soft', `color-mix(in srgb, ${accent} 14%, var(--surface))`);
   renderNav();
   const views = {
-    home: renderHome, planner: renderPlanner, tasks: renderTasksPage,
+    home: renderHome, planner: renderPlanner, tasks: renderTasksPage, books: renderBooks,
     goals: renderGoals, habits: renderHabits, sports: renderSports,
     finance: renderFinance, analytics: renderAnalytics, notes: renderNotes, settings: renderSettings
   };
@@ -670,6 +712,68 @@ const Projects = {
   }
 };
 
+const Books = {
+  all: () => State.data.books,
+  byStatus: s => State.data.books.filter(b => b.status === s),
+  reading: () => State.data.books.filter(b => b.status === 'reading'),
+  primary: () => State.data.books.find(b => b.status === 'reading'),
+  progress(b) {
+    if (!b.totalPages || b.totalPages <= 0) return 0;
+    return clamp(Math.round((b.currentPage||0) / b.totalPages * 100), 0, 100);
+  },
+  pagesToday() { return Number(State.data.reading.log[todayISO()] || 0); },
+  streak() {
+    let n = 0, d = todayISO();
+    while (Number(State.data.reading.log[d] || 0) > 0) { n++; d = addDays(d, -1); }
+    return n;
+  },
+  yearFinished() {
+    const y = new Date().getFullYear();
+    return State.data.books.filter(b => b.status === 'read' && b.finishedAt && b.finishedAt.startsWith(String(y))).length;
+  },
+  addPages(pages, bookId = null) {
+    const p = Number(pages) || 0;
+    if (p <= 0) return;
+    const d = todayISO();
+    State.data.reading.log[d] = (State.data.reading.log[d] || 0) + p;
+    const book = bookId ? State.data.books.find(b => b.id === bookId) : this.primary();
+    if (book && book.status === 'reading') {
+      book.currentPage = Math.min(book.totalPages||0, (book.currentPage||0) + p);
+      if (book.totalPages && book.currentPage >= book.totalPages) {
+        book.status = 'read';
+        book.finishedAt = d;
+        toast(`«${book.title}» дочитана! 🎉`);
+      } else {
+        toast(`+${p} стр. · «${book.title}»`);
+      }
+    } else {
+      toast(`+${p} стр. сегодня`);
+    }
+    persist(); render();
+  },
+  save(obj) {
+    const idx = State.data.books.findIndex(b => b.id === obj.id);
+    if (idx >= 0) {
+      const prev = State.data.books[idx];
+      const merged = { ...prev, ...obj };
+      if (merged.status === 'read' && !merged.finishedAt) merged.finishedAt = todayISO();
+      if (merged.status !== 'read') merged.finishedAt = null;
+      if (merged.status === 'reading' && !merged.startedAt) merged.startedAt = todayISO();
+      State.data.books[idx] = merged;
+    } else {
+      const item = { ...obj, id: uid(), createdAt: new Date().toISOString() };
+      if (item.status === 'read' && !item.finishedAt) item.finishedAt = todayISO();
+      if (item.status === 'reading' && !item.startedAt) item.startedAt = todayISO();
+      State.data.books.unshift(item);
+    }
+    persist(); render(); toast('Книга сохранена');
+  },
+  remove(id) {
+    State.data.books = State.data.books.filter(b => b.id !== id);
+    persist(); render(); toast('Книга удалена');
+  }
+};
+
 const Water = {
   goal() { return Number(State.data.sports.waterGoal) || 2000; },
   today() { return Number(State.data.sports.waterLog[todayISO()] || 0); },
@@ -772,6 +876,17 @@ function svgLine(values, labels, color = 'var(--accent)') {
     ${labels.map((l,i) => `<text class="chart-label" x="${x(i)}" y="${h-7}" text-anchor="middle">${escapeHTML(l)}</text>`).join('')}
   </svg>`;
 }
+function barChart(values, labels, opts = {}) {
+  const max = Math.max(1, ...values);
+  const color = opts.color || 'var(--accent)';
+  const height = opts.height || 110;
+  return `<div class="bar-chart" style="height:${height}px">${values.map((v,i) => `
+    <div class="bar-col" title="${escapeHTML(labels[i]||'')}: ${v}">
+      <div class="bar-col-val">${v > 0 ? v : ''}</div>
+      <div class="bar-col-fill" style="height:${Math.max(2, v/max*100)}%;background:${color}"></div>
+      <div class="bar-col-label">${escapeHTML(labels[i]||'')}</div>
+    </div>`).join('')}</div>`;
+}
 function field(label, name, value = '', type = 'text', opts = {}) {
   const full = opts.full ? 'full' : '';
   const req = opts.required ? 'required' : '';
@@ -861,24 +976,7 @@ function renderHome() {
       : `<div class="empty-inline">На сегодня задач нет — добавь первую.</div>`}
     </div>
 
-    <div class="card card-pad b-span-4">
-      <div class="bento-head">
-        <h3>Трекер привычек</h3>
-        <button class="bento-link" data-page="habits">Все ›</button>
-      </div>
-      ${todayHabits.length ? `<div class="habit-rings">${todayHabits.map((h, i) => {
-        const done = Habits.done(h, today) ? 1 : 0;
-        const target = Number(h.target || 1);
-        return `<div class="habit-ring-card">
-          <div class="nova-ring">
-            ${ringSVG(done / target * 100, colors[i % 4])}
-            <div class="emoji">${habitIcons[i % 4]}</div>
-          </div>
-          <div class="habit-ring-val">${done}/${target}</div>
-          <div class="habit-ring-label" title="${escapeHTML(h.title)}">${escapeHTML(h.title)}</div>
-        </div>`;
-      }).join('')}</div>` : `<div class="empty-inline">Добавь привычки, чтобы видеть кольца.</div>`}
-    </div>
+    ${renderBooksWidget()}
 
     <div class="card card-pad b-span-4">
       <div class="bento-head">
@@ -938,6 +1036,25 @@ function renderHome() {
 
     <div class="card card-pad b-span-4">
       <div class="bento-head">
+        <h3>Трекер привычек</h3>
+        <button class="bento-link" data-page="habits">Все ›</button>
+      </div>
+      ${todayHabits.length ? `<div class="habit-rings">${todayHabits.map((h, i) => {
+        const done = Habits.done(h, today) ? 1 : 0;
+        const target = Number(h.target || 1);
+        return `<div class="habit-ring-card">
+          <div class="nova-ring">
+            ${ringSVG(done / target * 100, colors[i % 4])}
+            <div class="emoji">${habitIcons[i % 4]}</div>
+          </div>
+          <div class="habit-ring-val">${done}/${target}</div>
+          <div class="habit-ring-label" title="${escapeHTML(h.title)}">${escapeHTML(h.title)}</div>
+        </div>`;
+      }).join('')}</div>` : `<div class="empty-inline">Добавь привычки, чтобы видеть кольца.</div>`}
+    </div>
+
+    <div class="card card-pad b-span-4">
+      <div class="bento-head">
         <h3>Эта неделя</h3>
         <span class="tiny muted">${weekCounts.reduce((a,b) => a+b, 0)} задач</span>
       </div>
@@ -950,7 +1067,7 @@ function renderHome() {
         </div>`).join('')}</div>
     </div>
 
-    <div class="card card-pad b-span-12">
+    <div class="card card-pad b-span-8">
       <div class="bento-head">
         <h3>Самочувствие</h3>
         <button class="bento-link" data-page="sports">Подробнее ›</button>
@@ -985,6 +1102,66 @@ function renderHome() {
             </div>`).join('')}
         </div>
       </div>
+    </div>
+  </div>`;
+}
+
+function renderBooksWidget() {
+  const reading = Books.reading();
+  const dailyGoal = Number(State.data.reading.dailyGoal) || 30;
+  const pagesToday = Books.pagesToday();
+  const pct = dailyGoal ? clamp(Math.round(pagesToday / dailyGoal * 100), 0, 100) : 0;
+  const streak = Books.streak();
+  const primary = Books.primary();
+
+  if (!State.data.books.length) {
+    return `<div class="card card-pad b-span-4">
+      <div class="bento-head">
+        <h3>Книги</h3>
+        <button class="bento-link" data-page="books">Все ›</button>
+      </div>
+      <div class="empty-inline">Добавь первую книгу, чтобы отслеживать чтение.</div>
+    </div>`;
+  }
+
+  if (!primary) {
+    const want = Books.byStatus('want').length;
+    return `<div class="card card-pad b-span-4">
+      <div class="bento-head">
+        <h3>Книги</h3>
+        <button class="bento-link" data-page="books">Все ›</button>
+      </div>
+      <div class="book-home-today"><span class="book-today-info">Хочу прочитать: <b>${want}</b></span><span class="pill ${pct>=100?'green':'blue'}">${pagesToday}/${dailyGoal} стр.</span></div>
+      <div class="empty-inline" style="padding:8px 0">Открой список и начни читать книгу.</div>
+      <div class="toolbar"><button class="btn btn-primary btn-small" data-page="books">Открыть книги</button></div>
+    </div>`;
+  }
+
+  const prog = Books.progress(primary);
+  return `<div class="card card-pad b-span-4">
+    <div class="bento-head">
+      <h3>Книги</h3>
+      <button class="bento-link" data-page="books">Все ›</button>
+    </div>
+    <div class="book-home-top">
+      <div class="book-home-cover" style="background:${escapeHTML(primary.color||'#6366f1')}">📖</div>
+      <div class="book-home-info">
+        <div class="book-home-title" title="${escapeHTML(primary.title)}">${escapeHTML(primary.title)}</div>
+        <div class="book-home-author">${escapeHTML(primary.author||'—')}${reading.length > 1 ? ` · +${reading.length-1} ещё` : ''}</div>
+      </div>
+    </div>
+    <div class="book-home-progress">
+      <div class="progress"><span style="width:${prog}%"></span></div>
+      <div class="book-home-meta"><span>${primary.currentPage||0} / ${primary.totalPages||0} стр.</span><b>${prog}%</b></div>
+    </div>
+    <div class="book-home-today">
+      <span class="book-today-info">Сегодня: <b>${pagesToday} / ${dailyGoal}</b> стр.</span>
+      <span class="pill ${pct>=100?'green':streak>0?'blue':''}">${pct>=100?'Цель дня ✓':streak>0?`${streak} дн.`:'0 дн.'}</span>
+    </div>
+    <div class="toolbar">
+      <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="10">+10</button>
+      <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="20">+20</button>
+      <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="30">+30</button>
     </div>
   </div>`;
 }
@@ -1236,6 +1413,129 @@ function projectsBody() {
       </div>
     </article>`;
   }).join('')}</div>` : `<div class="card"><div class="empty"><div class="empty-icon">${icon('folder')}</div><b>Проектов пока нет</b><p>Создай проект, чтобы объединить задачи общей целью и видеть прогресс.</p><button class="btn btn-primary btn-small" data-action="quick-project">Создать проект</button></div></div>`}`;
+}
+
+/* BOOKS PAGE */
+function renderBooks() {
+  const filter = State.bookFilter || 'reading';
+  const list = filter === 'all' ? Books.all() : Books.byStatus(filter);
+  const reading = Books.reading();
+  const yearFinished = Books.yearFinished();
+  const year = new Date().getFullYear();
+  const yearGoal = Number(State.data.reading.yearlyGoal) || 12;
+  const dailyGoal = Number(State.data.reading.dailyGoal) || 30;
+  const pagesToday = Books.pagesToday();
+  const streak = Books.streak();
+
+  const days7 = Array.from({length:7},(_,i) => addDays(todayISO(), i-6));
+  const pageVals7 = days7.map(d => Number(State.data.reading.log[d] || 0));
+  const pageLabels7 = days7.map(d => parseDate(d).toLocaleDateString('ru-RU', {weekday:'short'}));
+
+  const monthVals = Array.from({length:12},(_,m) => {
+    const prefix = `${year}-${String(m+1).padStart(2,'0')}`;
+    return State.data.books.filter(b => b.status === 'read' && b.finishedAt && b.finishedAt.startsWith(prefix)).length;
+  });
+  const monthLabels = Array.from({length:12},(_,m) => new Date(year, m, 1).toLocaleDateString('ru-RU', {month:'short'}));
+
+  const tabs = [
+    ['reading','Читаю'],
+    ['want','Хочу прочитать'],
+    ['read','Прочитано'],
+    ['all','Все']
+  ];
+
+  return `<div class="page-head">
+    <div><div class="eyebrow">ЧТЕНИЕ И РАЗВИТИЕ</div><h1 class="page-title">Книги</h1><p class="page-sub">${reading.length} читаю сейчас · ${yearFinished} из ${yearGoal} прочитано в ${year} году.</p></div>
+    <button class="btn btn-primary" data-action="quick-book">${icon('plus')} Книга</button>
+  </div>
+
+  <div class="grid grid-4" style="margin-bottom:16px">
+    <div class="finance-stat"><span>Читаю сейчас</span><b>${reading.length}</b></div>
+    <div class="finance-stat"><span>Прочитано в ${year}</span><b>${yearFinished} / ${yearGoal}</b></div>
+    <div class="finance-stat"><span>Страниц сегодня</span><b>${pagesToday} / ${dailyGoal}</b></div>
+    <div class="finance-stat"><span>Серия чтения</span><b>${streak} дн.</b></div>
+  </div>
+
+  <div class="grid grid-2">
+    <div class="card card-pad">
+      <div class="section-head">
+        <div><h3 class="section-title">Цель на день</h3><div class="section-caption">Страниц в день</div></div>
+        <span class="pill ${pagesToday >= dailyGoal ? 'green' : 'orange'}">${pagesToday} / ${dailyGoal}</span>
+      </div>
+      <div class="progress" style="margin-bottom:12px"><span style="width:${clamp(Math.round(pagesToday/dailyGoal*100),0,100)}%"></span></div>
+      <div class="toolbar">
+        <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="10">+10</button>
+        <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="20">+20</button>
+        <button class="btn btn-secondary btn-small" data-action="book-add-pages" data-pages="30">+30</button>
+        <button class="btn btn-soft btn-small" data-action="book-reset-today">Сброс дня</button>
+      </div>
+      <div class="divider"></div>
+      <div class="section-head" style="margin-bottom:8px"><div><h3 class="section-title">Последние 7 дней</h3><div class="section-caption">Страниц в день</div></div></div>
+      ${barChart(pageVals7, pageLabels7, {color:'var(--blue)', height:120})}
+    </div>
+    <div class="card card-pad">
+      <div class="section-head">
+        <div><h3 class="section-title">Цели чтения</h3><div class="section-caption">Настрой свои ориентиры</div></div>
+      </div>
+      <div class="field" style="margin-bottom:12px">
+        <label>Страниц в день</label>
+        <div class="toolbar">
+          <input class="input" id="bookDailyGoal" type="number" min="1" max="500" step="5" value="${dailyGoal}" style="max-width:120px">
+          <button class="btn btn-secondary btn-small" data-action="book-save-goals">Сохранить</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Книг в год</label>
+        <div class="toolbar">
+          <input class="input" id="bookYearlyGoal" type="number" min="1" max="200" step="1" value="${yearGoal}" style="max-width:120px">
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-head" style="margin-bottom:8px"><div><h3 class="section-title">Прочитано по месяцам</h3><div class="section-caption">${year} год</div></div></div>
+      ${barChart(monthVals, monthLabels, {color:'var(--green)', height:120})}
+    </div>
+  </div>
+
+  <div class="section-gap">
+    <div class="section-head"><div><h3 class="section-title">Мои книги</h3><div class="section-caption">${list.length} книг в разделе</div></div></div>
+    <div class="toolbar" style="margin-bottom:14px">
+      <div class="tabs">${tabs.map(([v,l]) => `<button class="tab ${filter===v?'active':''}" data-book-filter="${v}">${l}</button>`).join('')}</div>
+    </div>
+    ${list.length ? `<div class="book-list">${list.map(bookRow).join('')}</div>` : `<div class="card"><div class="empty"><div class="empty-icon">${icon('book')}</div><b>${filter==='reading'?'Нет книг в чтении':'Здесь пока пусто'}</b><p>Добавь первую книгу, чтобы начать отслеживать чтение.</p><button class="btn btn-primary btn-small" data-action="quick-book">Добавить книгу</button></div></div>`}
+  </div>`;
+}
+
+function bookRow(b) {
+  const statusLabel = { want:'Хочу прочитать', reading:'Читаю', read:'Прочитано' }[b.status] || 'Хочу прочитать';
+  const statusPill = { want:'', reading:'orange', read:'green' }[b.status] || '';
+  const prog = Books.progress(b);
+  const stars = b.status === 'read' && b.rating ? '★'.repeat(b.rating) + '☆'.repeat(5 - b.rating) : '';
+
+  return `<article class="book-row">
+    <div class="book-cover" style="background:${escapeHTML(b.color||'#6366f1')}">📖</div>
+    <div class="book-main">
+      <div class="book-title">${escapeHTML(b.title)}</div>
+      <div class="book-meta">
+        ${b.author ? `<span>${escapeHTML(b.author)}</span>` : ''}
+        ${b.category ? `<span>· ${escapeHTML(b.category)}</span>` : ''}
+        ${b.totalPages ? `<span>· ${b.totalPages} стр.</span>` : ''}
+        ${b.finishedAt ? `<span>· ${fmtDate(b.finishedAt,{day:'numeric',month:'short',year:'numeric'})}</span>` : ''}
+      </div>
+      ${b.status === 'reading' ? `
+        <div class="book-progress">
+          <div class="progress"><span style="width:${prog}%"></span></div>
+          <div class="book-progress-meta"><span>${b.currentPage||0} / ${b.totalPages||0} стр.</span><b>${prog}%</b></div>
+        </div>` : ''}
+      ${stars ? `<div class="book-stars">${stars}</div>` : ''}
+    </div>
+    <span class="pill ${statusPill}">${statusLabel}</span>
+    <div class="task-actions">
+      ${b.status === 'reading' ? `<button data-action="book-add-pages" data-pages="10" data-id="${b.id}" aria-label="+10 стр." title="+10 стр.">+10</button>` : ''}
+      ${b.status === 'reading' ? `<button data-action="book-finish" data-id="${b.id}" aria-label="Дочитал" title="Дочитал">${icon('check')}</button>` : ''}
+      <button data-action="edit-book" data-id="${b.id}" aria-label="Изменить">${icon('edit')}</button>
+      <button data-action="delete-book" data-id="${b.id}" aria-label="Удалить">${icon('trash')}</button>
+    </div>
+  </article>`;
 }
 
 /* GOALS */
@@ -1544,7 +1844,7 @@ function renderSettings() {
       ${State.settingsTab === 'profile' ? `<div class="section-head"><div><h3 class="section-title">Профиль пользователя</h3><div class="section-caption">Имя отображается в приветствии и личном пространстве</div></div></div><form id="profileForm"><div class="grid grid-2"><div class="field"><label>Твоё имя</label><input class="input" name="name" maxlength="50" value="${escapeHTML(s.name)}" required></div><div class="field"><label>Название планера</label><input class="input" name="plannerName" maxlength="40" value="${escapeHTML(s.plannerName)}"></div></div><div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn btn-primary">Сохранить профиль</button></div></form>`
       : State.settingsTab === 'appearance' ? `<div class="section-head"><div><h3 class="section-title">Внешний вид</h3><div class="section-caption">Спокойная среда для ежедневной работы</div></div></div><div class="setting-row"><div><div class="setting-title">Тема оформления</div><div class="setting-desc">Светлая или тёмная цветовая схема</div></div><div class="tabs"><button class="tab ${s.theme==='light'?'active':''}" data-setting="theme" data-value="light">Светлая</button><button class="tab ${s.theme==='dark'?'active':''}" data-setting="theme" data-value="dark">Тёмная</button></div></div><div class="setting-row"><div><div class="setting-title">Акцентный цвет</div><div class="setting-desc">Цвет основных действий и индикаторов</div></div><div class="color-options">${accents.map(([v,c]) => `<button class="color-dot ${s.accent===v?'active':''}" style="background:${c}" data-setting="accent" data-value="${v}" aria-label="${v}"></button>`).join('')}</div></div><div class="setting-row"><div><div class="setting-title">Анимации интерфейса</div><div class="setting-desc">Плавные переходы и эффекты появления</div></div><button class="switch ${s.animations?'on':''}" data-setting-toggle="animations" aria-label="Анимации"></button></div>`
       : State.settingsTab === 'preferences' ? `<div class="section-head"><div><h3 class="section-title">Предпочтения</h3><div class="section-caption">Локальные настройки приложения</div></div></div><div class="setting-row"><div><div class="setting-title">Первый день недели</div><div class="setting-desc">Используется в календаре и недельных обзорах</div></div><select class="select" style="width:140px" id="weekStart"><option value="1" ${s.weekStart===1?'selected':''}>Понедельник</option><option value="0" ${s.weekStart===0?'selected':''}>Воскресенье</option></select></div><div class="setting-row"><div><div class="setting-title">Валюта</div><div class="setting-desc">Для отображения финансовых сумм</div></div><select class="select" style="width:140px" id="currency"><option value="RUB" ${s.currency==='RUB'?'selected':''}>RUB · ₽</option><option value="EUR" ${s.currency==='EUR'?'selected':''}>EUR · €</option><option value="USD" ${s.currency==='USD'?'selected':''}>USD · $</option><option value="KZT" ${s.currency==='KZT'?'selected':''}>KZT · ₸</option></select></div><div class="setting-row"><div><div class="setting-title">Уведомления внутри приложения</div><div class="setting-desc">Показывать подтверждения сохранения и действий</div></div><button class="switch ${s.notifications?'on':''}" data-setting-toggle="notifications" aria-label="Уведомления"></button></div>`
-      : `<div class="section-head"><div><h3 class="section-title">Данные и резервная копия</h3><div class="section-caption">Все данные хранятся локально в браузере на этом устройстве</div></div></div><div class="setting-row"><div><div class="setting-title">Экспорт данных</div><div class="setting-desc">Скачать резервную копию в формате JSON</div></div><button class="btn btn-secondary btn-small" data-action="export">Экспортировать</button></div><div class="setting-row"><div><div class="setting-title">Импорт данных</div><div class="setting-desc">Заменить текущие данные из корректной резервной копии</div></div><button class="btn btn-secondary btn-small" data-action="import">Выбрать файл</button></div><div class="setting-row"><div><div class="setting-title">Размер данных</div><div class="setting-desc">Записей: ${State.data.tasks.length + State.data.goals.length + State.data.habits.length + State.data.transactions.length + State.data.notes.length + State.data.events.length + State.data.projects.length}</div></div><span class="pill green">Схема ${APP_VERSION}</span></div><div class="setting-row"><div><div class="setting-title danger-text">Сброс приложения</div><div class="setting-desc">Удалить все задачи, цели, привычки, финансы и заметки</div></div><button class="btn btn-danger btn-small" data-action="reset">Сбросить данные</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden">`}
+      : `<div class="section-head"><div><h3 class="section-title">Данные и резервная копия</h3><div class="section-caption">Все данные хранятся локально в браузере на этом устройстве</div></div></div><div class="setting-row"><div><div class="setting-title">Экспорт данных</div><div class="setting-desc">Скачать резервную копию в формате JSON</div></div><button class="btn btn-secondary btn-small" data-action="export">Экспортировать</button></div><div class="setting-row"><div><div class="setting-title">Импорт данных</div><div class="setting-desc">Заменить текущие данные из корректной резервной копии</div></div><button class="btn btn-secondary btn-small" data-action="import">Выбрать файл</button></div><div class="setting-row"><div><div class="setting-title">Размер данных</div><div class="setting-desc">Записей: ${State.data.tasks.length + State.data.goals.length + State.data.habits.length + State.data.transactions.length + State.data.notes.length + State.data.events.length + State.data.projects.length + State.data.books.length}</div></div><span class="pill green">Схема ${APP_VERSION}</span></div><div class="setting-row"><div><div class="setting-title danger-text">Сброс приложения</div><div class="setting-desc">Удалить все задачи, цели, привычки, финансы, книги и заметки</div></div><button class="btn btn-danger btn-small" data-action="reset">Сбросить данные</button></div><input id="importFile" type="file" accept="application/json,.json" class="hidden">`}
     </div>
   </div>`;
 }
@@ -1557,7 +1857,7 @@ function openModal(type, id = null, extra = {}) {
     task: State.data.tasks, project: State.data.projects, goal: State.data.goals,
     habit: State.data.habits, transaction: State.data.transactions,
     note: State.data.notes, event: State.data.events,
-    workout: State.data.sports.workouts
+    workout: State.data.sports.workouts, book: State.data.books
   };
   const existing = id ? (maps[type] || []).find(x => x.id === id) : null;
   const x = existing || {};
@@ -1653,6 +1953,19 @@ function openModal(type, id = null, extra = {}) {
       ${field('Рост, см','height',p.height,'number',{min:100,max:250,step:1})}
       ${field('Целевой вес, кг','goalWeight',p.goalWeight,'number',{min:30,max:250,step:'0.1'})}
     </div>`;
+  } else if (type === 'book') {
+    title = existing ? 'Редактировать книгу' : 'Новая книга';
+    body = `<div class="modal-grid">
+      ${field('Название книги','title',x.title||'','text',{required:true,full:true,placeholder:'Например, Атомные привычки'})}
+      ${field('Автор','author',x.author||'','text')}
+      ${field('Статус','status',x.status||'want','select',{options:[['want','Хочу прочитать'],['reading','Читаю'],['read','Прочитано']]})}
+      ${field('Всего страниц','totalPages',x.totalPages??'','number',{min:1,step:1})}
+      ${field('Текущая страница','currentPage',x.currentPage??0,'number',{min:0,step:1})}
+      ${field('Оценка (0–5)','rating',x.rating??0,'number',{min:0,max:5,step:1})}
+      ${field('Категория','category',x.category||'Художественная','select',{options:['Художественная','Нон-фикшн','Бизнес','Психология','Наука','История','Биография','Учёба','Другое'].map(v => [v,v])})}
+      ${field('Цвет обложки','color',x.color||'#6366f1','select',{options:[['#6366f1','Индиго'],['#45c4a0','Мятный'],['#f59e7b','Персиковый'],['#ec87b5','Розовый'],['#5aa7ff','Голубой'],['#f0c36a','Жёлтый'],['#a78bfa','Фиолетовый']]})}
+      ${field('Заметки','notes',x.notes||'','textarea',{full:true,placeholder:'Мысли, цитаты, выводы...'})}
+    </div>`;
   }
 
   $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-modal-backdrop>
@@ -1732,6 +2045,10 @@ function handleModalSubmit(form) {
   } else if (type === 'sportProfile') {
     State.data.sports.profile = { weight: n('weight'), height: n('height'), goalWeight: n('goalWeight') };
     persist(); render(); toast('Профиль сохранён');
+  } else if (type === 'book') {
+    const obj = { title: g('title'), author: g('author'), status: g('status') || 'want', totalPages: n('totalPages'), currentPage: n('currentPage'), rating: n('rating'), category: g('category'), color: g('color'), notes: g('notes') };
+    if (id) obj.id = id;
+    Books.save(obj);
   }
   closeModal();
 }
@@ -1753,6 +2070,7 @@ document.addEventListener('click', e => {
   const setToggle = t.closest('[data-setting-toggle]');
   const plannerTab = t.closest('[data-planner-tab]');
   const tasksTab = t.closest('[data-tasks-tab]');
+  const bookFilter = t.closest('[data-book-filter]');
 
   if (setTab) { State.settingsTab = setTab.dataset.settingsTab; render(); return; }
   if (taskFilter) { State.taskFilter = taskFilter.dataset.taskFilter; render(); return; }
@@ -1765,6 +2083,7 @@ document.addEventListener('click', e => {
   if (setToggle) { const k = setToggle.dataset.settingToggle; State.data.settings[k] = !State.data.settings[k]; persist(); render(); return; }
   if (plannerTab) { State.plannerTab = plannerTab.dataset.plannerTab; State.page = 'planner'; render(); return; }
   if (tasksTab) { State.tasksTab = tasksTab.dataset.tasksTab; State.page = 'tasks'; render(); return; }
+  if (bookFilter) { State.bookFilter = bookFilter.dataset.bookFilter; render(); return; }
 
   if (actionBtn) {
     const a = actionBtn.dataset.action;
@@ -1780,6 +2099,7 @@ document.addEventListener('click', e => {
     if (a === 'quick-expense') { openModal('transaction', null, { kind: 'expense' }); return; }
     if (a === 'quick-income') { openModal('transaction', null, { kind: 'income' }); return; }
     if (a === 'quick-workout') { openModal('workout'); return; }
+    if (a === 'quick-book') { openModal('book'); return; }
     if (a === 'edit-sport-profile') { openModal('sportProfile'); return; }
     if (a === 'project-add-task') { openModal('task', null, { projectId: id, date: todayISO() }); return; }
     if (a === 'toggle-task') { const t2 = State.data.tasks.find(x => x.id === id); if (t2) Tasks.complete(t2); return; }
@@ -1878,6 +2198,29 @@ document.addEventListener('click', e => {
       if (confirm('Сбросить все данные? Это действие нельзя отменить.')) {
         State.data = defaultData(); persist(); render(); toast('Данные сброшены');
       }
+      return;
+    }
+    if (a === 'edit-book') { openModal('book', id); return; }
+    if (a === 'delete-book') { if (confirm('Удалить книгу?')) Books.remove(id); return; }
+    if (a === 'book-add-pages') { Books.addPages(Number(actionBtn.dataset.pages || 0), id || null); return; }
+    if (a === 'book-finish') {
+      const b = State.data.books.find(x => x.id === id);
+      if (b) { b.status = 'read'; b.finishedAt = todayISO(); if (b.totalPages) b.currentPage = b.totalPages; persist(); render(); toast('Книга прочитана'); }
+      return;
+    }
+    if (a === 'book-reset-today') {
+      if (confirm('Сбросить страницы за сегодня?')) {
+        State.data.reading.log[todayISO()] = 0;
+        persist(); render(); toast('Сброшено');
+      }
+      return;
+    }
+    if (a === 'book-save-goals') {
+      const dg = Number($('#bookDailyGoal')?.value || 30);
+      const yg = Number($('#bookYearlyGoal')?.value || 12);
+      State.data.reading.dailyGoal = Math.max(1, dg);
+      State.data.reading.yearlyGoal = Math.max(1, yg);
+      persist(); render(); toast('Цели сохранены');
       return;
     }
   }
