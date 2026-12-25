@@ -397,6 +397,66 @@ button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:560px){.main{padding:14px 12px 60px}.page-head{margin:4px 0 19px;gap:12px}.page-head>.btn{align-self:stretch}.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.toolbar{width:100%}.toolbar>*{max-width:100%}.search{min-width:0;flex:1}.tabs{width:100%}.cal-day{min-height:64px;padding:6px 4px}.cal-summary{display:none}.cal-weekday{font-size:9px}.calendar-grid{gap:3px}.calendar-layout .card{padding:13px}.modal{padding:17px;border-radius:18px}.modal-grid{grid-template-columns:1fr}.modal-grid .full{grid-column:auto}.modal-actions{position:sticky;bottom:-17px;background:var(--surface);padding:12px 0 2px}.task-actions{opacity:1}.task-row{padding:11px 9px;gap:8px}.task-meta{gap:5px}.task-row .pill{display:none}.page-sub{font-size:11px}.table-scroll{margin:0 -8px}.finance-total{font-size:26px}.settings-content{padding:16px}.setting-row{gap:10px}.range-line{grid-template-columns:85px 1fr 22px}.toast{right:13px;bottom:20px;left:13px;text-align:center}.slider-row{grid-template-columns:90px 1fr 46px}.brand-name,.brand-sub{display:none}.habit-rings{grid-template-columns:repeat(2,minmax(0,1fr))}.bento-greeting{flex-direction:column;align-items:flex-start}.bento-greeting .quote-chip{max-width:100%;width:100%}.nova-ring{max-width:64px}.book-row{flex-wrap:wrap}.book-row .task-actions{width:100%;justify-content:flex-end}}
 html.no-animations *,html.no-animations *::before,html.no-animations *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* FORMA LIFE 5.3 — home customization, obligations and expanded notes */
+.home-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-3px 0 14px;color:var(--muted);font-size:10px}
+.quote-chip{position:relative}
+.quote-chip .quote-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:7px}
+.quote-chip .quote-top b{margin:0}
+.quote-controls{display:flex;align-items:center;gap:4px}
+.quote-controls button{width:25px;height:25px;border:1px solid var(--line);border-radius:8px;background:var(--surface-2);color:var(--muted);display:grid;place-items:center;padding:0;transition:.18s}
+.quote-controls button:hover{color:var(--accent);border-color:var(--accent);transform:translateY(-1px)}
+.quote-controls svg{width:12px;height:12px;stroke:currentColor}
+.quote-count{font-size:9px;color:var(--muted);font-weight:700;margin-left:3px;white-space:nowrap}
+.focus-dot.done{background:var(--green);box-shadow:0 0 0 4px var(--green-soft)}
+.focus-btn.completed{background:var(--green-soft);border-color:var(--green);color:var(--green)}
+.focus-item.completed .focus-title{text-decoration:line-through;color:var(--muted)}
+.widget-config-list{display:grid;gap:8px}
+.widget-config-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:11px 12px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2)}
+.widget-config-name{font-size:11px;font-weight:750}
+.widget-config-actions{display:flex;align-items:center;gap:6px}
+.widget-config-actions .icon-btn{width:30px;height:30px;border-radius:9px}
+.widget-config-actions .switch{cursor:pointer}
+.widget-config-hint{font-size:10px;color:var(--muted);margin-top:2px}
+.note-card{position:relative;overflow:hidden;min-height:176px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),var(--note-tint,var(--surface-2)));box-shadow:var(--shadow-soft)}
+.note-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--note-accent,var(--accent));opacity:.85}
+.note-card .note-body{-webkit-line-clamp:5;line-height:1.6}
+.note-card:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
+.note-modal-backdrop{padding:16px}
+.note-modal{width:min(1120px,calc(100vw - 32px));height:min(92vh,980px);max-height:92vh;display:flex;flex-direction:column;padding:clamp(18px,2.5vw,30px)}
+.note-modal #modalForm{display:flex;flex-direction:column;flex:1;min-height:0}
+.note-modal #modalForm .modal-grid{grid-template-columns:minmax(0,1fr) minmax(180px,.38fr);align-content:start;flex:1;min-height:0}
+.note-modal #modalForm .modal-grid .field:has(textarea[name="body"]){grid-column:1/-1}
+.note-modal #modalForm textarea[name="body"]{min-height:clamp(280px,48vh,620px);height:100%;line-height:1.75;padding:16px;resize:vertical}
+.note-modal .modal-actions{padding-top:12px;border-top:1px solid var(--line)}
+.obligation-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.obligation-metric{background:var(--surface-2);border:1px solid var(--line);border-radius:13px;padding:12px}
+.obligation-metric span{display:block;color:var(--muted);font-size:9px}
+.obligation-metric b{display:block;font-size:15px;margin-top:5px}
+.obligation-list{display:grid;gap:9px}
+.obligation-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.obligation-row.is-paid{opacity:.7}
+.obligation-row.is-paid .obligation-name{text-decoration:line-through;color:var(--muted)}
+.obligation-name{font-size:12px;font-weight:800}
+.obligation-meta{font-size:10px;color:var(--muted);margin-top:4px;line-height:1.5}
+.obligation-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.obligation-amount{font-size:13px;font-weight:850;white-space:nowrap}
+.obligation-actions{display:flex;gap:5px;align-items:center}
+.obligation-actions .icon-btn{width:29px;height:29px;border-radius:9px}
+.obligation-footnote{font-size:10px;color:var(--muted);line-height:1.5;margin-top:12px}
+@media(max-width:700px){
+ .home-tools{align-items:flex-start}
+ .note-modal-backdrop{padding:0}
+ .note-modal{width:100vw;height:100dvh;max-height:100dvh;border-radius:0;padding:16px}
+ .note-modal #modalForm .modal-grid{grid-template-columns:1fr}
+ .note-modal #modalForm .modal-grid .field:has(textarea[name="body"]){grid-column:auto}
+ .note-modal #modalForm textarea[name="body"]{min-height:42vh}
+ .obligation-summary{grid-template-columns:1fr 1fr}
+ .obligation-summary .obligation-metric:last-child{grid-column:1/-1}
+ .obligation-row{grid-template-columns:1fr}
+ .obligation-right{justify-content:space-between}
+}
+
 </style>
 </head>
 <body>
@@ -404,7 +464,7 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
   <div class="topnav-inner">
     <div class="brand">
       <div class="brand-mark">f.</div>
-      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.2</div></div>
+      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.3</div></div>
     </div>
     <nav class="topnav-tabs" id="topNav" aria-label="Основная навигация"></nav>
     <div class="top-actions">
@@ -419,7 +479,7 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
 <div id="toastRoot" aria-live="polite"></div>
 <script>
 'use strict';
-const APP_VERSION = 5.2;
+const APP_VERSION = 5.3;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -468,14 +528,20 @@ const icons = {
   chev:'<path d="m9 18 6-6-6-6"/>',
   pin:'<path d="M16 3l5 5-4 1-3 3-1 5-2-2-5 5-1-1 5-5-2-2 5-1 3-3z"/>',
   award:'<circle cx="12" cy="8" r="5"/><path d="m8 12-1 9 5-3 5 3-1-9"/>',
-  x:'<path d="M6 6l12 12M18 6 6 18"/>'
+  x:'<path d="M6 6l12 12M18 6 6 18"/>',
+  'chev-left':'<path d="m15 18-6-6 6-6"/>',
+  'chev-right':'<path d="m9 18 6-6-6-6"/>',
+  shuffle:'<path d="m18 14 4 4-4 4M18 2l4 4-4 4M2 18h2.5a5 5 0 0 0 4-2l7-8a5 5 0 0 1 4-2H22M2 6h2.5a5 5 0 0 1 4 2l1 1M14 15l1.5 1.5a5 5 0 0 0 4 1.5H22"/>',
+  sliders:'<path d="M4 21v-7m0-4V3m8 18v-9m0-4V3m8 18v-5m0-4V3M2 14h4m4-6h4m4 8h4"/>',
+  up:'<path d="m6 14 6-6 6 6"/>',
+  down:'<path d="m6 10 6 6 6-6"/>'
 };
 const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${icons[name]||icons.more}</svg>`;
 
 const defaultData = () => ({
   version: APP_VERSION,
-  settings: { name:'Богдан', plannerName:'FORMA LIFE', theme:'light', accent:'green', weekStart:1, currency:'RUB', animations:true, notifications:true },
-  tasks: [], events: [], goals: [], habits: [], transactions: [],
+  settings: { name:'Богдан', plannerName:'FORMA LIFE', theme:'light', accent:'green', weekStart:1, currency:'RUB', animations:true, notifications:true, homeWidgets:{ order:['focus','books','finance','goals','recommendations','habits','week','wellness'], hidden:[] } },
+  tasks: [], events: [], goals: [], habits: [], transactions: [], obligations: [],
   budget: { month: monthKey(todayISO()), total: 0, limits: {} },
   notes: [], days: {}, quoteIndex: 0,
   projects: [],
@@ -504,9 +570,18 @@ const Storage = {
       settings: { ...base.settings, ...(d.settings||{}) },
       budget: { ...base.budget, ...(d.budget||{}) }
     };
-    ['tasks','events','goals','habits','transactions','notes','projects','books'].forEach(k => {
+    ['tasks','events','goals','habits','transactions','obligations','notes','projects','books'].forEach(k => {
       if (!Array.isArray(merged[k])) merged[k] = [];
     });
+    const widgetKeys = ['focus','books','finance','goals','recommendations','habits','week','wellness'];
+    const hw = merged.settings.homeWidgets || {};
+    const savedOrder = Array.isArray(hw.order) ? hw.order.filter(k => widgetKeys.includes(k)) : [];
+    merged.settings.homeWidgets = {
+      order: [...savedOrder, ...widgetKeys.filter(k => !savedOrder.includes(k))],
+      hidden: Array.isArray(hw.hidden) ? hw.hidden.filter(k => widgetKeys.includes(k)) : []
+    };
+    if (!Array.isArray(merged.obligations)) merged.obligations = [];
+    merged.obligations.forEach(o => { if (!o.paidMonths || typeof o.paidMonths !== 'object') o.paidMonths = {}; });
     if (!merged.days || typeof merged.days !== 'object') merged.days = {};
     const dr = d.reading || {};
     merged.reading = {
@@ -904,6 +979,43 @@ function ringSVG(pct, color) {
   </svg>`;
 }
 
+
+const HOME_WIDGETS = [
+  ['focus','Фокус на сегодня'],['books','Книги'],['finance','Финансы'],['goals','Ближайшие цели'],
+  ['recommendations','Рекомендации'],['habits','Трекер привычек'],['week','Эта неделя'],['wellness','Самочувствие']
+];
+function homeWidgetPrefs() {
+  const cfg = State.data.settings.homeWidgets || {};
+  const keys = HOME_WIDGETS.map(x => x[0]);
+  const order = Array.isArray(cfg.order) ? cfg.order.filter(k => keys.includes(k)) : [];
+  return { order:[...order, ...keys.filter(k => !order.includes(k))], hidden:Array.isArray(cfg.hidden) ? cfg.hidden : [] };
+}
+function homeWidgetAttrs(key) {
+  const prefs = homeWidgetPrefs();
+  return `data-widget="${key}" style="order:${prefs.order.indexOf(key)};${prefs.hidden.includes(key) ? 'display:none;' : ''}"`;
+}
+function openHomeWidgetsModal() { renderHomeWidgetsModal(); }
+function renderHomeWidgetsModal() {
+  const prefs = homeWidgetPrefs();
+  const rows = prefs.order.map((key, index) => {
+    const item = HOME_WIDGETS.find(x => x[0] === key);
+    const visible = !prefs.hidden.includes(key);
+    return `<div class="widget-config-row">
+      <div><div class="widget-config-name">${escapeHTML(item?.[1] || key)}</div><div class="widget-config-hint">Позиция ${index + 1}</div></div>
+      <div class="widget-config-actions">
+        <button type="button" class="icon-btn" data-action="widget-up" data-id="${key}" aria-label="Переместить выше" ${index===0?'disabled':''}>${icon('up')}</button>
+        <button type="button" class="icon-btn" data-action="widget-down" data-id="${key}" aria-label="Переместить ниже" ${index===prefs.order.length-1?'disabled':''}>${icon('down')}</button>
+        <button type="button" class="switch ${visible?'on':''}" data-action="widget-toggle" data-id="${key}" aria-label="${visible?'Скрыть':'Показать'} виджет ${escapeHTML(item?.[1]||key)}" aria-pressed="${visible}"></button>
+      </div>
+    </div>`;
+  }).join('');
+  $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-modal-backdrop><div class="modal" role="dialog" aria-modal="true" aria-label="Настройка главной страницы">
+    <div class="modal-head"><div><div class="modal-title">Настроить главную</div><div class="section-caption">Включай, скрывай и меняй порядок виджетов. Настройки сохраняются автоматически.</div></div><button class="icon-btn" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button></div>
+    <div class="widget-config-list">${rows}</div>
+    <div class="modal-actions"><button type="button" class="btn btn-secondary" data-action="widgets-reset">Сбросить порядок</button><button type="button" class="btn btn-primary" data-action="close-modal">Готово</button></div>
+  </div></div>`;
+}
+
 /* HOME */
 function renderHome() {
   const now = new Date();
@@ -949,27 +1061,34 @@ function renderHome() {
       <p>Спокойный и осознанный день начинается здесь.</p>
     </div>
     <div class="quote-chip">
-      <b>Цитата дня</b>
-      ${escapeHTML(quote[0])}
+      <div class="quote-top"><b>Цитата дня</b><span class="quote-count">${(State.data.quoteIndex % Quotes.length) + 1} / ${Quotes.length}</span></div>
+      <div>${escapeHTML(quote[0])}</div>
       <span class="quote-author">— ${escapeHTML(quote[1])}</span>
+      <div class="quote-controls" style="justify-content:flex-end;margin-top:10px">
+        <button type="button" data-action="quote-prev" aria-label="Предыдущая цитата" title="Предыдущая">${icon('chev-left')}</button>
+        <button type="button" data-action="quote-next" aria-label="Следующая цитата" title="Следующая">${icon('chev-right')}</button>
+        <button type="button" data-action="quote-random" aria-label="Случайная цитата" title="Случайная">${icon('shuffle')}</button>
+      </div>
     </div>
   </div>
 
+  <div class="home-tools"><span>Настрой главную под себя: выбери нужные блоки и их порядок.</span><button class="btn btn-secondary btn-small" data-action="home-widgets">${icon('sliders')} Настроить виджеты</button></div>
+
   <div class="bento-grid">
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('focus')}>
       <div class="bento-head">
         <h3>Фокус на сегодня</h3>
         <button class="bento-link" data-page="planner" data-planner-tab="day">${fmtDate(today, { day:'numeric', month:'short' })} ›</button>
       </div>
       ${tasksToday.length ? `<div class="focus-list">${tasksToday.map((t, i) => `
-        <div class="focus-item">
+        <div class="focus-item ${t.status === 'done' ? 'completed' : ''}">
           <div class="focus-time">${escapeHTML(t.time || '—')}</div>
-          <div class="focus-rail"><span class="focus-dot ${['', 'orange', 'green', 'blue'][i % 4]}"></span></div>
+          <div class="focus-rail"><span class="focus-dot ${t.status === 'done' ? 'done' : ['', 'orange', 'green', 'blue'][i % 4]}"></span></div>
           <div>
             <div class="focus-title">${escapeHTML(t.title)}</div>
             <div class="focus-sub">${escapeHTML(t.category || 'Задача')}</div>
           </div>
-          <button class="focus-btn ${i === 0 ? 'primary' : ''}" data-action="toggle-task" data-id="${t.id}" aria-label="Выполнить">
+          <button class="focus-btn ${t.status === 'done' ? 'completed' : i === 0 ? 'primary' : ''}" data-action="toggle-task" data-id="${t.id}" aria-label="${t.status === 'done' ? 'Вернуть в задачи' : 'Отметить выполненной'}">
             ${t.status === 'done' ? icon('check') : icon('arrow')}
           </button>
         </div>`).join('')}</div>`
@@ -978,7 +1097,7 @@ function renderHome() {
 
     ${renderBooksWidget()}
 
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('finance')}>
       <div class="bento-head">
         <h3>Финансы</h3>
         <button class="bento-link" data-page="finance">Месяц ›</button>
@@ -1000,7 +1119,7 @@ function renderHome() {
       </div>
     </div>
 
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('goals')}>
       <div class="bento-head">
         <h3>Ближайшие цели</h3>
         <button class="bento-link" data-page="goals">Все ›</button>
@@ -1018,7 +1137,7 @@ function renderHome() {
       }).join('') : `<div class="empty-inline">Целей пока нет.</div>`}
     </div>
 
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('recommendations')}>
       <div class="bento-head">
         <h3>✦ Рекомендации</h3>
         <button class="bento-link" data-page="sports">Детали ›</button>
@@ -1034,7 +1153,7 @@ function renderHome() {
         </div>`).join('')}</div>
     </div>
 
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('habits')}>
       <div class="bento-head">
         <h3>Трекер привычек</h3>
         <button class="bento-link" data-page="habits">Все ›</button>
@@ -1053,7 +1172,7 @@ function renderHome() {
       }).join('')}</div>` : `<div class="empty-inline">Добавь привычки, чтобы видеть кольца.</div>`}
     </div>
 
-    <div class="card card-pad b-span-4">
+    <div class="card card-pad b-span-4" ${homeWidgetAttrs('week')}>
       <div class="bento-head">
         <h3>Эта неделя</h3>
         <span class="tiny muted">${weekCounts.reduce((a,b) => a+b, 0)} задач</span>
@@ -1067,7 +1186,7 @@ function renderHome() {
         </div>`).join('')}</div>
     </div>
 
-    <div class="card card-pad b-span-8">
+    <div class="card card-pad b-span-8" ${homeWidgetAttrs('wellness')}>
       <div class="bento-head">
         <h3>Самочувствие</h3>
         <button class="bento-link" data-page="sports">Подробнее ›</button>
@@ -1115,7 +1234,7 @@ function renderBooksWidget() {
   const primary = Books.primary();
 
   if (!State.data.books.length) {
-    return `<div class="card card-pad b-span-4">
+    return `<div class="card card-pad b-span-4" ${homeWidgetAttrs('books')}>
       <div class="bento-head">
         <h3>Книги</h3>
         <button class="bento-link" data-page="books">Все ›</button>
@@ -1126,7 +1245,7 @@ function renderBooksWidget() {
 
   if (!primary) {
     const want = Books.byStatus('want').length;
-    return `<div class="card card-pad b-span-4">
+    return `<div class="card card-pad b-span-4" ${homeWidgetAttrs('books')}>
       <div class="bento-head">
         <h3>Книги</h3>
         <button class="bento-link" data-page="books">Все ›</button>
@@ -1138,7 +1257,7 @@ function renderBooksWidget() {
   }
 
   const prog = Books.progress(primary);
-  return `<div class="card card-pad b-span-4">
+  return `<div class="card card-pad b-span-4" ${homeWidgetAttrs('books')}>
     <div class="bento-head">
       <h3>Книги</h3>
       <button class="bento-link" data-page="books">Все ›</button>
@@ -1701,6 +1820,32 @@ function renderSports() {
 }
 
 /* FINANCE */
+
+function renderObligations(key) {
+  const items = (State.data.obligations || []).filter(o => o.active !== false).slice().sort((a,b) => Number(!!a.paidMonths?.[key]) - Number(!!b.paidMonths?.[key]) || (Number(a.dueDay)||99) - (Number(b.dueDay)||99));
+  const total = items.reduce((sum,o) => sum + Number(o.amount || 0), 0);
+  const paid = items.filter(o => !!o.paidMonths?.[key]).reduce((sum,o) => sum + Number(o.amount || 0), 0);
+  const debt = items.filter(o => o.kind === 'credit').reduce((sum,o) => sum + Number(o.remainingDebt || 0), 0);
+  return `<div class="section-gap card card-pad">
+    <div class="section-head"><div><h3 class="section-title">Обязательные траты и кредиты</h3><div class="section-caption">Регулярные платежи, которые важно учитывать каждый месяц</div></div><button class="btn btn-primary btn-small" data-action="quick-obligation">${icon('plus')} Добавить платёж</button></div>
+    <div class="obligation-summary">
+      <div class="obligation-metric"><span>План на месяц</span><b>${money(total)}</b></div>
+      <div class="obligation-metric"><span>Уже оплачено</span><b class="positive">${money(paid)}</b></div>
+      <div class="obligation-metric"><span>Осталось оплатить</span><b>${money(Math.max(0,total-paid))}</b></div>
+    </div>
+    ${items.length ? `<div class="obligation-list">${items.map(o => {
+      const isPaid = !!o.paidMonths?.[key];
+      const isCredit = o.kind === 'credit';
+      const meta = [isCredit ? 'Кредит / займ' : 'Обязательная трата', o.category || 'Без категории', o.dueDay ? `Платёж до ${o.dueDay}-го числа` : 'Дата оплаты не задана'].join(' · ');
+      return `<div class="obligation-row ${isPaid?'is-paid':''}">
+        <div><div class="obligation-name">${escapeHTML(o.title || 'Без названия')} ${isPaid?'<span class="pill green">Оплачено</span>':''}</div><div class="obligation-meta">${escapeHTML(meta)}${isCredit ? `<br>Остаток долга: <b>${money(o.remainingDebt || 0)}</b>${Number(o.principal||0)>0?` · Погашение основного долга: ${money(o.principal)}`:''}` : ''}${o.notes ? `<br>${escapeHTML(o.notes)}` : ''}</div></div>
+        <div class="obligation-right"><div class="obligation-amount">${money(o.amount || 0)}<div class="tiny muted" style="font-weight:500;text-align:right">в месяц</div></div><div class="obligation-actions"><button class="btn ${isPaid?'btn-secondary':'btn-soft'} btn-small" data-action="toggle-obligation" data-id="${o.id}">${isPaid?'Вернуть':'Оплачено'}</button><button class="icon-btn" data-action="edit-obligation" data-id="${o.id}" aria-label="Изменить">${icon('edit')}</button><button class="icon-btn" data-action="delete-obligation" data-id="${o.id}" aria-label="Удалить">${icon('trash')}</button></div></div>
+      </div>`;
+    }).join('')}</div>` : `<div class="empty-inline">Пока нет обязательных платежей. Добавь аренду, коммунальные услуги, подписки, кредиты или другие регулярные расходы.</div>`}
+    <div class="obligation-footnote">Обязательства — это плановые платежи: они не меняют фактический баланс и историю операций автоматически. Отмечай оплату здесь, а фактическую операцию добавляй в историю финансов отдельно. ${debt ? `Общий остаток долгов по активным кредитам: <b>${money(debt)}</b>.` : ''}</div>
+  </div>`;
+}
+
 function renderFinance() {
   const key = State.financeMonth, tot = Finance.totals(key), balance = Finance.balance();
   const monthTx = Finance.month(key).slice().sort((a,b) => b.date.localeCompare(a.date));
@@ -1734,6 +1879,7 @@ function renderFinance() {
       <div class="finance-stat"><span>К прошлому месяцу</span><b class="${(tot.income-tot.expense)>=(prevTotals.income-prevTotals.expense)?'positive':'negative'}">${money((tot.income-tot.expense)-(prevTotals.income-prevTotals.expense))}</b></div>
     </div>
   </div>
+  ${renderObligations(key)}
   <div class="grid grid-2">
     <div class="card card-pad">
       <div class="section-head"><div><h3 class="section-title">Бюджет месяца</h3><div class="section-caption">Контроль расходов и плановых лимитов</div></div><span class="pill ${expensePct>100?'pink':'green'}">${budget ? expensePct + '%' : 'Не задан'}</span></div>
@@ -1827,7 +1973,7 @@ function renderNotes() {
     <button class="btn btn-primary" data-action="quick-note">${icon('plus')} Новая заметка</button>
   </div>
   <div class="toolbar" style="margin-bottom:16px"><div class="search" style="flex:1">${icon('search')}<input class="input" id="noteSearch" value="${escapeHTML(State.noteQuery)}" placeholder="Поиск по заметкам..."></div></div>
-  <div id="notesGrid">${notes.length ? `<div class="grid grid-3">${notes.map(n => `<article class="card note-card" data-action="open-note" data-id="${n.id}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">${escapeHTML(n.category||'Без категории')}</span>${n.pinned?`<span style="color:var(--orange)">${icon('pin')}</span>`:''}</div><div class="note-title" style="margin-top:11px">${escapeHTML(n.title||'Без названия')}</div><div class="note-body">${escapeHTML(n.body||'')}</div><div class="note-bottom"><span>Изменено ${fmtDate(String(n.updatedAt||todayISO()).slice(0,10),{day:'numeric',month:'short'})}</span><span>${icon('chev')}</span></div></article>`).join('')}</div>` : `<div class="card"><div class="empty"><div class="empty-icon">${icon('note')}</div><b>${State.noteQuery ? 'Ничего не найдено' : 'Освободи место для новых идей'}</b><p>${State.noteQuery ? 'Попробуй изменить поисковый запрос.' : 'Создавай заметки, закрепляй важное и возвращайся к нему позже.'}</p><button class="btn btn-primary btn-small" data-action="quick-note">Новая заметка</button></div></div>`}</div>`;
+  <div id="notesGrid">${notes.length ? `<div class="grid grid-3">${notes.map(n => `<article class="card note-card" style="--note-tint:${({Идеи:'rgba(245,158,123,.13)',Работа:'rgba(90,167,255,.13)',Личное:'rgba(236,135,181,.13)',Учёба:'rgba(99,102,241,.11)',Здоровье:'rgba(69,196,160,.13)',Финансы:'rgba(240,195,106,.16)'})[n.category] || 'var(--surface-2)'};--note-accent:${({Идеи:'var(--orange)',Работа:'var(--blue)',Личное:'var(--pink)',Учёба:'var(--accent)',Здоровье:'var(--green)',Финансы:'var(--yellow)'})[n.category] || 'var(--accent)'}" data-action="open-note" data-id="${n.id}" role="button" tabindex="0"><div style="display:flex;justify-content:space-between;align-items:center"><span class="pill">${escapeHTML(n.category||'Без категории')}</span>${n.pinned?`<span style="color:var(--orange)">${icon('pin')}</span>`:''}</div><div class="note-title" style="margin-top:11px">${escapeHTML(n.title||'Без названия')}</div><div class="note-body">${escapeHTML(n.body||'')}</div><div class="note-bottom"><span>Изменено ${fmtDate(String(n.updatedAt||todayISO()).slice(0,10),{day:'numeric',month:'short'})}</span><span>${icon('chev')}</span></div></article>`).join('')}</div>` : `<div class="card"><div class="empty"><div class="empty-icon">${icon('note')}</div><b>${State.noteQuery ? 'Ничего не найдено' : 'Освободи место для новых идей'}</b><p>${State.noteQuery ? 'Попробуй изменить поисковый запрос.' : 'Создавай заметки, закрепляй важное и возвращайся к нему позже.'}</p><button class="btn btn-primary btn-small" data-action="quick-note">Новая заметка</button></div></div>`}</div>`;
 }
 
 /* SETTINGS */
@@ -1855,7 +2001,7 @@ function closeModal() { $('#modalRoot').innerHTML = ''; }
 function openModal(type, id = null, extra = {}) {
   const maps = {
     task: State.data.tasks, project: State.data.projects, goal: State.data.goals,
-    habit: State.data.habits, transaction: State.data.transactions,
+    habit: State.data.habits, transaction: State.data.transactions, obligation: State.data.obligations,
     note: State.data.notes, event: State.data.events,
     workout: State.data.sports.workouts, book: State.data.books
   };
@@ -1908,6 +2054,19 @@ function openModal(type, id = null, extra = {}) {
       ${field('Название','title',x.title||'','text',{required:true,full:true,placeholder:'Например, Читать 20 минут'})}
       ${field('Цель (раз в день)','target',x.target??1,'number',{min:1,step:1})}
       ${field('Цвет','color',x.color||'#6366f1','select',{options:[['#6366f1','Индиго'],['#45c4a0','Мятный'],['#f59e7b','Персиковый'],['#ec87b5','Розовый'],['#5aa7ff','Голубой'],['#f0c36a','Жёлтый']]})}
+    </div>`;
+  } else if (type === 'obligation') {
+    title = existing ? 'Редактировать обязательный платёж' : 'Новый обязательный платёж';
+    const kind = x.kind || 'fixed';
+    body = `<div class="modal-grid">
+      ${field('Тип платежа','kind',kind,'select',{options:[['fixed','Обязательная трата'],['credit','Кредит / займ']]})}
+      ${field('Название','title',x.title||'','text',{required:true,full:true,placeholder:'Например, аренда квартиры или кредит'})}
+      ${field('Платёж в месяц','amount',x.amount??'','number',{required:true,min:0,step:'0.01'})}
+      ${field('День оплаты (1–31)','dueDay',x.dueDay??'','number',{min:1,max:31,step:1,placeholder:'Например, 15'})}
+      ${field('Категория','category',x.category||'Жильё','select',{options:['Жильё','Коммунальные услуги','Кредит','Транспорт','Связь и интернет','Подписки','Страхование','Здоровье','Бизнес','Другое'].map(v => [v,v])})}
+      ${field('Остаток долга','remainingDebt',x.remainingDebt??'','number',{min:0,step:'0.01',placeholder:'Для кредита'})}
+      ${field('Погашение основного долга за месяц','principal',x.principal??'','number',{min:0,step:'0.01',placeholder:'Необязательно, только для кредита'})}
+      ${field('Комментарий','notes',x.notes||'','textarea',{full:true,placeholder:'Дополнительные условия, дата списания...'})}
     </div>`;
   } else if (type === 'transaction') {
     title = existing ? 'Редактировать операцию' : (extra.kind === 'income' ? 'Новый доход' : 'Новый расход');
@@ -1968,8 +2127,8 @@ function openModal(type, id = null, extra = {}) {
     </div>`;
   }
 
-  $('#modalRoot').innerHTML = `<div class="modal-backdrop" data-modal-backdrop>
-    <div class="modal" role="dialog" aria-modal="true">
+  $('#modalRoot').innerHTML = `<div class="modal-backdrop ${type === 'note' ? 'note-modal-backdrop' : ''}" data-modal-backdrop>
+    <div class="modal ${type === 'note' ? 'note-modal' : ''}" role="dialog" aria-modal="true">
       <div class="modal-head">
         <div class="modal-title">${title}</div>
         <button class="icon-btn" data-action="close-modal" aria-label="Закрыть">${icon('x')}</button>
@@ -1977,6 +2136,8 @@ function openModal(type, id = null, extra = {}) {
       <form id="modalForm" data-type="${type}" data-id="${id||''}">
         ${body}
         <div class="modal-actions">
+          ${type === 'note' && id ? `<button type="button" class="btn btn-danger" data-action="delete-note" data-id="${id}">Удалить заметку</button>` : ''}
+          <span style="flex:1"></span>
           <button type="button" class="btn btn-secondary" data-action="close-modal">Отмена</button>
           <button type="submit" class="btn btn-primary">Сохранить</button>
         </div>
@@ -2022,6 +2183,13 @@ function handleModalSubmit(form) {
     if (id) { obj.id = id; State.data.habits = State.data.habits.map(x => x.id === id ? { ...x, ...obj } : x); }
     else { State.data.habits.unshift({ ...obj, id: uid(), logs: {}, archived: false }); }
     persist(); render(); toast('Привычка сохранена');
+  } else if (type === 'obligation') {
+    const obj = { kind:g('kind') || 'fixed', title:g('title'), amount:n('amount'), dueDay:n('dueDay') || null, category:g('category'), remainingDebt:n('remainingDebt'), principal:n('principal'), notes:g('notes'), active:true };
+    if (id) {
+      const prev = State.data.obligations.find(x => x.id === id);
+      if (prev) State.data.obligations = State.data.obligations.map(x => x.id === id ? { ...prev, ...obj, paidMonths:prev.paidMonths || {} } : x);
+    } else State.data.obligations.unshift({ ...obj, id:uid(), paidMonths:{} });
+    persist(); render(); toast('Обязательный платёж сохранён');
   } else if (type === 'transaction') {
     const obj = { type: g('type'), amount: n('amount'), date: g('date'), category: g('category'), comment: g('comment') };
     if (id) State.data.transactions = State.data.transactions.map(x => x.id === id ? { ...x, ...obj } : x);
@@ -2089,6 +2257,15 @@ document.addEventListener('click', e => {
     const a = actionBtn.dataset.action;
     const id = actionBtn.dataset.id;
     if (a === 'close-modal') { closeModal(); return; }
+    if (a === 'home-widgets') { openHomeWidgetsModal(); return; }
+    if (a === 'widget-toggle') { const p=homeWidgetPrefs(); p.hidden=p.hidden.includes(id)?p.hidden.filter(k=>k!==id):[...p.hidden,id]; State.data.settings.homeWidgets=p; persist(); renderHomeWidgetsModal(); render(); return; }
+    if (a === 'widget-up' || a === 'widget-down') { const p=homeWidgetPrefs(), i=p.order.indexOf(id), j=i+(a==='widget-up'?-1:1); if(i>=0&&j>=0&&j<p.order.length){ [p.order[i],p.order[j]]=[p.order[j],p.order[i]]; State.data.settings.homeWidgets=p; persist(); renderHomeWidgetsModal(); render(); } return; }
+    if (a === 'widgets-reset') { State.data.settings.homeWidgets={order:HOME_WIDGETS.map(x=>x[0]),hidden:[]}; persist(); renderHomeWidgetsModal(); render(); return; }
+    if (a === 'quick-obligation') { openModal('obligation'); return; }
+    if (a === 'edit-obligation') { openModal('obligation', id); return; }
+    if (a === 'delete-obligation') { if(confirm('Удалить этот обязательный платёж?')) { State.data.obligations=State.data.obligations.filter(x=>x.id!==id); persist(); render(); toast('Платёж удалён'); } return; }
+    if (a === 'toggle-obligation') { const o=State.data.obligations.find(x=>x.id===id); if(o){ const k=State.financeMonth, was=!!o.paidMonths?.[k], next=!was; o.paidMonths=o.paidMonths||{}; o.paidMonths[k]=next; if(o.kind==='credit'&&Number(o.principal||0)>0){ o.remainingDebt=Math.max(0,Number(o.remainingDebt||0)+(next?-1:1)*Number(o.principal)); } persist(); render(); toast(next?'Платёж отмечен как оплаченный':'Платёж возвращён в план'); } return; }
+    if (a === 'delete-note') { const noteId=actionBtn.dataset.id || id; if(confirm('Удалить заметку?')) { State.data.notes=State.data.notes.filter(x=>x.id!==noteId); closeModal(); persist(); render(); toast('Заметка удалена'); } return; }
     if (a === 'go-settings') { navigate('settings'); return; }
     if (a === 'quick-task') { openModal('task', null, { date: actionBtn.dataset.date || todayISO(), projectId: actionBtn.dataset.projectId || '' }); return; }
     if (a === 'quick-project') { openModal('project'); return; }
