@@ -457,6 +457,17 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
  .obligation-right{justify-content:space-between}
 }
 
+/* Account and authentication */
+.auth-only{min-height:100vh}.auth-only .topnav,.auth-only .main{display:none!important}#authRoot{display:none}.auth-only #authRoot{display:block}
+.auth-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:auto;padding:28px 16px;background:radial-gradient(circle at 12% 10%,rgba(196,181,253,.28),transparent 34%),radial-gradient(circle at 88% 12%,rgba(186,220,255,.32),transparent 38%),var(--bg)}
+.auth-card{width:min(100%,440px);padding:clamp(24px,5vw,38px);border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.auth-brand-mark{width:42px;height:42px;border-radius:15px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:800;letter-spacing:-2px}.auth-brand-name{font-weight:800;letter-spacing:1.6px}.auth-brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+.auth-title{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin:0 0 7px}.auth-subtitle{color:var(--muted);font-size:13px;margin:0 0 24px}
+.auth-form{display:grid;gap:14px}.auth-field{display:grid;gap:6px}.auth-field label{font-size:11px;font-weight:700;color:var(--muted)}.auth-field input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--text);outline:none}.auth-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.auth-primary{width:100%;height:48px;border:0;border-radius:14px;background:var(--text);color:var(--bg);font-weight:800;margin-top:3px}.auth-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}.auth-primary:disabled{opacity:.55;transform:none}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:17px}.auth-link{border:0;background:none;color:var(--accent);font-size:12px;font-weight:700;padding:4px 0}.auth-message{padding:11px 13px;border-radius:12px;font-size:12px;margin:0 0 14px}.auth-message.success{background:var(--green-soft);color:var(--text)}.auth-message.error{background:var(--orange-soft);color:var(--text)}.auth-footnote{font-size:10px;line-height:1.5;color:var(--muted);margin:20px 0 0;text-align:center}
+.auth-user-pill{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:700}.auth-user-pill:hover{border-color:var(--accent);color:var(--text)}
+@media(max-width:680px){.auth-screen{padding:14px}.auth-card{border-radius:22px}.auth-title{font-size:23px}.auth-user-pill{font-size:9px;padding:0 7px}}
 </style>
 </head>
 <body>
@@ -464,22 +475,26 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
   <div class="topnav-inner">
     <div class="brand">
       <div class="brand-mark">f.</div>
-      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.3</div></div>
+      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.4</div></div>
     </div>
     <nav class="topnav-tabs" id="topNav" aria-label="Основная навигация"></nav>
     <div class="top-actions">
       <button class="icon-btn" data-action="quick-task" aria-label="Новая задача" title="Новая задача"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="icon-btn" data-action="go-settings" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8.3l-.2.1h-3.2l-.1-.2a1.7 1.7 0 0 0-1.6-1.1 1.7 1.7 0 0 0-1.2.5l-.2.1-2.8-1.6.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.2v-3.2l.2-.1a1.7 1.7 0 0 0 1.1-1.6 1.7 1.7 0 0 0-.5-1.2l-.1-.2 1.6-2.8.2.1a1.7 1.7 0 0 0 1.8-.3l.2-.1h3.2l.1.2a1.7 1.7 0 0 0 1.6 1.1 1.7 1.7 0 0 0 1.2-.5l.2-.1 2.8 1.6-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.2v3.2z"/></svg></button>
-      <div class="avatar" id="topAvatar">B</div>
+      <div class="avatar" id="topAvatar">B</div><button class="auth-user-pill" id="authUserPill" data-auth-action="signout" type="button" title="Выйти из аккаунта" hidden>Выйти</button>
     </div>
   </div>
 </header>
 <main class="main"><div id="view"></div></main>
 <div id="modalRoot"></div>
 <div id="toastRoot" aria-live="polite"></div>
+<div id="authRoot"></div>
+<script>
+window.FORMA_SUPABASE_CONFIG = window.FORMA_SUPABASE_CONFIG || { url: "", anonKey: "" };
+</script>
 <script>
 'use strict';
-const APP_VERSION = 5.3;
+const APP_VERSION = 5.4;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -637,7 +652,105 @@ const State = {
   projectFilter: 'active', dayDate: todayISO(),
   bookFilter: 'reading'
 };
-const persist = () => Storage.save();
+/* SUPABASE AUTHENTICATION */
+const AUTH_CONFIG = window.FORMA_SUPABASE_CONFIG || { url: '', anonKey: '' };
+const Auth = {
+  client:null,user:null,enabled:false,mode:'login',notice:'',error:'',busy:false,saveTimer:null,
+  configured(){return !!(AUTH_CONFIG.url&&AUTH_CONFIG.anonKey&&!AUTH_CONFIG.url.includes('YOUR-PROJECT')&&!AUTH_CONFIG.anonKey.includes('YOUR_SUPABASE'));},
+  ensureRoot(){if(!document.getElementById('authRoot')){const el=document.createElement('div');el.id='authRoot';document.body.appendChild(el);}return document.getElementById('authRoot');},
+  async loadSdk(){
+    if(window.supabase&&window.supabase.createClient)return true;
+    return await new Promise(resolve=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';s.onload=()=>resolve(!!(window.supabase&&window.supabase.createClient));s.onerror=()=>resolve(false);document.head.appendChild(s);});
+  },
+  async start(){
+    if(!this.configured()){this.enabled=false;render();return;}
+    this.enabled=true;this.mode='loading';this.renderScreen();
+    if(!await this.loadSdk()){this.mode='error';this.error='Не удалось загрузить модуль авторизации. Проверьте подключение к интернету.';this.renderScreen();return;}
+    this.client=window.supabase.createClient(AUTH_CONFIG.url,AUTH_CONFIG.anonKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    const r=await this.client.auth.getSession();
+    if(r.error){this.mode='error';this.error=r.error.message;this.renderScreen();return;}
+    if(r.data.session)await this.activateSession(r.data.session.user);else{this.mode='login';this.renderScreen();}
+    this.client.auth.onAuthStateChange((event)=>{
+      if(event==='SIGNED_OUT'){this.user=null;State.data=defaultData();this.mode='login';this.notice='';this.error='';render();}
+      if(event==='PASSWORD_RECOVERY'){this.mode='reset';this.notice='Придумайте новый пароль для аккаунта.';this.error='';this.renderScreen();}
+    });
+    window.addEventListener('online',()=>{if(this.user)this.saveCloudData().catch(e=>console.warn('Cloud retry:',e));});
+  },
+  hasLocalRecords(d){return ['tasks','events','goals','habits','transactions','obligations','notes','projects','books'].some(k=>Array.isArray(d[k])&&d[k].length>0)||Object.keys(d.days||{}).length>0;},
+  async activateSession(user){
+    this.user=user;this.mode='loading';this.error='';this.notice='';
+    try{
+      const r=await this.client.from('user_data').select('data').eq('user_id',user.id).maybeSingle();
+      if(r.error)throw r.error;
+      if(r.data&&r.data.data&&typeof r.data.data==='object')State.data=Storage.migrate(r.data.data);
+      else{
+        const local=Storage.load();
+        if(this.hasLocalRecords(local)&&window.confirm('Найдены данные FORMA LIFE в этом браузере. Перенести их в новый облачный аккаунт? Нажмите «Отмена», чтобы начать с пустого планера.'))State.data=Storage.migrate(local);
+        else State.data=defaultData();
+      }
+      const displayName=user.user_metadata&&(user.user_metadata.display_name||user.user_metadata.name);
+      if(displayName&&(!State.data.settings.name||State.data.settings.name==='Богдан'))State.data.settings.name=String(displayName).slice(0,60);
+      Storage.save();await this.saveCloudData();this.mode='login';render();
+    }catch(e){console.error('Cloud data load:',e);this.user=null;this.mode='error';this.error='Не удалось загрузить облачные данные. Проверьте SQL-схему и политики доступа. '+(e.message||'');this.renderScreen();}
+  },
+  async saveCloudData(){
+    if(!this.client||!this.user)return;
+    const snapshot=JSON.parse(JSON.stringify(State.data));
+    const r=await this.client.from('user_data').upsert({user_id:this.user.id,data:snapshot,updated_at:new Date().toISOString()},{onConflict:'user_id'});
+    if(r.error)throw r.error;
+  },
+  scheduleCloudSave(){clearTimeout(this.saveTimer);this.saveTimer=setTimeout(()=>this.saveCloudData().catch(e=>console.warn('Cloud save:',e)),700);},
+  async submit(form){
+    if(!this.client||this.busy)return;
+    const fd=new FormData(form),email=String(fd.get('email')||'').trim().toLowerCase(),password=String(fd.get('password')||''),name=String(fd.get('name')||'').trim();
+    this.error='';this.notice='';this.busy=true;this.renderScreen();
+    try{
+      if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))throw new Error('Введите корректный адрес электронной почты.');
+      if(this.mode==='signup'){
+        if(name.length<2)throw new Error('Введите имя длиной не менее двух символов.');
+        if(password.length<8)throw new Error('Пароль должен содержать не менее 8 символов.');
+        const r=await this.client.auth.signUp({email,password,options:{data:{display_name:name},emailRedirectTo:window.location.origin+window.location.pathname}});
+        if(r.error)throw r.error;
+        if(r.data.session)await this.activateSession(r.data.user);else{this.mode='login';this.notice='Аккаунт создан. Проверьте почту и подтвердите адрес, затем войдите в FORMA LIFE.';}
+      }else if(this.mode==='login'){
+        if(!password)throw new Error('Введите пароль.');
+        const r=await this.client.auth.signInWithPassword({email,password});if(r.error)throw r.error;await this.activateSession(r.data.user);
+      }else if(this.mode==='recover'){
+        const r=await this.client.auth.resetPasswordForEmail(email,{redirectTo:window.location.origin+window.location.pathname+'?reset=1'});if(r.error)throw r.error;
+        this.mode='login';this.notice='Письмо для восстановления пароля отправлено, если такой аккаунт существует.';
+      }else if(this.mode==='reset'){
+        const confirmPassword=String(fd.get('confirmPassword')||'');
+        if(password.length<8)throw new Error('Новый пароль должен содержать не менее 8 символов.');
+        if(password!==confirmPassword)throw new Error('Пароли не совпадают.');
+        const r=await this.client.auth.updateUser({password});if(r.error)throw r.error;
+        this.mode='login';this.notice='Пароль обновлён. Вы можете продолжить работу.';
+      }
+    }catch(e){this.error=this.friendlyError(e);}
+    finally{this.busy=false;if(this.enabled&&this.user)this.hideScreen();else this.renderScreen();}
+  },
+  friendlyError(e){
+    const m=String(e&&e.message||'Не удалось выполнить операцию.');
+    if(/Invalid login credentials/i.test(m))return 'Неверная почта или пароль.';
+    if(/User already registered/i.test(m))return 'Аккаунт с такой почтой уже существует. Попробуйте войти.';
+    if(/Email not confirmed/i.test(m))return 'Сначала подтвердите электронную почту по ссылке из письма.';
+    return m;
+  },
+  async signOut(){if(!this.client||!this.user)return;if(!window.confirm('Выйти из аккаунта FORMA LIFE?'))return;const r=await this.client.auth.signOut();if(r.error)toast('Не удалось выйти: '+r.error.message);},
+  renderScreen(){
+    const root=this.ensureRoot();document.body.classList.add('auth-only');root.style.display='block';
+    const titles={login:['С возвращением','Войдите, чтобы продолжить работу с вашим личным пространством.'],signup:['Создать аккаунт','Ваши задачи, цели и заметки будут доступны на всех устройствах.'],recover:['Восстановление пароля','Укажите почту, и мы отправим ссылку для восстановления доступа.'],reset:['Новый пароль','Придумайте надёжный пароль для своего аккаунта.'],loading:['Подключаем FORMA LIFE','Проверяем сессию и загружаем ваши данные.'],error:['Не удалось подключиться','Проверьте конфигурацию облачной базы и попробуйте ещё раз.']};
+    const title=titles[this.mode]||titles.login;
+    const name=this.mode==='signup'?'<div class="auth-field"><label for="authName">Ваше имя</label><input id="authName" name="name" autocomplete="name" maxlength="60" required placeholder="Как к вам обращаться"></div>':'';
+    const pass=['login','signup','reset'].includes(this.mode)?'<div class="auth-field"><label for="authPassword">'+(this.mode==='reset'?'Новый пароль':'Пароль')+'</label><input id="authPassword" name="password" type="password" minlength="8" autocomplete="'+(this.mode==='login'?'current-password':'new-password')+'" required placeholder="Не менее 8 символов"></div>':'';
+    const confirm=this.mode==='reset'?'<div class="auth-field"><label for="authConfirmPassword">Повторите пароль</label><input id="authConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>':'';
+    const email=['login','signup','recover'].includes(this.mode)?'<div class="auth-field"><label for="authEmail">Электронная почта</label><input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>':'';
+    const form=['login','signup','recover','reset'].includes(this.mode)?'<form id="authForm" class="auth-form" novalidate>'+name+email+pass+confirm+'<button class="auth-primary" type="submit" '+(this.busy?'disabled':'')+'>'+(this.busy?'Выполняем...':({login:'Войти',signup:'Создать аккаунт',recover:'Отправить ссылку',reset:'Сохранить новый пароль'}[this.mode]))+'</button></form>':'';
+    const links=this.mode==='login'?'<div class="auth-links"><button class="auth-link" type="button" data-auth-mode="recover">Забыли пароль?</button><button class="auth-link" type="button" data-auth-mode="signup">Создать аккаунт</button></div>':(this.mode==='signup'||this.mode==='recover')?'<div class="auth-links"><button class="auth-link" type="button" data-auth-mode="login">Уже есть аккаунт? Войти</button></div>':this.mode==='error'?'<div class="auth-links"><button class="auth-link" type="button" data-auth-action="retry">Повторить подключение</button></div>':'';
+    root.innerHTML='<section class="auth-screen"><div class="auth-card"><div class="auth-brand"><div class="auth-brand-mark">f.</div><div><div class="auth-brand-name">FORMA LIFE</div><div class="auth-brand-sub">PERSONAL LIFE OS</div></div></div><h1 class="auth-title">'+title[0]+'</h1><p class="auth-subtitle">'+title[1]+'</p>'+(this.notice?'<p class="auth-message success">'+escapeHTML(this.notice)+'</p>':'')+(this.error?'<p class="auth-message error">'+escapeHTML(this.error)+'</p>':'')+form+links+'<p class="auth-footnote">Продолжая, вы создаёте личное пространство FORMA LIFE. Доступ к данным защищён на уровне базы данных.</p></div></section>';
+  },
+  hideScreen(){const root=document.getElementById('authRoot');if(root){root.innerHTML='';root.style.display='none';}document.body.classList.remove('auth-only');const btn=document.getElementById('authUserPill');if(btn)btn.hidden=!this.user;}
+};
+const persist = () => { const saved = Storage.save(); if (saved && Auth.enabled && Auth.user) Auth.scheduleCloudSave(); return saved; };
 
 const navItems = [
   ['home','Главная','home'],
@@ -672,6 +785,8 @@ function renderNav() {
 }
 
 function render() {
+  if (Auth.enabled && !Auth.user) { Auth.renderScreen(); return; }
+  Auth.hideScreen();
   document.documentElement.dataset.theme = State.data.settings.theme === 'dark' ? 'dark' : 'light';
   document.documentElement.classList.toggle('no-animations', State.data.settings.animations === false);
   const accent = { green:'#6366f1', orange:'#f59e7b', pink:'#ec87b5', blue:'#5aa7ff' }[State.data.settings.accent] || '#6366f1';
@@ -2240,6 +2355,10 @@ document.addEventListener('click', e => {
   const tasksTab = t.closest('[data-tasks-tab]');
   const bookFilter = t.closest('[data-book-filter]');
 
+  const authAction = t.closest('[data-auth-action]');
+  const authMode = t.closest('[data-auth-mode]');
+  if (authMode) { Auth.mode = authMode.dataset.authMode; Auth.notice = ''; Auth.error = ''; Auth.renderScreen(); return; }
+  if (authAction) { if (authAction.dataset.authAction === 'signout') Auth.signOut(); else if (authAction.dataset.authAction === 'retry') Auth.start(); return; }
   if (setTab) { State.settingsTab = setTab.dataset.settingsTab; render(); return; }
   if (taskFilter) { State.taskFilter = taskFilter.dataset.taskFilter; render(); return; }
   if (goalFilter) { State.goalFilter = goalFilter.dataset.goalFilter; render(); return; }
@@ -2478,6 +2597,7 @@ document.addEventListener('change', e => {
 
 document.addEventListener('submit', e => {
   const form = e.target;
+  if (form.id === 'authForm') { e.preventDefault(); Auth.submit(form); return; }
   if (form.id === 'modalForm') { e.preventDefault(); handleModalSubmit(form); return; }
   if (form.id === 'priorityForm') {
     e.preventDefault();
@@ -2516,7 +2636,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 /* INIT */
-render();
+Auth.start().catch(err => { console.error('FORMA LIFE auth init:', err); Auth.enabled = true; Auth.mode = 'error'; Auth.error = err.message || 'Ошибка запуска авторизации'; Auth.renderScreen(); });
 setInterval(updateClock, 15000);
 </script>
 </body>
