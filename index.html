@@ -350,7 +350,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .wellness-ring circle{fill:none;stroke-width:8;stroke-linecap:round}
 .wellness-ring .bg{stroke:var(--surface-3)}
 .wellness-ring .fg{stroke:url(#wellGrad)}
-.wellness-score{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.wellness-score{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;line-height:1.1}
 .wellness-score b{display:block;font-size:20px;font-weight:850;color:var(--text);line-height:1}
 .wellness-score span{font-size:8px;color:var(--muted)}
 .wellness-bars{flex:1;min-width:180px;display:grid;gap:9px}
@@ -398,7 +398,7 @@ button:disabled{opacity:.45;cursor:not-allowed}
 html.no-animations *,html.no-animations *::before,html.no-animations *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
-/* FORMA LIFE 5.3 — home customization, obligations and expanded notes */
+/* FORMA LIFE 5.4 — dashboard calendar, hydration and layout refinements */
 .home-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-3px 0 14px;color:var(--muted);font-size:10px}
 .quote-chip{position:relative}
 .quote-chip .quote-top{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:7px}
@@ -418,7 +418,7 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
 .widget-config-actions .icon-btn{width:30px;height:30px;border-radius:9px}
 .widget-config-actions .switch{cursor:pointer}
 .widget-config-hint{font-size:10px;color:var(--muted);margin-top:2px}
-.note-card{position:relative;overflow:hidden;min-height:176px;border:1px solid var(--line);background:linear-gradient(145deg,var(--surface),var(--note-tint,var(--surface-2)));box-shadow:var(--shadow-soft)}
+.note-card{position:relative;overflow:hidden;min-height:176px;border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow-soft)}
 .note-card:before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:var(--note-accent,var(--accent));opacity:.85}
 .note-card .note-body{-webkit-line-clamp:5;line-height:1.6}
 .note-card:focus-visible{outline:3px solid color-mix(in srgb,var(--accent) 35%,transparent);outline-offset:3px}
@@ -457,6 +457,270 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
  .obligation-right{justify-content:space-between}
 }
 
+
+/* FORMA LIFE 5.4 — home dashboard layout, date planner, hydration and finance alignment */
+.home-top-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(205px,.72fr) minmax(235px,.88fr);gap:14px;align-items:stretch;margin-bottom:16px}
+.home-greeting{margin:0;min-height:142px;padding:20px 22px;display:flex;align-items:center}
+.home-greeting .greeting-main{gap:7px}
+.home-greeting .greeting-meta{gap:5px}
+.home-greeting .greeting-meta span{font-size:9px;padding:4px 8px}
+.home-greeting h1{font-size:clamp(21px,2.2vw,29px);line-height:1.2}
+.home-greeting p{font-size:11px}
+.home-day-progress-card{min-width:0;min-height:142px;padding:17px;border-radius:var(--r-lg);border:1px solid var(--line);background:var(--surface);box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-progress-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.home-progress-kicker{font-size:9px;letter-spacing:1px;font-weight:850;color:var(--green)}
+.home-progress-copy>b{font-size:14px;font-weight:850;line-height:1.25}
+.home-progress-copy>span:last-child{font-size:10px;line-height:1.45;color:var(--muted)}
+.home-progress-ring{--progress:0;position:relative;width:78px;height:78px;flex:none;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--green) calc(var(--progress)*1%),var(--surface-3) 0);}
+.home-progress-ring>div{position:absolute;inset:7px;border-radius:50%;background:var(--surface);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-align:center}
+.home-progress-ring b{font-size:19px;line-height:1;font-weight:850;color:var(--text)}
+.home-progress-ring span{font-size:8px;line-height:1.1;color:var(--muted)}
+.home-quote-chip{min-width:0;max-width:none!important;width:auto;padding:15px 17px;border-radius:var(--r-lg);background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-soft);font-size:10px;color:var(--muted);line-height:1.5;display:flex;flex-direction:column;justify-content:center}
+.home-quote-chip .quote-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.home-quote-chip .quote-top b{font-size:11px;color:var(--text)}
+.home-quote-chip .quote-author{margin-top:4px}
+.home-quote-chip .quote-controls{margin-top:7px!important}
+.home-calendar-card{margin-bottom:15px;padding:17px 20px}
+.home-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:13px}
+.home-calendar-head h3{font-size:13px;font-weight:850;margin:0}
+.home-calendar-head>div:first-child>span{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.home-calendar-controls{display:flex;align-items:center;gap:6px}
+.home-calendar-controls .icon-btn{width:30px;height:30px;border-radius:9px}
+.home-calendar-controls .icon-btn svg{width:14px;height:14px}
+.home-date-strip{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.home-date-btn{min-width:0;min-height:70px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:7px 4px;transition:.18s}
+.home-date-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+.home-date-btn>span{font-size:9px;text-transform:capitalize;color:var(--muted);font-weight:700}
+.home-date-btn>b{font-size:17px;font-weight:850;line-height:1.2}
+.home-date-btn>i{font-size:8px;font-style:normal;color:var(--muted);white-space:nowrap}
+.home-date-btn.active{background:var(--accent);border-color:var(--accent);color:#fff;box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 22%,transparent)}
+.home-date-btn.active>span,.home-date-btn.active>i{color:rgba(255,255,255,.8)}
+.home-date-btn.is-today:not(.active){border-color:var(--green)}
+.home-day-summary{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(280px,.8fr);gap:15px;margin-bottom:16px;align-items:stretch}
+.home-day-panel{min-width:0;display:flex;flex-direction:column}
+.home-day-panel .section-head{align-items:center;margin-bottom:12px}
+.home-panel-actions{display:flex;align-items:center;gap:7px;flex:none}
+.home-panel-actions .btn{padding:6px 9px}
+.home-panel-actions svg{width:13px;height:13px}
+.home-selected-list{display:grid;gap:2px}
+.home-selected-item{display:flex;align-items:center;gap:10px;min-width:0;padding:9px 0;border-bottom:1px solid var(--line)}
+.home-selected-item:last-child{border-bottom:0}
+.home-selected-check{width:21px;height:21px;flex:none;border:1.5px solid var(--line);border-radius:50%;background:transparent;color:#fff;display:grid;place-items:center;padding:0}
+.home-selected-check svg{width:12px;height:12px;stroke:currentColor}
+.home-selected-check.done{background:var(--green);border-color:var(--green)}
+.home-selected-copy{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.home-selected-copy>b{font-size:11px;font-weight:750;overflow-wrap:anywhere}
+.home-selected-copy>span{font-size:9px;color:var(--muted);overflow-wrap:anywhere}
+.home-selected-item.is-done .home-selected-copy>b{text-decoration:line-through;color:var(--muted)}
+.home-selected-edit{width:27px;height:27px;flex:none;border:0;background:transparent;color:var(--muted);border-radius:8px;display:grid;place-items:center;padding:0}
+.home-selected-edit:hover{background:var(--surface-2);color:var(--accent)}
+.home-selected-edit svg{width:13px;height:13px;stroke:currentColor}
+.home-event-marker{width:21px;height:21px;flex:none;border-radius:50%;background:var(--blue-soft);border:5px solid var(--blue)}
+.home-day-empty{padding:22px 8px;text-align:center;font-size:10px;color:var(--muted)}
+.home-add-event{align-self:flex-start;margin-top:auto;padding:9px 0 0;border:0;background:transparent;color:var(--accent);font-size:10px;font-weight:750;display:flex;align-items:center;gap:6px}
+.home-add-event svg{width:13px;height:13px;stroke:currentColor}
+.home-goal-list{display:grid;gap:13px}
+.home-goal-item{display:grid;gap:5px}
+.home-goal-head{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:10px}
+.home-goal-head b{font-size:10px;min-width:0;overflow-wrap:anywhere}
+.home-goal-head span{font-weight:850;color:var(--accent);flex:none}
+.home-goal-item small{font-size:9px;color:var(--muted)}
+.home-water-widget{display:flex;flex-direction:column}
+.home-water-main{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 15px}
+.home-water-main>div{display:flex;flex-direction:column;gap:2px;min-width:0}
+.home-water-main strong{font-size:25px;line-height:1.1;font-weight:850;letter-spacing:-.7px}
+.home-water-main>div>span{font-size:10px;color:var(--muted)}
+.home-water-add{border:0;border-radius:12px;background:var(--blue-soft);color:var(--blue);padding:8px 11px;display:flex;align-items:center;gap:5px;font-size:11px;font-weight:850;white-space:nowrap;transition:.18s}
+.home-water-add:hover{transform:translateY(-1px);filter:saturate(1.15)}
+.home-water-add>span{width:19px;height:19px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}
+.home-water-add svg{width:12px;height:12px;stroke:currentColor}
+.home-water-progress{height:8px}
+.home-water-progress>span{background:var(--blue)}
+.home-water-foot{display:flex;justify-content:space-between;gap:8px;margin-top:7px;font-size:9px;color:var(--muted)}
+/* Finance alignment: fixed, equal-width columns with no intrinsic overflow. */
+.finance-overview-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:stretch}
+.finance-overview-grid>.finance-stat{height:100%;min-width:0;display:flex;flex-direction:column;justify-content:center;overflow-wrap:anywhere}
+.finance-stat b{font-size:clamp(14px,1.25vw,17px);overflow-wrap:anywhere}
+.finance-main-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-items:stretch}
+.finance-main-grid>.card{min-width:0;height:100%}
+.finance-budget-card .toolbar{align-items:stretch}
+.finance-budget-card .toolbar .input{min-width:0;flex:1}
+.finance-category-card .budget-head{gap:10px;align-items:flex-start}
+.finance-category-card .budget-head b{min-width:0}
+.finance-category-card .budget-head span{text-align:right;overflow-wrap:anywhere}
+/* The wellness number stays optically centered inside its circle. */
+.wellness-score{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1.1}
+.note-card{background:var(--surface)}
+@media(max-width:1120px){
+ .home-top-grid{grid-template-columns:minmax(0,1fr) minmax(205px,.72fr)}
+ .home-quote-chip{grid-column:1/-1}
+}
+@media(max-width:900px){
+ .finance-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .finance-main-grid{grid-template-columns:1fr}
+ .home-day-summary{grid-template-columns:minmax(0,1fr) minmax(260px,.85fr)}
+}
+@media(max-width:700px){
+ .home-top-grid{grid-template-columns:1fr;gap:10px}
+ .home-greeting{min-height:0;padding:17px}
+ .home-day-progress-card{min-height:95px}
+ .home-progress-ring{width:68px;height:68px}
+ .home-quote-chip{grid-column:auto}
+ .home-calendar-card{padding:14px 11px}
+ .home-date-strip{gap:5px}
+ .home-date-btn{min-height:64px;border-radius:10px;padding:6px 2px}
+ .home-date-btn>b{font-size:15px}
+ .home-date-btn>span{font-size:8px}
+ .home-date-btn>i{font-size:7px}
+ .home-day-summary{grid-template-columns:1fr}
+ .home-day-panel{padding:16px}
+ .home-calendar-controls .btn{font-size:10px}
+ .home-water-main strong{font-size:23px}
+}
+@media(max-width:420px){
+ .home-greeting h1{font-size:21px}
+ .home-greeting .greeting-meta span{font-size:8px;padding:4px 6px}
+ .home-panel-actions .pill{display:none}
+ .home-date-strip{gap:4px}
+ .home-date-btn>i{font-size:0}
+ .home-date-btn>i::after{content:'•';font-size:9px}
+ .finance-overview-grid{gap:8px}
+ .finance-overview-grid>.finance-stat{padding:12px}
+}
+
+
+
+/* FORMA LIFE 5.5 — clearer daily progress and resilient finance grids */
+.home-day-progress-card{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;
+  gap:16px;
+}
+.home-progress-copy{min-width:0;width:100%;gap:6px}
+.home-progress-copy>b{font-size:14px;line-height:1.25}
+.home-progress-copy>span:not(.home-progress-kicker){font-size:10px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.home-progress-track{width:100%;height:7px;min-width:0;overflow:hidden;border-radius:99px;background:var(--surface-3);margin:2px 0 0}
+.home-progress-track>span{display:block;height:100%;border-radius:inherit;background:var(--green);transition:width .35s ease}
+.home-progress-copy .home-progress-note{font-size:9px;line-height:1.4;color:var(--muted)}
+.home-progress-value{display:flex;align-items:baseline;gap:1px;white-space:nowrap;color:var(--green);padding-right:2px}
+.home-progress-value>b{font-size:clamp(38px,4vw,50px);line-height:.95;font-weight:900;letter-spacing:-2.5px;font-variant-numeric:tabular-nums}
+.home-progress-value>span{font-size:16px;font-weight:850;line-height:1}
+
+/* Financial blocks now size to their available space instead of forcing fixed columns. */
+.finance-overview-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+  gap:12px;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+.finance-overview-grid>.finance-stat{
+  min-width:0;
+  max-width:100%;
+  width:100%;
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  overflow-wrap:anywhere;
+  word-break:normal;
+}
+.finance-overview-grid>.finance-stat span,
+.finance-overview-grid>.finance-stat b{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.finance-overview-grid>.finance-stat b{font-size:clamp(13px,1.05vw,17px);line-height:1.3}
+.finance-main-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,390px),1fr));
+  gap:16px;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+.finance-main-grid>.card{
+  box-sizing:border-box;
+  width:100%;
+  min-width:0;
+  max-width:100%;
+  height:100%;
+  overflow-wrap:anywhere;
+}
+.finance-budget-card .section-head,
+.finance-category-card .section-head{min-width:0;flex-wrap:wrap}
+.finance-budget-card .field{min-width:0;width:100%}
+.finance-budget-card .field>.toolbar{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:stretch;
+  width:100%;
+  min-width:0;
+}
+.finance-budget-card .field>.toolbar>.input{width:100%;min-width:0;max-width:100%}
+.finance-budget-card .field>.toolbar>.btn{min-width:max-content;white-space:nowrap}
+.finance-category-card .budget-head{display:flex;flex-wrap:wrap;align-items:flex-start;gap:5px 12px;min-width:0}
+.finance-category-card .budget-head>b{flex:1 1 110px;min-width:0;overflow-wrap:anywhere}
+.finance-category-card .budget-head>span{flex:1 1 145px;min-width:0;text-align:right;overflow-wrap:anywhere;word-break:normal}
+.obligation-summary{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr));
+  gap:10px;
+  width:100%;
+  min-width:0;
+}
+.obligation-summary>.obligation-metric{min-width:0;max-width:100%;width:100%;overflow-wrap:anywhere}
+.obligation-metric b{overflow-wrap:anywhere;line-height:1.3}
+.obligation-row{grid-template-columns:minmax(0,1fr) auto;min-width:0}
+.obligation-row>*{min-width:0}
+.obligation-right{min-width:0;max-width:100%;flex-wrap:wrap}
+.obligation-actions{flex-wrap:wrap}
+.finance-limit-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));
+  gap:14px;
+  width:100%;
+  min-width:0;
+}
+.finance-limit-grid>.field{min-width:0;width:100%;max-width:100%}
+.finance-limit-grid .input{width:100%;min-width:0;max-width:100%}
+.transaction{grid-template-columns:35px minmax(0,1fr) auto;min-width:0}
+.transaction>*{min-width:0}
+.transaction .inline-actions{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;flex-wrap:wrap}
+.transaction .trans-amount{white-space:nowrap}
+@media(max-width:700px){
+  .home-day-progress-card{min-height:0;padding:15px;gap:10px}
+  .home-progress-value>b{font-size:39px}
+  .finance-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .finance-main-grid{grid-template-columns:minmax(0,1fr);gap:12px}
+  .obligation-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .obligation-row{grid-template-columns:minmax(0,1fr)}
+  .obligation-right{justify-content:space-between}
+  .finance-limit-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+}
+@media(max-width:420px){
+  .finance-overview-grid{grid-template-columns:minmax(0,1fr)}
+  .obligation-summary{grid-template-columns:minmax(0,1fr)}
+  .finance-budget-card .field>.toolbar{grid-template-columns:minmax(0,1fr)}
+  .finance-budget-card .field>.toolbar>.btn{width:100%}
+  .finance-limit-grid{grid-template-columns:minmax(0,1fr)}
+  .transaction{grid-template-columns:30px minmax(0,1fr)}
+  .transaction>.inline-actions{grid-column:2;justify-content:flex-start}
+}
+
+/* FORMA LIFE account access */
+.auth-only{min-height:100vh}.auth-only .topnav,.auth-only .main{display:none!important}
+#authRoot{display:none}.auth-only #authRoot{display:block}
+.auth-screen{position:fixed;inset:0;z-index:200;display:grid;place-items:center;overflow:auto;padding:28px 16px;background:radial-gradient(circle at 12% 10%,rgba(196,181,253,.28),transparent 34%),radial-gradient(circle at 88% 12%,rgba(186,220,255,.32),transparent 38%),var(--bg)}
+.auth-card{width:min(100%,440px);padding:clamp(24px,5vw,38px);border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:var(--shadow);backdrop-filter:blur(20px)}
+.auth-brand{display:flex;align-items:center;gap:12px;margin-bottom:28px}.auth-brand-mark{width:42px;height:42px;border-radius:15px;background:var(--text);color:var(--bg);display:grid;place-items:center;font-size:20px;font-weight:800;letter-spacing:-2px}.auth-brand-name{font-weight:800;letter-spacing:1.6px}.auth-brand-sub{font-size:10px;color:var(--muted);letter-spacing:1.4px}
+.auth-title{font-size:25px;line-height:1.2;font-weight:800;letter-spacing:-.8px;margin:0 0 7px}.auth-subtitle{color:var(--muted);font-size:13px;margin:0 0 24px}
+.auth-form{display:grid;gap:14px}.auth-field{display:grid;gap:6px}.auth-field label{font-size:11px;font-weight:700;color:var(--muted)}.auth-field input{width:100%;height:46px;padding:0 14px;border:1px solid var(--line);border-radius:13px;background:var(--surface-2);color:var(--text);outline:none}.auth-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.auth-primary{width:100%;height:48px;border:0;border-radius:14px;background:var(--text);color:var(--bg);font-weight:800;margin-top:3px;transition:.18s}.auth-primary:hover{transform:translateY(-1px);box-shadow:var(--shadow-soft)}.auth-primary:disabled{opacity:.55;transform:none}
+.auth-links{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:17px}.auth-link{border:0;background:none;color:var(--accent);font-size:12px;font-weight:700;padding:4px 0}.auth-message{padding:11px 13px;border-radius:12px;font-size:12px;margin:0 0 14px;overflow-wrap:anywhere}.auth-message.success{background:var(--green-soft);color:var(--text)}.auth-message.error{background:var(--orange-soft);color:var(--text)}.auth-footnote{font-size:10px;line-height:1.5;color:var(--muted);margin:20px 0 0;text-align:center}
+.auth-user-pill{height:32px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--muted);font-size:10px;font-weight:700;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.auth-user-pill:hover{border-color:var(--accent);color:var(--text)}
+.auth-sync-dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--green);margin-right:6px;vertical-align:1px}.auth-sync-dot.pending{background:var(--yellow)}.auth-sync-dot.error{background:var(--orange)}
+@media(max-width:680px){.auth-screen{padding:14px}.auth-card{border-radius:22px}.auth-title{font-size:23px}.auth-user-pill{font-size:9px;padding:0 7px;max-width:94px}}
+
 </style>
 </head>
 <body>
@@ -464,22 +728,30 @@ html.no-animations *,html.no-animations *::before,html.no-animations *::after{an
   <div class="topnav-inner">
     <div class="brand">
       <div class="brand-mark">f.</div>
-      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.3</div></div>
+      <div><div class="brand-name">FORMA LIFE</div><div class="brand-sub">PERSONAL LIFE OS · 5.6</div></div>
     </div>
     <nav class="topnav-tabs" id="topNav" aria-label="Основная навигация"></nav>
     <div class="top-actions">
       <button class="icon-btn" data-action="quick-task" aria-label="Новая задача" title="Новая задача"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 5v14M5 12h14"/></svg></button>
       <button class="icon-btn" data-action="go-settings" aria-label="Настройки" title="Настройки"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.6 2.8-.2-.1a1.7 1.7 0 0 0-1.8.3l-.2.1h-3.2l-.1-.2a1.7 1.7 0 0 0-1.6-1.1 1.7 1.7 0 0 0-1.2.5l-.2.1-2.8-1.6.1-.2a1.7 1.7 0 0 0-.3-1.8l-.1-.2v-3.2l.2-.1a1.7 1.7 0 0 0 1.1-1.6 1.7 1.7 0 0 0-.5-1.2l-.1-.2 1.6-2.8.2.1a1.7 1.7 0 0 0 1.8-.3l.2-.1h3.2l.1.2a1.7 1.7 0 0 0 1.6 1.1 1.7 1.7 0 0 0 1.2-.5l.2-.1 2.8 1.6-.1.2a1.7 1.7 0 0 0 .3 1.8l.1.2v3.2z"/></svg></button>
-      <div class="avatar" id="topAvatar">B</div>
+      <div class="avatar" id="topAvatar">B</div><button class="auth-user-pill" id="authUserPill" data-auth-action="signout" type="button" title="Выйти из аккаунта" hidden>Выйти</button>
     </div>
   </div>
 </header>
 <main class="main"><div id="view"></div></main>
 <div id="modalRoot"></div>
 <div id="toastRoot" aria-live="polite"></div>
+<div id="authRoot"></div>
+<script>
+window.FORMA_SUPABASE_CONFIG = window.FORMA_SUPABASE_CONFIG || {
+  url: "https://vfebdukzpdilbqmiikwe.supabase.co",
+  anonKey: "sb_publishable__nXirCikCsFllGCnJQqVnw_rtjJWuwX",
+  redirectUrl: "https://moryakbezkepki.github.io/forma-life/"
+};
+</script>
 <script>
 'use strict';
-const APP_VERSION = 5.3;
+const APP_VERSION = 5.6;
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const todayISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
@@ -540,7 +812,7 @@ const icon = name => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
 
 const defaultData = () => ({
   version: APP_VERSION,
-  settings: { name:'Богдан', plannerName:'FORMA LIFE', theme:'light', accent:'green', weekStart:1, currency:'RUB', animations:true, notifications:true, homeWidgets:{ order:['focus','books','finance','goals','recommendations','habits','week','wellness'], hidden:[] } },
+  settings: { name:'Богдан', plannerName:'FORMA LIFE', theme:'light', accent:'green', weekStart:1, currency:'RUB', animations:true, notifications:true, homeWidgets:{ order:['focus','water','books','finance','goals','recommendations','habits','week','wellness'], hidden:[] } },
   tasks: [], events: [], goals: [], habits: [], transactions: [], obligations: [],
   budget: { month: monthKey(todayISO()), total: 0, limits: {} },
   notes: [], days: {}, quoteIndex: 0,
@@ -573,7 +845,7 @@ const Storage = {
     ['tasks','events','goals','habits','transactions','obligations','notes','projects','books'].forEach(k => {
       if (!Array.isArray(merged[k])) merged[k] = [];
     });
-    const widgetKeys = ['focus','books','finance','goals','recommendations','habits','week','wellness'];
+    const widgetKeys = ['focus','water','books','finance','goals','recommendations','habits','week','wellness'];
     const hw = merged.settings.homeWidgets || {};
     const savedOrder = Array.isArray(hw.order) ? hw.order.filter(k => widgetKeys.includes(k)) : [];
     merged.settings.homeWidgets = {
@@ -635,9 +907,270 @@ const State = {
   analyticsPeriod: '7', settingsTab: 'profile',
   goalFilter: 'all', financeMonth: monthKey(todayISO()), noteQuery: '',
   projectFilter: 'active', dayDate: todayISO(),
-  bookFilter: 'reading'
+  bookFilter: 'reading',
+  homeDate: todayISO()
 };
-const persist = () => Storage.save();
+/* SUPABASE AUTHENTICATION — enabled after public client config is supplied */
+const AUTH_CONFIG = window.FORMA_SUPABASE_CONFIG || { url: '', anonKey: '' };
+const AUTH_REDIRECT_URL = String(AUTH_CONFIG.redirectUrl || (window.location.origin + window.location.pathname)).replace(/\/$/, '') + '/';
+const Auth = {
+  client: null,
+  user: null,
+  enabled: false,
+  mode: 'login',
+  notice: '',
+  error: '',
+  busy: false,
+  saveTimer: null,
+  saveQueue: Promise.resolve(),
+  syncState: 'saved',
+  authSubscription: null,
+  recoveryPending: false,
+  configured() {
+    return !!(AUTH_CONFIG.url && AUTH_CONFIG.anonKey && /^https:\/\/[a-z0-9-]+\.supabase\.co$/i.test(AUTH_CONFIG.url.trim()));
+  },
+  ensureRoot() {
+    let root = document.getElementById('authRoot');
+    if (!root) { root = document.createElement('div'); root.id = 'authRoot'; document.body.appendChild(root); }
+    return root;
+  },
+  async loadSdk() {
+    if (window.supabase && window.supabase.createClient) return true;
+    return await new Promise(resolve => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';
+      script.async = true;
+      script.onload = () => resolve(!!(window.supabase && window.supabase.createClient));
+      script.onerror = () => resolve(false);
+      document.head.appendChild(script);
+    });
+  },
+  async start() {
+    if (!this.configured()) { this.enabled = false; render(); return; }
+    this.enabled = true;
+    this.mode = 'loading';
+    this.renderScreen();
+    const sdkReady = await this.loadSdk();
+    if (!sdkReady) {
+      this.mode = 'error';
+      this.error = 'Не удалось загрузить модуль авторизации. Проверьте подключение к интернету и попробуйте ещё раз.';
+      this.renderScreen();
+      return;
+    }
+    this.client = window.supabase.createClient(AUTH_CONFIG.url.trim(), AUTH_CONFIG.anonKey.trim(), {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    });
+    if (!this.authSubscription) {
+      const { data } = this.client.auth.onAuthStateChange((event) => {
+        if (event === 'SIGNED_OUT') {
+          this.user = null;
+          State.data = defaultData();
+          Storage.save();
+          this.mode = 'login'; this.notice = ''; this.error = '';
+          this.renderScreen();
+        }
+        if (event === 'PASSWORD_RECOVERY') {
+          this.recoveryPending = true;
+          this.mode = 'reset'; this.notice = 'Придумайте новый пароль для аккаунта.'; this.error = '';
+          this.renderScreen();
+        }
+      });
+      this.authSubscription = data && data.subscription;
+    }
+    const sessionResult = await this.client.auth.getSession();
+    if (sessionResult.error) {
+      this.mode = 'error'; this.error = this.friendlyError(sessionResult.error); this.renderScreen(); return;
+    }
+    if (sessionResult.data.session) {
+      await this.activateSession(sessionResult.data.session.user);
+      const hashParams = new URLSearchParams(window.location.hash.replace(/^#/, ''));
+      if (this.recoveryPending || hashParams.get('type') === 'recovery' || new URLSearchParams(location.search).has('reset')) {
+        this.recoveryPending = true; this.mode = 'reset'; this.notice = 'Введите и подтвердите новый пароль.'; this.renderScreen();
+      }
+    } else {
+      this.mode = 'login'; this.renderScreen();
+    }
+    window.addEventListener('online', () => {
+      if (this.user) this.saveCloudData().then(() => this.setSyncState('saved')).catch(err => {
+        console.warn('FORMA LIFE cloud sync:', err); this.setSyncState('error');
+      });
+    });
+  },
+  hasLocalRecords(data) {
+    return ['tasks','events','goals','habits','transactions','obligations','notes','projects','books'].some(k => Array.isArray(data[k]) && data[k].length > 0) || Object.keys(data.days || {}).length > 0;
+  },
+  async activateSession(user) {
+    this.user = user;
+    this.mode = 'loading'; this.error = ''; this.notice = '';
+    this.renderScreen();
+    try {
+      const result = await this.client.from('user_data').select('data').eq('user_id', user.id).maybeSingle();
+      if (result.error) throw result.error;
+      if (result.data && result.data.data && typeof result.data.data === 'object') {
+        State.data = Storage.migrate(result.data.data);
+      } else {
+        const localData = Storage.load();
+        if (this.hasLocalRecords(localData) && window.confirm('Найдены данные FORMA LIFE, сохранённые в этом браузере. Перенести их в ваш облачный аккаунт? Нажмите «Отмена», чтобы начать с пустого планера.')) {
+          State.data = Storage.migrate(localData);
+        } else {
+          State.data = defaultData();
+        }
+        await this.saveCloudData();
+      }
+      const displayName = user.user_metadata && (user.user_metadata.display_name || user.user_metadata.name);
+      if (displayName && (!State.data.settings.name || State.data.settings.name === 'Богдан')) State.data.settings.name = String(displayName).slice(0, 60);
+      Storage.save();
+      this.setSyncState('saved');
+      this.mode = 'app';
+      this.hideScreen();
+      render();
+    } catch (err) {
+      console.error('FORMA LIFE cloud data load:', err);
+      this.user = null;
+      this.mode = 'error';
+      this.error = 'Не удалось загрузить облачные данные. Проверьте таблицу user_data и политики доступа. ' + (err.message || '');
+      this.renderScreen();
+    }
+  },
+  async saveCloudData() {
+    if (!this.client || !this.user) return;
+    if (!navigator.onLine) throw new Error('offline');
+    const snapshot = JSON.parse(JSON.stringify(State.data));
+    const result = await this.client.from('user_data').upsert({
+      user_id: this.user.id,
+      data: snapshot,
+      updated_at: new Date().toISOString()
+    }, { onConflict: 'user_id' });
+    if (result.error) throw result.error;
+  },
+  setSyncState(status) {
+    this.syncState = status;
+    const button = document.getElementById('authUserPill');
+    if (!button || !this.user) return;
+    const labels = { saved: 'Выйти', pending: 'Сохранение…', saving: 'Синхронизация…', error: 'Ошибка синхронизации', offline: 'Офлайн · локально' };
+    button.textContent = labels[status] || labels.saved;
+    button.title = (this.user.email || 'Аккаунт') + ' · ' + (labels[status] || labels.saved) + ' · Нажмите, чтобы выйти';
+    button.dataset.syncState = status;
+  },
+  scheduleCloudSave() {
+    if (!this.enabled || !this.user) return;
+    clearTimeout(this.saveTimer);
+    this.setSyncState(navigator.onLine ? 'pending' : 'offline');
+    this.saveTimer = setTimeout(() => {
+      if (!navigator.onLine) { this.setSyncState('offline'); return; }
+      this.setSyncState('saving');
+      this.saveQueue = this.saveQueue.catch(() => {}).then(() => this.saveCloudData());
+      this.saveQueue.then(() => this.setSyncState('saved')).catch(err => {
+        console.warn('FORMA LIFE cloud save:', err); this.setSyncState('error');
+      });
+    }, 650);
+  },
+  async submit(form) {
+    if (!this.client || this.busy) return;
+    const fd = new FormData(form);
+    const email = String(fd.get('email') || '').trim().toLowerCase();
+    const password = String(fd.get('password') || '');
+    const name = String(fd.get('name') || '').trim();
+    this.error = ''; this.notice = ''; this.busy = true; this.renderScreen();
+    try {
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('Введите корректный адрес электронной почты.');
+      if (this.mode === 'signup') {
+        if (name.length < 2) throw new Error('Введите имя длиной не менее двух символов.');
+        if (password.length < 8) throw new Error('Пароль должен содержать не менее 8 символов.');
+        const result = await this.client.auth.signUp({ email, password, options: {
+          data: { display_name: name },
+          emailRedirectTo: AUTH_REDIRECT_URL
+        }});
+        if (result.error) throw result.error;
+        if (result.data.session) await this.activateSession(result.data.user);
+        else { this.mode = 'login'; this.notice = 'Аккаунт создан. Проверьте почту и подтвердите адрес, затем войдите в FORMA LIFE.'; }
+      } else if (this.mode === 'login') {
+        if (!password) throw new Error('Введите пароль.');
+        const result = await this.client.auth.signInWithPassword({ email, password });
+        if (result.error) throw result.error;
+        await this.activateSession(result.data.user);
+      } else if (this.mode === 'recover') {
+        const result = await this.client.auth.resetPasswordForEmail(email, {
+          redirectTo: AUTH_REDIRECT_URL + '?reset=1'
+        });
+        if (result.error) throw result.error;
+        this.mode = 'login'; this.notice = 'Письмо для восстановления пароля отправлено, если такой аккаунт существует.';
+      } else if (this.mode === 'reset') {
+        const confirmPassword = String(fd.get('confirmPassword') || '');
+        if (password.length < 8) throw new Error('Новый пароль должен содержать не менее 8 символов.');
+        if (password !== confirmPassword) throw new Error('Пароли не совпадают.');
+        const result = await this.client.auth.updateUser({ password });
+        if (result.error) throw result.error;
+        this.mode = 'app'; this.notice = ''; this.recoveryPending = false;
+      }
+    } catch (err) {
+      this.error = this.friendlyError(err);
+    } finally {
+      this.busy = false;
+      if (this.enabled && this.user && this.mode === 'app') { this.hideScreen(); render(); }
+      else this.renderScreen();
+    }
+  },
+  friendlyError(err) {
+    const msg = String(err && err.message || 'Не удалось выполнить операцию.');
+    if (/Invalid login credentials/i.test(msg)) return 'Неверная почта или пароль.';
+    if (/User already registered/i.test(msg)) return 'Аккаунт с такой почтой уже существует. Попробуйте войти.';
+    if (/Password should be at least/i.test(msg)) return 'Пароль должен содержать не менее 8 символов.';
+    if (/Email not confirmed/i.test(msg)) return 'Сначала подтвердите электронную почту по ссылке из письма.';
+    if (/rate limit/i.test(msg)) return 'Слишком много попыток. Попробуйте позже.';
+    return msg;
+  },
+  async signOut() {
+    if (!this.client || !this.user) return;
+    if (!window.confirm('Перед выходом FORMA LIFE сохранит последние изменения в облаке. Продолжить?')) return;
+    clearTimeout(this.saveTimer);
+    try {
+      if (!navigator.onLine) throw new Error('Нет подключения к интернету. Подключитесь к сети, чтобы безопасно синхронизировать изменения перед выходом.');
+      await this.saveQueue.catch(() => {});
+      await this.saveCloudData();
+    } catch (err) {
+      this.setSyncState('error');
+      toast('Не удалось синхронизировать данные. Выход отменён: ' + (err.message || 'ошибка облачного сохранения'));
+      return;
+    }
+    const result = await this.client.auth.signOut();
+    if (result.error) toast('Не удалось выйти: ' + result.error.message);
+  },
+  renderScreen() {
+    const root = this.ensureRoot();
+    document.body.classList.add('auth-only'); root.style.display = 'block';
+    const titles = {
+      login: ['С возвращением', 'Войдите, чтобы продолжить работу с вашим личным пространством.'],
+      signup: ['Создать аккаунт', 'Ваши задачи, цели и заметки будут доступны на всех устройствах.'],
+      recover: ['Восстановление пароля', 'Укажите почту, и мы отправим ссылку для восстановления доступа.'],
+      reset: ['Новый пароль', 'Придумайте надёжный пароль для своего аккаунта.'],
+      loading: ['Подключаем FORMA LIFE', 'Проверяем сессию и загружаем ваши данные.'],
+      error: ['Не удалось подключиться', 'Проверьте конфигурацию облачной базы и попробуйте ещё раз.']
+    };
+    const title = titles[this.mode] || titles.login;
+    const nameField = this.mode === 'signup' ? '<div class="auth-field"><label for="authName">Ваше имя</label><input id="authName" name="name" autocomplete="name" maxlength="60" required placeholder="Как к вам обращаться"></div>' : '';
+    const passField = ['login','signup','reset'].includes(this.mode) ? '<div class="auth-field"><label for="authPassword">' + (this.mode === 'reset' ? 'Новый пароль' : 'Пароль') + '</label><input id="authPassword" name="password" type="password" minlength="8" autocomplete="' + (this.mode === 'login' ? 'current-password' : 'new-password') + '" required placeholder="Не менее 8 символов"></div>' : '';
+    const confirmField = this.mode === 'reset' ? '<div class="auth-field"><label for="authConfirmPassword">Повторите пароль</label><input id="authConfirmPassword" name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></div>' : '';
+    const emailField = ['login','signup','recover'].includes(this.mode) ? '<div class="auth-field"><label for="authEmail">Электронная почта</label><input id="authEmail" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="name@example.com"></div>' : '';
+    const form = ['login','signup','recover','reset'].includes(this.mode)
+      ? '<form id="authForm" class="auth-form" novalidate>' + nameField + emailField + passField + confirmField + '<button class="auth-primary" type="submit" ' + (this.busy ? 'disabled' : '') + '>' + (this.busy ? 'Выполняем...' : ({login:'Войти',signup:'Создать аккаунт',recover:'Отправить ссылку',reset:'Сохранить новый пароль'}[this.mode])) + '</button></form>'
+      : '';
+    const links = this.mode === 'login'
+      ? '<div class="auth-links"><button class="auth-link" type="button" data-auth-mode="recover">Забыли пароль?</button><button class="auth-link" type="button" data-auth-mode="signup">Создать аккаунт</button></div>'
+      : (this.mode === 'signup' || this.mode === 'recover')
+        ? '<div class="auth-links"><button class="auth-link" type="button" data-auth-mode="login">Уже есть аккаунт? Войти</button></div>'
+        : this.mode === 'error' ? '<div class="auth-links"><button class="auth-link" type="button" data-auth-action="retry">Повторить подключение</button></div>' : '';
+    root.innerHTML = '<section class="auth-screen"><div class="auth-card"><div class="auth-brand"><div class="auth-brand-mark">f.</div><div><div class="auth-brand-name">FORMA LIFE</div><div class="auth-brand-sub">PERSONAL LIFE OS</div></div></div><h1 class="auth-title">' + title[0] + '</h1><p class="auth-subtitle">' + title[1] + '</p>' + (this.notice ? '<p class="auth-message success">' + escapeHTML(this.notice) + '</p>' : '') + (this.error ? '<p class="auth-message error">' + escapeHTML(this.error) + '</p>' : '') + form + links + '<p class="auth-footnote">Персональные данные хранятся отдельно в вашем аккаунте. Не используйте чужие устройства без выхода из профиля.</p></div></section>';
+  },
+  hideScreen() {
+    const root = document.getElementById('authRoot');
+    if (root) { root.innerHTML = ''; root.style.display = 'none'; }
+    document.body.classList.remove('auth-only');
+    const button = document.getElementById('authUserPill');
+    if (button) { button.hidden = !this.user; if (this.user) this.setSyncState(this.syncState); }
+  }
+};
+const persist = () => { const saved = Storage.save(); if (saved && Auth.enabled && Auth.user) Auth.scheduleCloudSave(); return saved; };
 
 const navItems = [
   ['home','Главная','home'],
@@ -672,6 +1205,8 @@ function renderNav() {
 }
 
 function render() {
+  if (Auth.enabled && !Auth.user) { Auth.renderScreen(); return; }
+  Auth.hideScreen();
   document.documentElement.dataset.theme = State.data.settings.theme === 'dark' ? 'dark' : 'light';
   document.documentElement.classList.toggle('no-animations', State.data.settings.animations === false);
   const accent = { green:'#6366f1', orange:'#f59e7b', pink:'#ec87b5', blue:'#5aa7ff' }[State.data.settings.accent] || '#6366f1';
@@ -981,7 +1516,7 @@ function ringSVG(pct, color) {
 
 
 const HOME_WIDGETS = [
-  ['focus','Фокус на сегодня'],['books','Книги'],['finance','Финансы'],['goals','Ближайшие цели'],
+  ['focus','Фокус на сегодня'],['water','Вода'],['books','Книги'],['finance','Финансы'],['goals','Ближайшие цели'],
   ['recommendations','Рекомендации'],['habits','Трекер привычек'],['week','Эта неделя'],['wellness','Самочувствие']
 ];
 function homeWidgetPrefs() {
@@ -1047,24 +1582,46 @@ function renderHome() {
   const weekday = capFirst(now.toLocaleDateString('ru-RU', { weekday: 'long' }));
   const dateStr = now.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
   const weekNo = weekNumber(now);
+  const homeDate = State.homeDate || today;
+  const homeWeekStart = parseDate(homeDate);
+  homeWeekStart.setDate(homeWeekStart.getDate() - ((homeWeekStart.getDay() - (State.data.settings.weekStart ?? 1) + 7) % 7));
+  const homeWeekDays = Array.from({ length: 7 }, (_, i) => addDays(dateISO(homeWeekStart), i));
+  const selectedTasks = Tasks.forDate(homeDate).slice().sort((a,b) => String(a.time||'').localeCompare(String(b.time||'')));
+  const selectedEvents = State.data.events.filter(e => e.date === homeDate).slice().sort((a,b) => String(a.time||'').localeCompare(String(b.time||'')));
+  const homeGoals = State.data.goals.filter(g => g.status !== 'done').slice(0, 4);
+  const homeDateLabel = fmtDate(homeDate, { weekday:'long', day:'numeric', month:'long' });
+  const waterPct = clamp(Math.round(Water.today() / Water.goal() * 100), 0, 100);
+  const waterRemaining = Math.max(0, Water.goal() - Water.today());
 
   return `
-  <div class="bento-greeting">
-    <div class="greeting-main">
-      <div class="greeting-meta">
-        <span>📅 ${escapeHTML(weekday)}</span>
-        <span>${escapeHTML(dateStr)}</span>
-        <span>🗓 Неделя ${weekNo}</span>
-        <span class="greeting-time" id="greetingTime">${timeStr(now)}</span>
+  <div class="home-top-grid">
+    <div class="bento-greeting home-greeting">
+      <div class="greeting-main">
+        <div class="greeting-meta">
+          <span>📅 ${escapeHTML(weekday)}</span>
+          <span>${escapeHTML(dateStr)}</span>
+          <span>Неделя ${weekNo}</span>
+          <span class="greeting-time" id="greetingTime">${timeStr(now)}</span>
+        </div>
+        <h1>${greeting()}, ${escapeHTML(State.data.settings.name || 'друг')} ☀️</h1>
+        <p>Спокойный и осознанный день начинается здесь.</p>
       </div>
-      <h1>${greeting()}, ${escapeHTML(State.data.settings.name || 'друг')} ☀️</h1>
-      <p>Спокойный и осознанный день начинается здесь.</p>
     </div>
-    <div class="quote-chip">
+    <div class="home-day-progress-card" aria-label="Прогресс дня ${st.pct} процентов">
+      <div class="home-progress-copy">
+        <span class="home-progress-kicker">ТВОЙ РИТМ</span>
+        <b>Прогресс дня</b>
+        <span>${st.done} из ${st.tasks.length} задач выполнено</span>
+        <div class="home-progress-track" role="progressbar" aria-label="Выполнение задач за день" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${st.pct}"><span style="width:${st.pct}%"></span></div>
+        <span class="home-progress-note">${st.tasks.length ? (st.pct >= 100 ? 'Все задачи на сегодня выполнены. Отличная работа!' : `Осталось ${Math.max(0, st.tasks.length - st.done)} ${st.tasks.length - st.done === 1 ? 'задача' : 'задач'} — двигайся в своём темпе.`) : 'Добавь задачи на сегодня, чтобы отслеживать свой прогресс.'}</span>
+      </div>
+      <div class="home-progress-value" aria-hidden="true"><b>${st.pct}</b><span>%</span></div>
+    </div>
+    <div class="quote-chip home-quote-chip">
       <div class="quote-top"><b>Цитата дня</b><span class="quote-count">${(State.data.quoteIndex % Quotes.length) + 1} / ${Quotes.length}</span></div>
       <div>${escapeHTML(quote[0])}</div>
       <span class="quote-author">— ${escapeHTML(quote[1])}</span>
-      <div class="quote-controls" style="justify-content:flex-end;margin-top:10px">
+      <div class="quote-controls" style="justify-content:flex-end;margin-top:8px">
         <button type="button" data-action="quote-prev" aria-label="Предыдущая цитата" title="Предыдущая">${icon('chev-left')}</button>
         <button type="button" data-action="quote-next" aria-label="Следующая цитата" title="Следующая">${icon('chev-right')}</button>
         <button type="button" data-action="quote-random" aria-label="Случайная цитата" title="Случайная">${icon('shuffle')}</button>
@@ -1073,6 +1630,42 @@ function renderHome() {
   </div>
 
   <div class="home-tools"><span>Настрой главную под себя: выбери нужные блоки и их порядок.</span><button class="btn btn-secondary btn-small" data-action="home-widgets">${icon('sliders')} Настроить виджеты</button></div>
+
+  <section class="home-calendar-card card card-pad">
+    <div class="home-calendar-head">
+      <div><h3>План на неделю</h3><span>${escapeHTML(fmtDate(homeWeekDays[0], { day:'numeric', month:'short' }))} — ${escapeHTML(fmtDate(homeWeekDays[6], { day:'numeric', month:'short' }))}</span></div>
+      <div class="home-calendar-controls">
+        <button class="icon-btn" data-action="home-date-prev" aria-label="Предыдущая неделя">${icon('chev-left')}</button>
+        <button class="btn btn-secondary btn-small" data-action="home-date-today">Сегодня</button>
+        <button class="icon-btn" data-action="home-date-next" aria-label="Следующая неделя">${icon('chev-right')}</button>
+      </div>
+    </div>
+    <div class="home-date-strip">
+      ${homeWeekDays.map(d => {
+        const dObj = parseDate(d);
+        const count = Tasks.forDate(d).length + State.data.events.filter(e => e.date === d).length;
+        const dayLabel = dObj.toLocaleDateString('ru-RU', { weekday:'short' }).replace('.', '');
+        return `<button type="button" class="home-date-btn ${d===homeDate?'active':''} ${d===today?'is-today':''}" data-home-date="${d}" aria-pressed="${d===homeDate}">
+          <span>${escapeHTML(dayLabel)}</span><b>${dObj.getDate()}</b><i>${count ? `${count} ${count===1?'дело':'дел'}` : '—'}</i>
+        </button>`;
+      }).join('')}
+    </div>
+  </section>
+
+  <div class="home-day-summary">
+    <section class="card card-pad home-day-panel">
+      <div class="section-head"><div><h3 class="section-title">Дела на день</h3><div class="section-caption">${escapeHTML(capFirst(homeDateLabel))}</div></div><div class="home-panel-actions"><span class="pill">${selectedTasks.filter(t=>t.status==='done').length}/${selectedTasks.length}</span><button class="btn btn-secondary btn-small" data-action="quick-task" data-date="${homeDate}">${icon('plus')} Задача</button></div></div>
+      ${selectedTasks.length || selectedEvents.length ? `<div class="home-selected-list">
+        ${selectedTasks.map(t => `<div class="home-selected-item ${t.status==='done'?'is-done':''}"><button type="button" class="home-selected-check ${t.status==='done'?'done':''}" data-action="toggle-task" data-id="${t.id}" aria-label="${t.status==='done'?'Вернуть задачу':'Выполнить задачу'}">${t.status==='done'?icon('check'):''}</button><div class="home-selected-copy"><b>${escapeHTML(t.title)}</b><span>${escapeHTML(t.time||'Без времени')}${t.category?` · ${escapeHTML(t.category)}`:''}</span></div><button type="button" class="home-selected-edit" data-action="edit-task" data-id="${t.id}" aria-label="Изменить задачу">${icon('edit')}</button></div>`).join('')}
+        ${selectedEvents.map(e => `<div class="home-selected-item is-event"><span class="home-event-marker"></span><div class="home-selected-copy"><b>${escapeHTML(e.title)}</b><span>${escapeHTML(e.time||'Событие')}${e.desc?` · ${escapeHTML(e.desc)}`:''}</span></div><button type="button" class="home-selected-edit" data-action="edit-event" data-id="${e.id}" aria-label="Изменить событие">${icon('edit')}</button></div>`).join('')}
+      </div>` : `<div class="home-day-empty">На эту дату пока ничего не запланировано.</div>`}
+      <button class="home-add-event" data-action="quick-event" data-date="${homeDate}">${icon('plus')} Добавить событие</button>
+    </section>
+    <section class="card card-pad home-day-panel home-goals-panel">
+      <div class="section-head"><div><h3 class="section-title">Мои цели</h3><div class="section-caption">Текущий прогресс по направлениям</div></div><button class="bento-link" data-page="goals">Все цели ›</button></div>
+      ${homeGoals.length ? `<div class="home-goal-list">${homeGoals.map(g => { const p = Goals.progress(g); return `<div class="home-goal-item"><div class="home-goal-head"><b>${escapeHTML(g.title)}</b><span>${p}%</span></div><div class="goal-mini-progress"><span style="width:${p}%"></span></div><small>${escapeHTML(g.area||'Личное развитие')}${g.due?` · до ${fmtDate(g.due,{day:'numeric',month:'short'})}`:''}</small></div>`; }).join('')}</div>` : `<div class="home-day-empty">Добавь цели, чтобы видеть их прогресс здесь.</div>`}
+    </section>
+  </div>
 
   <div class="bento-grid">
     <div class="card card-pad b-span-4" ${homeWidgetAttrs('focus')}>
@@ -1093,6 +1686,13 @@ function renderHome() {
           </button>
         </div>`).join('')}</div>`
       : `<div class="empty-inline">На сегодня задач нет — добавь первую.</div>`}
+    </div>
+
+    <div class="card card-pad b-span-4 home-water-widget" ${homeWidgetAttrs('water')}>
+      <div class="bento-head"><h3>Вода</h3><button class="bento-link" data-page="sports">Детали ›</button></div>
+      <div class="home-water-main"><div><strong>${(Water.today()/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} л</strong><span>из ${(Water.goal()/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} л за день</span></div><button type="button" class="home-water-add" data-action="water-add" data-ml="500" aria-label="Добавить 0,5 литра воды"><span>${icon('plus')}</span> +0,5 л</button></div>
+      <div class="progress home-water-progress"><span style="width:${waterPct}%"></span></div>
+      <div class="home-water-foot"><span>${waterPct}% от нормы</span><span>${waterRemaining ? `Осталось ${(waterRemaining/1000).toLocaleString('ru-RU',{maximumFractionDigits:1})} л` : 'Дневная норма выполнена'}</span></div>
     </div>
 
     ${renderBooksWidget()}
@@ -1872,7 +2472,7 @@ function renderFinance() {
   </div>
   <div class="card card-pad" style="margin-bottom:15px">
     <div class="section-head"><div><div class="eyebrow">ОБЩИЙ БАЛАНС</div><div class="finance-total">${money(balance)}</div><div class="small muted">Сумма всех учтённых доходов и расходов</div></div><span class="pill ${balance>=0?'green':'pink'}">${balance>=0?'Положительный баланс':'Отрицательный баланс'}</span></div>
-    <div class="grid grid-4">
+    <div class="finance-overview-grid">
       <div class="finance-stat"><span>Доходы за месяц</span><b class="positive">+${money(tot.income)}</b></div>
       <div class="finance-stat"><span>Расходы за месяц</span><b class="negative">−${money(tot.expense)}</b></div>
       <div class="finance-stat"><span>Свободные средства</span><b>${money(tot.income - tot.expense)}</b></div>
@@ -1880,15 +2480,15 @@ function renderFinance() {
     </div>
   </div>
   ${renderObligations(key)}
-  <div class="grid grid-2">
-    <div class="card card-pad">
+  <div class="finance-main-grid">
+    <div class="card card-pad finance-budget-card">
       <div class="section-head"><div><h3 class="section-title">Бюджет месяца</h3><div class="section-caption">Контроль расходов и плановых лимитов</div></div><span class="pill ${expensePct>100?'pink':'green'}">${budget ? expensePct + '%' : 'Не задан'}</span></div>
       <div class="field"><label>Плановый бюджет на ${escapeHTML(key)}</label><div class="toolbar"><input class="input" id="budgetTotal" type="number" min="0" step="1" value="${budget||''}" placeholder="Например, 80000"><button class="btn btn-secondary" data-action="save-budget">Сохранить</button></div></div>
       <div class="budget-line"><div class="budget-head"><b>Использовано</b><span>${money(tot.expense)} / ${budget ? money(budget) : '—'}</span></div><div class="progress"><span style="width:${budget ? Math.min(100, expensePct) : 0}%;background:${expensePct>100?'var(--pink)':'var(--accent)'}"></span></div></div>
       ${budget && expensePct>100 ? `<div class="pill pink">Бюджет превышен на ${money(tot.expense - budget)}</div>` : ''}
       <div class="small muted">${budget ? 'Остаток бюджета: ' + money(budget - tot.expense) : 'Укажи месячный бюджет, чтобы видеть его исполнение.'}</div>
     </div>
-    <div class="card card-pad"><div class="section-head"><div><h3 class="section-title">Категории расходов</h3><div class="section-caption">Распределение за выбранный месяц</div></div></div>${categoryRows}</div>
+    <div class="card card-pad finance-category-card"><div class="section-head"><div><h3 class="section-title">Категории расходов</h3><div class="section-caption">Распределение за выбранный месяц</div></div></div>${categoryRows}</div>
   </div>
   <div class="section-gap card card-pad">
     <div class="section-head"><div><h3 class="section-title">Финансовые цели</h3><div class="section-caption">Связанные цели из раздела «Цели»</div></div><button class="btn btn-secondary btn-small" data-page="goals">Открыть цели</button></div>
@@ -1900,7 +2500,7 @@ function renderFinance() {
   </div>
   <div class="section-gap card card-pad">
     <div class="section-head"><div><h3 class="section-title">Лимиты по категориям</h3><div class="section-caption">Установи индивидуальный потолок расходов</div></div></div>
-    <div class="grid grid-3">${limitFields}</div>
+    <div class="finance-limit-grid">${limitFields}</div>
     <div style="display:flex;justify-content:flex-end;margin-top:12px"><button class="btn btn-secondary btn-small" data-action="save-limits">Сохранить лимиты</button></div>
   </div>`;
 }
@@ -2239,7 +2839,13 @@ document.addEventListener('click', e => {
   const plannerTab = t.closest('[data-planner-tab]');
   const tasksTab = t.closest('[data-tasks-tab]');
   const bookFilter = t.closest('[data-book-filter]');
+  const homeDateBtn = t.closest('[data-home-date]');
 
+  if (homeDateBtn) { State.homeDate = homeDateBtn.dataset.homeDate; render(); return; }
+  const authAction = t.closest('[data-auth-action]');
+  const authMode = t.closest('[data-auth-mode]');
+  if (authMode) { Auth.mode = authMode.dataset.authMode; Auth.notice = ''; Auth.error = ''; Auth.renderScreen(); return; }
+  if (authAction) { if (authAction.dataset.authAction === 'signout') Auth.signOut(); else if (authAction.dataset.authAction === 'retry') Auth.start(); return; }
   if (setTab) { State.settingsTab = setTab.dataset.settingsTab; render(); return; }
   if (taskFilter) { State.taskFilter = taskFilter.dataset.taskFilter; render(); return; }
   if (goalFilter) { State.goalFilter = goalFilter.dataset.goalFilter; render(); return; }
@@ -2257,6 +2863,9 @@ document.addEventListener('click', e => {
     const a = actionBtn.dataset.action;
     const id = actionBtn.dataset.id;
     if (a === 'close-modal') { closeModal(); return; }
+    if (a === 'home-date-prev') { State.homeDate = addDays(State.homeDate || todayISO(), -7); render(); return; }
+    if (a === 'home-date-next') { State.homeDate = addDays(State.homeDate || todayISO(), 7); render(); return; }
+    if (a === 'home-date-today') { State.homeDate = todayISO(); render(); return; }
     if (a === 'home-widgets') { openHomeWidgetsModal(); return; }
     if (a === 'widget-toggle') { const p=homeWidgetPrefs(); p.hidden=p.hidden.includes(id)?p.hidden.filter(k=>k!==id):[...p.hidden,id]; State.data.settings.homeWidgets=p; persist(); renderHomeWidgetsModal(); render(); return; }
     if (a === 'widget-up' || a === 'widget-down') { const p=homeWidgetPrefs(), i=p.order.indexOf(id), j=i+(a==='widget-up'?-1:1); if(i>=0&&j>=0&&j<p.order.length){ [p.order[i],p.order[j]]=[p.order[j],p.order[i]]; State.data.settings.homeWidgets=p; persist(); renderHomeWidgetsModal(); render(); } return; }
@@ -2478,6 +3087,7 @@ document.addEventListener('change', e => {
 
 document.addEventListener('submit', e => {
   const form = e.target;
+  if (form.id === 'authForm') { e.preventDefault(); Auth.submit(form); return; }
   if (form.id === 'modalForm') { e.preventDefault(); handleModalSubmit(form); return; }
   if (form.id === 'priorityForm') {
     e.preventDefault();
@@ -2516,7 +3126,7 @@ document.addEventListener('submit', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
 
 /* INIT */
-render();
+Auth.start().catch(err => { console.error('FORMA LIFE auth init:', err); Auth.enabled = true; Auth.mode = 'error'; Auth.error = err.message || 'Ошибка запуска авторизации'; Auth.renderScreen(); });
 setInterval(updateClock, 15000);
 </script>
 </body>
